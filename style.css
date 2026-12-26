@@ -130,7 +130,7 @@ body {
 
 .rail-btn.active {
   background: #FFFFFF;
-  border-color: #2E8B57; /* Green active highlight like Raspberry Pi editor */
+  border-color: #2E8B57;
   box-shadow: 0 2px 6px rgba(0,0,0,0.06);
 }
 
@@ -374,4 +374,16 @@ body {
   width: 100%;
   border: none;
   background: #FFFFFF;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 960px) {
+  .workspace {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 240px 1fr 1fr;
+    overflow-y: auto;
+  }
+  body {
+    height: auto;
+  }
 }
