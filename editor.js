@@ -121,8 +121,94 @@ function renderStep() {
   nextStepBtn.disabled = currentStep === steps.length - 1;
 }
 
-prevStepBtn.addEventListener('click', () => { if (currentStep > 0) { currentStep--; renderStep(); } });
-nextStepBtn.addEventListener('click', () => { if (currentStep < steps.length - 1) { currentStep++; renderStep(); } });
+// Mechanical switch click + celebration chime via Web Audio API
+function playSwitchClick(isCelebration = false) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const now = ctx.currentTime;
+
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(isCelebration ? 620 : 420, now);
+    osc.frequency.exponentialRampToValueAtTime(140, now + 0.045);
+    gain.gain.setValueAtTime(0.25, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.05);
+
+    if (isCelebration) {
+      const chime = ctx.createOscillator();
+      const chimeGain = ctx.createGain();
+      chime.type = 'sine';
+      chime.frequency.setValueAtTime(587.33, now + 0.06);
+      chime.frequency.setValueAtTime(880, now + 0.14);
+      chimeGain.gain.setValueAtTime(0.18, now + 0.06);
+      chimeGain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+      chime.connect(chimeGain);
+      chimeGain.connect(ctx.destination);
+      chime.start(now + 0.06);
+      chime.stop(now + 0.4);
+    }
+  } catch (e) {}
+}
+
+// Confetti burst + celebration toast banner
+function triggerStepCelebration(completedStepNum, totalSteps) {
+  playSwitchClick(true);
+
+  const colors = ['#C86D51', '#9EB09A', '#FF7828', '#E85432', '#6E8C69'];
+  const rect = nextStepBtn.getBoundingClientRect();
+  const originX = rect.left + rect.width / 2;
+  const originY = rect.top;
+
+  for (let i = 0; i < 22; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'confetti-piece';
+    dot.style.left = originX + 'px';
+    dot.style.top = originY + 'px';
+    dot.style.backgroundColor = colors[i % colors.length];
+    const angle = (Math.random() * Math.PI) + Math.PI;
+    const dist = 60 + Math.random() * 110;
+    dot.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+    dot.style.setProperty('--dy', (Math.sin(angle) * dist + 40) + 'px');
+    document.body.appendChild(dot);
+    setTimeout(() => dot.remove(), 1000);
+  }
+
+  let toast = document.getElementById('celebrateToast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'celebrateToast';
+    toast.className = 'celebrate-toast';
+    document.body.appendChild(toast);
+  }
+  toast.textContent = completedStepNum === totalSteps
+    ? '🎉 Amazing! All ' + totalSteps + ' steps complete!'
+    : '✨ Step ' + completedStepNum + ' complete! Keep going!';
+  toast.classList.add('show');
+  clearTimeout(toast._timer);
+  toast._timer = setTimeout(() => toast.classList.remove('show'), 2200);
+}
+
+prevStepBtn.addEventListener('click', () => {
+  if (currentStep > 0) {
+    playSwitchClick(false);
+    currentStep--;
+    renderStep();
+  }
+});
+
+nextStepBtn.addEventListener('click', () => {
+  if (currentStep < steps.length - 1) {
+    const finishedStep = currentStep + 1;
+    currentStep++;
+    renderStep();
+    triggerStepCelebration(finishedStep, steps.length);
+  }
+});
 
 function parseStepsText(raw) {
   return raw.split('===STEP===').map(block => block.trim()).filter(Boolean).map(block => {
@@ -194,42 +280,43 @@ if (fontGrid) {
 
 function buildFullHTML() {
   let doc = files.html || '';
-  const baseTag = L + 'base href="' + window.location.href + '"' + R;
-  const styleTag = L + 'style' + R + '\n' + files.css + '\n' + L + '/style' + R;
-  const scriptTag = L + 'script' + R + '\n' + files.js + '\n' + L + '/script' + R;
+  const baseUrl = window.location.href.replace(/\/[^\/]*$/, '/');
+  const baseTag = L + 'base href="' + baseUrl + '"' + R;
 
-  if (doc.includes(L + 'head' + R)) {
-    doc = doc.replace(L + 'head' + R, L + 'head' + R + '\n  ' + baseTag);
-  } else {
-    doc = baseTag + '\n' + doc;
-  }
-
-  const linkRegex = new RegExp(L + 'link[^>]*style\\.css[^>]*' + R, 'i');
-  doc = doc.replace(linkRegex, styleTag);
-
-  const scriptRegex = new RegExp(L + 'script[^>]*script\\.js[^>]*' + R + '\\s*' + L + '/script' + R, 'i');
-  doc = doc.replace(scriptRegex, scriptTag);
-
-  return doc;
+const fixedCss = (files.css || '').replace(/url['"]?(fonts\/[^'")]+)['"]?/gi, (match, path) => {
+return 'url("' + baseUrl + path.replace(/ /g, '%20') + '")';
+});
+const styleTag = L + 'style' + R + '\n' + fixedCss + '\n' + L + '/style' + R;
+const scriptTag = L + 'script' + R + '\n' + files.js + '\n' + L + '/script' + R;
+if (doc.includes(L + 'head' + R)) {
+doc = doc.replace(L + 'head' + R, L + 'head' + R + '\n  ' + baseTag);
+} else {
+doc = baseTag + '\n' + doc;
 }
-
-function runCode() { preview.srcdoc = buildFullHTML(); }
+const linkRegex = new RegExp(L + 'link[^>]style\.css[^>]' + R, 'i');
+doc = doc.replace(linkRegex, styleTag);
+const scriptRegex = new RegExp(L + 'script[^>]script\.js[^>]' + R + '\s*' + L + '/script' + R, 'i');
+doc = doc.replace(scriptRegex, scriptTag);
+return doc;
+}
+function runCode() {
+playSwitchClick(false);
+preview.srcdoc = buildFullHTML();
+}
 document.getElementById('runBtn').addEventListener('click', runCode);
 document.getElementById('resetBtn').addEventListener('click', () => {
-  if (confirm('Clear all 3 files back to blank?')) {
-    files.html = ''; files.css = ''; files.js = '';
-    openTabs = ['html']; switchFile('html'); runCode();
-  }
+if (confirm('Clear all 3 files back to blank?')) {
+files.html = ''; files.css = ''; files.js = '';
+openTabs = ['html']; switchFile('html'); preview.srcdoc = buildFullHTML();
+}
 });
-
 function downloadProject() {
-  const blob = new Blob([buildFullHTML()], { type: 'text/html' });
-  const link = document.createElement('a');
-  link.href = URL.createObjectURL(blob);
-  link.download = 'my-pocket-click-website.html';
-  link.click();
+const blob = new Blob([buildFullHTML()], { type: 'text/html' });
+const link = document.createElement('a');
+link.href = URL.createObjectURL(blob);
+link.download = 'my-pocket-click-website.html';
+link.click();
 }
 document.getElementById('topDownloadBtn').addEventListener('click', downloadProject);
 document.getElementById('drawerDownloadBtn').addEventListener('click', downloadProject);
-
-runCode();
+preview.srcdoc = buildFullHTML();
