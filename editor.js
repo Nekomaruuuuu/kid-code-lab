@@ -141,6 +141,32 @@ function parseStepsText(raw) {
     return { title, desc, code, explain, tip };
   });
 }
+const customFonts = [
+  { name: 'Acidrop Demo', path: 'fonts/Acidrop Demo.ttf', family: 'StudioAcidrop' },
+  { name: 'Super Bubble', path: 'fonts/Super Bubble.ttf', family: 'StudioSuperBubble' }
+];
+
+const fontGrid = document.getElementById('fontGrid');
+if (fontGrid) {
+  customFonts.forEach(f => {
+    const card = document.createElement('div');
+    card.className = 'font-card';
+
+    const sample = document.createElement('div');
+    sample.className = 'font-sample';
+    sample.style.fontFamily = f.family;
+    sample.textContent = f.name + ' (AaBbCc)';
+
+    const path = document.createElement('div');
+    path.className = 'font-path';
+    path.textContent = f.path;
+
+    card.appendChild(sample);
+    card.appendChild(path);
+    fontGrid.appendChild(card);
+  });
+}
+
 
 fetch('steps.txt')
   .then(res => res.text())
