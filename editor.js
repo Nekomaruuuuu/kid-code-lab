@@ -1,23 +1,23 @@
 // 1. COMMENT-GUIDED STARTER FILES
 const starterTemplates = {
   html: [
-    "<!-- ========================================== -->",
-    "<!-- POCKET CLICK STUDIO: Follow Steps 1 to 20! -->",
-    "<!-- ========================================== -->",
+    "\x3C!-- ========================================== --\x3E",
+    "\x3C!-- POCKET CLICK STUDIO: Follow Steps 1 to 20! --\x3E",
+    "\x3C!-- ========================================== --\x3E",
     "",
-    "<!-- STEP 1-3: Top Navigation Bar (<header>) goes below -->",
-    "",
-    "",
-    "<!-- STEP 5-9: Hero Title & 4 Keychains (<section class=\"hero\">) goes below -->",
+    "\x3C!-- STEP 1-3: Top Navigation Bar (\x3Cheader\x3E) goes below --\x3E",
     "",
     "",
-    "<!-- STEP 11-12: New Arrivals Cards (<section class=\"arrivals\">) goes below -->",
+    "\x3C!-- STEP 5-9: Hero Title & 4 Keychains (\x3Csection class=\"hero\"\x3E) goes below --\x3E",
     "",
     "",
-    "<!-- STEP 15-16: About Collage & Watermark (<section class=\"about\">) goes below -->",
+    "\x3C!-- STEP 11-12: New Arrivals Cards (\x3Csection class=\"arrivals\"\x3E) goes below --\x3E",
     "",
     "",
-    "<!-- STEP 18: Bottom Footer (<footer>) goes below -->",
+    "\x3C!-- STEP 15-16: About Collage & Watermark (\x3Csection class=\"about\"\x3E) goes below --\x3E",
+    "",
+    "",
+    "\x3C!-- STEP 18: Bottom Footer (\x3Cfooter\x3E) goes below --\x3E",
     ""
   ].join("\n"),
 
@@ -74,37 +74,37 @@ let currentFile = "html";
 const steps = [
   {
     title: "Step 1: Create the Top Bar Box (index.html)",
-    desc: "HTML works like LEGO bricks! An opening tag <header> and closing tag </header> act like two slices of bread around a sandwich. Type this under STEP 1-3 in index.html:",
-    code: "<header class=\"top-bar\">\n  <div>&#9776; MENU</div>\n</header>",
+    desc: "HTML works like LEGO bricks! An opening tag \x3Cheader\x3E and closing tag \x3C/header\x3E act like two slices of bread around a sandwich. Type this under STEP 1-3 in index.html:",
+    code: "\x3Cheader class=\"top-bar\"\x3E\n  \x3Cdiv\x3E&#9776; MENU\x3C/div\x3E\n\x3C/header\x3E",
     explain: [
-      { word: "<header class=\"top-bar\">", text: "Creates the top strip of your website and gives it a nametag called top-bar." },
-      { word: "<div>", text: "A small invisible box used to hold words or pictures." },
+      { word: "\x3Cheader class=\"top-bar\"\x3E", text: "Creates the top strip of your website and gives it a nametag called top-bar." },
+      { word: "\x3Cdiv\x3E", text: "A small invisible box used to hold words or pictures." },
       { word: "&#9776;", text: "A secret computer code that draws three horizontal menu lines." },
-      { word: "</header>", text: "The forward slash (/) closes the header box so the browser knows it ends here." }
+      { word: "\x3C/header\x3E", text: "The forward slash (/) closes the header box so the browser knows it ends here." }
     ],
     tip: "Type these 3 lines in index.html, then click Click & Run at the top right!"
   },
   {
     title: "Step 2: Add the Brand Logo & Name (index.html)",
-    desc: "Now put your orange C logo and shop name inside <header> right below the MENU line:",
-    code: "  <div class=\"brand-lockup\">\n    <img src=\"images/logo.png\" class=\"brand-logo\">\n    <span class=\"brand-name\">POCKET CLICK</span>\n  </div>",
+    desc: "Now put your orange C logo and shop name inside \x3Cheader\x3E right below the MENU line:",
+    code: "  \x3Cdiv class=\"brand-lockup\"\x3E\n    \x3Cimg src=\"images/logo.png\" class=\"brand-logo\"\x3E\n    \x3Cspan class=\"brand-name\"\x3EPOCKET CLICK\x3C/span\x3E\n  \x3C/div\x3E",
     explain: [
       { word: "class=\"brand-lockup\"", text: "A container box that groups your logo and shop name together so they stay centered." },
-      { word: "<img>", text: "Short for image—puts a picture on your webpage (it does not need a closing tag!)." },
+      { word: "\x3Cimg\x3E", text: "Short for image—puts a picture on your webpage (it does not need a closing tag!)." },
       { word: "src=\"images/logo.png\"", text: "src stands for source—tells the browser to look inside the images folder for logo.png." },
-      { word: "<span>POCKET CLICK</span>", text: "Wraps a short word so we can paint it orange-red later." }
+      { word: "\x3Cspan\x3EPOCKET CLICK\x3C/span\x3E", text: "Wraps a short word so we can paint it orange-red later." }
     ],
     tip: "Press Click & Run—you will see your logo appear (it looks huge right now until we shrink it in Step 4!)."
   },
   {
     title: "Step 3: Add the Order Link (index.html)",
-    desc: "Add a clickable ORDER link on the right side of the top bar (right above </header>):",
-    code: "  <a href=\"#arrivals\" class=\"order-link\">ORDER &rarr;</a>",
+    desc: "Add a clickable ORDER link on the right side of the top bar (right above \x3C/header\x3E):",
+    code: "  \x3Ca href=\"#arrivals\" class=\"order-link\"\x3EORDER &rarr;\x3C/a\x3E",
     explain: [
-      { word: "<a href=\"#arrivals\">", text: "<a> stands for anchor (a clickable link). href=#arrivals jumps down to the products section!" },
+      { word: "\x3Ca href=\"#arrivals\"\x3E", text: "\x3Ca\x3E stands for anchor (a clickable link). href=#arrivals jumps down to the products section!" },
       { word: "&rarr;", text: "Secret symbol code for Right Arrow." }
     ],
-    tip: "Check that all 3 items (MENU, logo group, and ORDER) are inside <header>...</header>."
+    tip: "Check that all 3 items (MENU, logo group, and ORDER) are inside \x3Cheader\x3E...\x3C/header\x3E."
   },
   {
     title: "Step 4: Unlock & Paint style.css",
@@ -122,10 +122,10 @@ const steps = [
   },
   {
     title: "Step 5: Create the Big Hero Title (index.html)",
-    desc: "Click back to the index.html tab! Under STEP 5-9, create a new <section> with our two big headline phrases:",
-    code: "<section class=\"hero\">\n  <span class=\"line-top\">CLICK</span>\n  <span class=\"line-bottom\">your vibe</span>\n</section>",
+    desc: "Click back to the index.html tab! Under STEP 5-9, create a new \x3Csection\x3E with our two big headline phrases:",
+    code: "\x3Csection class=\"hero\"\x3E\n  \x3Cspan class=\"line-top\"\x3ECLICK\x3C/span\x3E\n  \x3Cspan class=\"line-bottom\"\x3Eyour vibe\x3C/span\x3E\n\x3C/section\x3E",
     explain: [
-      { word: "<section class=\"hero\">", text: "Creates a big new section box on your page for the main showcase." },
+      { word: "\x3Csection class=\"hero\"\x3E", text: "Creates a big new section box on your page for the main showcase." },
       { word: "class=\"line-top\"", text: "Nametag for the top word CLICK." },
       { word: "class=\"line-bottom\"", text: "Nametag for the second phrase your vibe." }
     ],
@@ -160,16 +160,16 @@ const steps = [
     explain: [
       { word: "linear-gradient(...)", text: "Paints a 2-color rainbow behind the letters (half green, half orange-red)." },
       { word: "background-clip: text;", text: "Uses the letters like a cookie cutter so the paint only shows inside the letter shapes!" },
-      { word: "color: transparent;", text: "Makes the normal solid text invisible so the gradient behind it shines through." },
-      { word: ":hover", text: "A special trigger that only turns on when your mouse pointer touches the word." },
-      { word: "transition: 0.7s ease;", text: "Makes the color pour smoothly over 0.7 seconds instead of snapping." }
-    ],
-    tip: "Press Run, then move your mouse over CLICK and your vibe in Live Preview!"
-  },
-  {
+{ word: "color: transparent;", text: "Makes the normal solid text invisible so the gradient behind it shines through." },
+{ word: ":hover", text: "A special trigger that only turns on when your mouse pointer touches the word." },
+{ word: "transition: 0.7s ease;", text: "Makes the color pour smoothly over 0.7 seconds instead of snapping." }
+],
+tip: "Press Run, then move your mouse over CLICK and your vibe in Live Preview!"
+},
+{
 title: "Step 9: Add 4 Keychain Pictures (index.html)",
-desc: "Click back to index.html! Put these 4 keychain pictures INSIDE <section class="hero"> right below your vibe:",
-code: "  <img src="images/hero-floating-1.png" class="float-item tl">\n  <img src="images/hero-floating-2.png" class="float-item tr">\n  <img src="images/hero-floating-3.png" class="float-item bl">\n  <img src="images/hero-floating-4.png" class="float-item br">",
+desc: "Click back to index.html! Put these 4 keychain pictures INSIDE \x3Csection class="hero"\x3E right below your vibe:",
+code: "  \x3Cimg src="images/hero-floating-1.png" class="float-item tl"\x3E\n  \x3Cimg src="images/hero-floating-2.png" class="float-item tr"\x3E\n  \x3Cimg src="images/hero-floating-3.png" class="float-item bl"\x3E\n  \x3Cimg src="images/hero-floating-4.png" class="float-item br"\x3E",
 explain: [
 { word: "class="float-item tl"", text: "Gives each picture TWO nametags: float-item (for size & floating) and tl (top-left corner)." },
 { word: "tl, tr, bl, br", text: "Short nicknames for Top-Left, Top-Right, Bottom-Left, and Bottom-Right!" }
@@ -190,22 +190,22 @@ tip: "Press Run and click any of the 4 floating keychains in Live Preview!"
 },
 {
 title: "Step 11: Add New Arrivals Banner (index.html)",
-desc: "Open index.html and start the green New Arrivals section under STEP 11-12 (below ):",
-code: "<section id="arrivals" class="arrivals">\n  NEW ARRIVALS\n  <div class="cards">\n  \n",
+desc: "Open index.html and start the green New Arrivals section under STEP 11-12 (below \x3C/section\x3E):",
+code: "\x3Csection id="arrivals" class="arrivals"\x3E\n  \x3Ch2\x3ENEW ARRIVALS\x3C/h2\x3E\n  \x3Cdiv class="cards"\x3E\n  \x3C/div\x3E\n\x3C/section\x3E",
 explain: [
 { word: "id="arrivals"", text: "Gives this section an ID target so clicking ORDER at the top scrolls straight here!" },
-{ word: "NEW ARRIVALS", text: " is a big section heading tag." },
-{ word: "<div class="cards">", text: "An empty tray box that will hold our 3 keychain cards in the next step." }
+{ word: "\x3Ch2\x3ENEW ARRIVALS\x3C/h2\x3E", text: "\x3Ch2\x3E is a big section heading tag." },
+{ word: "\x3Cdiv class="cards"\x3E", text: "An empty tray box that will hold our 3 keychain cards in the next step." }
 ],
-tip: "Keep your cursor inside <div class="cards"> for Step 12!"
+tip: "Keep your cursor inside \x3Cdiv class="cards"\x3E for Step 12!"
 },
 {
 title: "Step 12: Add 3 Product Cards (index.html)",
-desc: "Type these 3 product cards INSIDE <div class="cards"> in index.html:",
-code: "    <div class="card">\n      <img src="images/plain-clicker.png">\n      Plain Clicker\n      RM 10.00\n    \n    <div class="card active">\n      <img src="images/cat-paw-clicker.png">\n      Cat Paw Clicker\n      RM 14.00\n    \n    <div class="card">\n      <img src="images/name-clicker.png">\n      Name Clicker\n      RM 16.00\n    ",
+desc: "Type these 3 product cards INSIDE \x3Cdiv class="cards"\x3E in index.html:",
+code: "    \x3Cdiv class="card"\x3E\n      \x3Cimg src="images/plain-clicker.png"\x3E\n      \x3Ch3\x3EPlain Clicker\x3C/h3\x3E\n      \x3Cp\x3ERM 10.00\x3C/p\x3E\n    \x3C/div\x3E\n    \x3Cdiv class="card active"\x3E\n      \x3Cimg src="images/cat-paw-clicker.png"\x3E\n      \x3Ch3\x3ECat Paw Clicker\x3C/h3\x3E\n      \x3Cp\x3ERM 14.00\x3C/p\x3E\n    \x3C/div\x3E\n    \x3Cdiv class="card"\x3E\n      \x3Cimg src="images/name-clicker.png"\x3E\n      \x3Ch3\x3EName Clicker\x3C/h3\x3E\n      \x3Cp\x3ERM 16.00\x3C/p\x3E\n    \x3C/div\x3E",
 explain: [
 { word: "class="card active"", text: "Gives the middle Cat Paw card an extra active nametag so it starts bigger in the spotlight!" },
-{ word: " and ", text: " shows each keychain name, and  shows the price underneath." }
+{ word: "\x3Ch3\x3E and \x3Cp\x3E", text: "\x3Ch3\x3E shows each keychain name, and \x3Cp\x3E shows the price underneath." }
 ],
 tip: "You can change the product names or RM prices to anything you want!"
 },
@@ -237,17 +237,17 @@ tip: "Press Click & Run, then click the left or right product cards in Live Prev
 {
 title: "Step 15: Add the About Collage (index.html)",
 desc: "Click back to index.html! Under STEP 15-16, add the 3D printing story and the 2 cat-paw assembly pictures:",
-code: "<section class="about">\n  <div class="about-grid">\n    <div class="about-text">\n      Crafted in 3D\n      Every keychain is 3D printed in matte PLA and fitted with real mechanical keyboard switches.\n    \n    <div class="about-pics">\n      <img src="images/detail-1.png" class="pic-sm">\n      <img src="images/detail-2.png" class="pic-lg">\n    \n  \n",
+code: "\x3Csection class="about"\x3E\n  \x3Cdiv class="about-grid"\x3E\n    \x3Cdiv class="about-text"\x3E\n      \x3Ch3\x3ECrafted in 3D\x3C/h3\x3E\n      \x3Cp\x3EEvery keychain is 3D printed in matte PLA and fitted with real mechanical keyboard switches.\x3C/p\x3E\n    \x3C/div\x3E\n    \x3Cdiv class="about-pics"\x3E\n      \x3Cimg src="images/detail-1.png" class="pic-sm"\x3E\n      \x3Cimg src="images/detail-2.png" class="pic-lg"\x3E\n    \x3C/div\x3E\n  \x3C/div\x3E\n\x3C/section\x3E",
 explain: [
-{ word: "<div class="about-grid">", text: "A 2-column box that will hold text on the left and pictures on the right." },
+{ word: "\x3Cdiv class="about-grid"\x3E", text: "A 2-column box that will hold text on the left and pictures on the right." },
 { word: "detail-1.png & detail-2.png", text: "Your 5-paw color wheel and exploded cat-paw switch diagram!" }
 ],
 tip: "Next we will add the giant CLICKS watermark right inside this section!"
 },
 {
 title: "Step 16: Add the Giant Watermark (index.html)",
-desc: "Add this single line right above  of your About section in index.html:",
-code: "  <div class="watermark" id="watermark">CLICKS",
+desc: "Add this single line right above \x3C/section\x3E of your About section in index.html:",
+code: "  \x3Cdiv class="watermark" id="watermark"\x3ECLICKS\x3C/div\x3E",
 explain: [
 { word: "id="watermark"", text: "Gives this huge background word a unique ID so JavaScript can slide it sideways when you scroll!" }
 ],
@@ -267,9 +267,9 @@ tip: "Press Click & Run and scroll down in Live Preview to see your cat-paw coll
 {
 title: "Step 18: Add the Bottom Footer (index.html)",
 desc: "Open index.html and add your closing footer strip at the very bottom under STEP 18:",
-code: "<footer class="mini-footer">\n  Made by Me • Pocket Click 3D\n  © 2026\n",
+code: "\x3Cfooter class="mini-footer"\x3E\n  \x3Cspan\x3EMade by Me • Pocket Click 3D\x3C/span\x3E\n  \x3Cspan\x3E© 2026\x3C/span\x3E\n\x3C/footer\x3E",
 explain: [
-{ word: "", text: "Creates the bottom closing bar of your webpage." },
+{ word: "\x3Cfooter\x3E", text: "Creates the bottom closing bar of your webpage." },
 { word: "• and ©", text: "• draws a middle dot and © draws the copyright symbol." }
 ],
 tip: "Replace Made by Me with your own name!"
@@ -325,11 +325,11 @@ workspace.classList.toggle("collapsed");
 const fileItems = document.querySelectorAll(".file-item");
 function updateLineNumbers() {
 const count = editor.value.split("\n").length;
-let html = "";
+let text = "";
 for (let i = 1; i <= count; i++) {
-html += i + "\n";
+text += i + "\n";
 }
-lineNumbers.textContent = html;
+lineNumbers.textContent = text;
 }
 function renderTabs() {
 editorTabsContainer.innerHTML = "";
@@ -394,7 +394,6 @@ p.textContent = s.desc;
 instructionBody.appendChild(p);
 const pre = document.createElement("pre");
 pre.className = "tut-snippet";
-pre.style.paddingTop = "0.75rem";
 pre.textContent = s.code;
 instructionBody.appendChild(pre);
 const ul = document.createElement("ul");
@@ -442,20 +441,18 @@ galleryGrid.appendChild(card);
 });
 // SAFE HTML BUILDER
 function buildFullHTML() {
-const lt = String.fromCharCode(60);
-const gt = String.fromCharCode(62);
 return [
-lt + "!DOCTYPE html" + gt,
-lt + "html" + gt,
-lt + "head" + gt,
-lt + "base href="" + window.location.href + """ + gt,
-lt + "style" + gt + "\n" + files.css + "\n" + lt + "/style" + gt,
-lt + "/head" + gt,
-lt + "body" + gt,
+"\x3C!DOCTYPE html\x3E",
+"\x3Chtml\x3E",
+"\x3Chead\x3E",
+"\x3Cbase href="" + window.location.href + ""\x3E",
+"\x3Cstyle\x3E\n" + files.css + "\n\x3C/style\x3E",
+"\x3C/head\x3E",
+"\x3Cbody\x3E",
 files.html,
-lt + "script" + gt + "\n" + files.js + "\n" + lt + "/script" + gt,
-lt + "/body" + gt,
-lt + "/html" + gt
+"\x3Cscript\x3E\n" + files.js + "\n\x3C/script\x3E",
+"\x3C/body\x3E",
+"\x3C/html\x3E"
 ].join("\n");
 }
 function runCode() {
