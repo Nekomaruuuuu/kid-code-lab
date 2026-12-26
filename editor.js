@@ -6,7 +6,7 @@ const fileNames = { html: 'index.html', css: 'style.css', js: 'script.js' };
 let openTabs = ['html'];
 let currentFile = 'html';
 let currentStep = 0;
-let steps = [];
+let steps = new Array();
 
 const editor = document.getElementById('codeEditor');
 const lineNumbers = document.getElementById('lineNumbers');
@@ -49,7 +49,7 @@ function renderTabs() {
       x.addEventListener('click', e => {
         e.stopPropagation();
         openTabs = openTabs.filter(t => t !== fileKey);
-        if (currentFile === fileKey) switchFile(openTabs[openTabs.length - 1]);
+        if (currentFile === fileKey) switchFile(openTabs.at(-1));
         else renderTabs();
       });
       tab.appendChild(x);
@@ -80,7 +80,7 @@ const nextStepBtn = document.getElementById('nextStepBtn');
 
 function renderStep() {
   if (!steps.length) return;
-  const s = steps[currentStep];
+  const s = steps.at(currentStep);
   instructionBody.innerHTML = '';
 
   const h3 = document.createElement('h3');
@@ -187,7 +187,7 @@ function triggerStepCelebration(completedStepNum, totalSteps) {
     dot.className = 'confetti-piece';
     dot.style.left = originX + 'px';
     dot.style.top = originY + 'px';
-    dot.style.backgroundColor = colors[i % colors.length];
+    dot.style.backgroundColor = colors.at(i % colors.length);
     const angle = (Math.random() * Math.PI) + Math.PI;
     const dist = 60 + Math.random() * 110;
     dot.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
@@ -230,18 +230,18 @@ nextStepBtn.addEventListener('click', () => {
 
 function parseStepsText(raw) {
   return raw.split('===STEP===').map(block => block.trim()).filter(Boolean).map(block => {
-    const title = (block.match(/TITLE:\s*(.*)/) || ['', ''])[1].trim();
-    const desc = (block.match(/DESC:\s*(.*)/) || ['', ''])[1].trim();
-    const tip = (block.match(/TIP:\s*(.*)/) || ['', ''])[1].trim();
+    const title = (block.match(/TITLE:\s*(.*)/) || new Array('', '')).at(1).trim();
+    const desc = (block.match(/DESC:\s*(.*)/) || new Array('', '')).at(1).trim();
+    const tip = (block.match(/TIP:\s*(.*)/) || new Array('', '')).at(1).trim();
     const codeMatch = block.match(/CODE:\n([\s\S]*?)\nEXPLAIN:/);
-    const code = codeMatch ? codeMatch[1] : '';
+    const code = codeMatch ? codeMatch.at(1) : '';
     const explainMatch = block.match(/EXPLAIN:\n([\s\S]*?)\nTIP:/);
-    const explain = explainMatch ? explainMatch[1].split('\n').filter(Boolean).map(line => {
+    const explain = explainMatch ? explainMatch.at(1).split('\n').filter(Boolean).map(line => {
       const idx = line.indexOf('::');
       return idx > -1
         ? { word: line.slice(0, idx).trim(), text: line.slice(idx + 2).trim() }
         : { word: 'Note', text: line.trim() };
-    }) : [];
+    }) : new Array();
     return { title, desc, code, explain, tip };
   });
 }
@@ -283,7 +283,7 @@ if (fontGrid) {
 
     const sample = document.createElement('div');
     sample.className = 'font-sample';
-    sample.style.fontFamily = f.family;
+sample.style.fontFamily = f.family;
 sample.textContent = f.name + ' (AaBbCc)';
 const path = document.createElement('div');
 path.className = 'font-path';
@@ -297,7 +297,7 @@ function checkStudentCode() {
 const html = files.html || '';
 const css = files.css || '';
 const js = files.js || '';
-const warnings = [];
+const warnings = new Array();
 if (css.includes(L + 'div') || css.includes(L + 'section') || css.includes(L + 'header')) {
 warnings.push('Oops! It looks like HTML tags (' + L + 'div' + R + ') were typed inside style.css. Move HTML tags into the index.html tab!');
 }
@@ -339,7 +339,7 @@ const badge = document.createElement('span');
 badge.className = 'coach-badge';
 badge.textContent = 'CODE COACH';
 const msg = document.createElement('div');
-msg.textContent = warnings[0];
+msg.textContent = warnings.at(0);
 banner.appendChild(badge);
 banner.appendChild(msg);
 banner.classList.add('show');
@@ -351,7 +351,7 @@ return true;
 }
 function buildFullHTML() {
 let doc = files.html || '';
-const baseUrl = window.location.href.split('#')[0].split('?')[0];
+const baseUrl = window.location.href.split('#').at(0).split('?').at(0);
 const folderUrl = baseUrl.endsWith('/') ? baseUrl : baseUrl.substring(0, baseUrl.lastIndexOf('/') + 1);
 const baseTag = L + 'base href="' + folderUrl + '"' + R;
 let fixedCss = files.css || '';
