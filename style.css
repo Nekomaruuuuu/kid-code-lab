@@ -127,17 +127,50 @@ body {
 .drawer-scroll h3 { font-size: 1.05rem; margin-bottom: 0.5rem; color: var(--studio-terracotta); }
 .drawer-scroll p { margin-bottom: 0.75rem; color: #3C403C; }
 
+.snippet-wrap {
+  position: relative;
+  margin: 0.5rem 0 0.9rem;
+}
+
 .tut-snippet {
   background: #F7F5F0;
   border: 1px solid var(--studio-border);
   border-radius: 8px;
-  padding: 0.75rem;
+  padding: 2rem 0.75rem 0.75rem;
   font-family: Consolas, monospace;
   font-size: 0.79rem;
   line-height: 1.45;
   white-space: pre-wrap;
   word-break: break-word;
-  margin: 0.5rem 0 0.9rem;
+  margin: 0;
+}
+
+.copy-code-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: #FFF;
+  border: 1px solid var(--studio-border);
+  color: var(--studio-ink);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.22rem 0.6rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.copy-code-btn:hover {
+  background: var(--studio-terracotta);
+  border-color: var(--studio-terracotta);
+  color: #FFF;
+}
+
+.copy-code-btn.copied {
+  background: var(--studio-sage);
+  border-color: var(--studio-sage);
+  color: #FFF;
 }
 
 .kid-explain-list { list-style: none; margin: 0.6rem 0 0.85rem; display: flex; flex-direction: column; gap: 0.55rem; }
@@ -230,6 +263,30 @@ body {
   color: #686E68;
   min-height: 38px;
 }
+
+.coach-alert {
+  background: #FFF4E5;
+  border-bottom: 2px solid #F59E0B;
+  color: #78350F;
+  padding: 0.65rem 1rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  display: none;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+.coach-alert.show { display: flex; }
+.coach-badge {
+  background: #F59E0B;
+  color: #FFF;
+  font-weight: 800;
+  font-size: 0.72rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 5px;
+  white-space: nowrap;
+  margin-top: 1px;
+}
+
 .code-wrap { flex: 1; display: flex; overflow: hidden; }
 .line-numbers {
   background: #FAF9F5;
@@ -284,7 +341,7 @@ body {
 .font-path { font-family: Consolas, monospace; font-size: 0.74rem; color: #686E68; }
 
 .full-pill-btn { width: 100%; padding: 0.7rem; border-radius: 999px; border: none; background: var(--studio-terracotta); color: #FFF; font-weight: 700; cursor: pointer; margin-top: 1rem; }
-/* STEP COMPLETE CELEBRATION TOAST & CONFETTI */
+
 .celebrate-toast {
   position: fixed;
   bottom: 22px;
@@ -305,7 +362,6 @@ body {
   pointer-events: none;
   transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
-
 .celebrate-toast.show {
   opacity: 1;
   transform: translateY(0) scale(1);
@@ -322,12 +378,6 @@ body {
 }
 
 @keyframes confettiDrop {
-  0% {
-    opacity: 1;
-    transform: translate(0, 0) rotate(0deg) scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(var(--dx), var(--dy)) rotate(320deg) scale(0.6);
-  }
+  0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(320deg) scale(0.6); }
 }
