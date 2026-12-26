@@ -1,4 +1,4 @@
-// 1. COMMENT-GUIDED STARTER FILES (Blank slate with signposts)
+// 1. COMMENT-GUIDED STARTER FILES
 const starterTemplates = {
   html: [
     "<!-- ========================================== -->",
@@ -61,6 +61,16 @@ const files = {
   js: starterTemplates.js
 };
 
+const fileNames = {
+  html: "index.html",
+  css: "style.css",
+  js: "script.js"
+};
+
+// Track which tabs are currently open (always starts with only index.html!)
+let openTabs = ["html"];
+let currentFile = "html";
+
 // 2. 20 DETAILED MICRO-STEPS FOR KIDS (Ages 8-17)
 const steps = [
   {
@@ -98,8 +108,8 @@ const steps = [
     tip: "Check that all 3 items (MENU, logo group, and ORDER) are inside <header>...</header>."
   },
   {
-    title: "Step 4: Paint & Arrange the Top Bar (style.css)",
-    desc: "Click the 'style.css' tab at the top of the editor! Let's paint the page cream, shrink the giant logo, and line items up neatly:",
+    title: "Step 4: Unlock & Paint style.css",
+    desc: "Click the 2nd icon (Code Files) on the green bar and click 'style.css' to open its tab! Then type these paint and layout rules under STEP 4:",
     code: 'body {\n  background-color: #F7F5F0;\n  font-family: "Times New Roman", serif;\n  margin: 0;\n}\n\n.top-bar {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 1.2rem 2rem;\n}\n\n.brand-lockup {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 0.3rem;\n}\n\n.brand-logo {\n  width: 64px;\n  height: 64px;\n  object-fit: contain;\n}\n\n.brand-name {\n  font-weight: bold;\n  color: #FF7828;\n}\n\n.order-link {\n  color: #252825;\n  text-decoration: none;\n  border-bottom: 1px solid #252825;\n}',
     explain: [
       { word: 'background-color: #F7F5F0;', text: 'Hex codes (#F7F5F0) are secret color recipes! This one paints the page warm cream.' },
@@ -155,10 +165,10 @@ const steps = [
       { word: ':hover', text: 'A special trigger that only turns on when your mouse pointer touches the word.' },
       { word: 'transition: 0.7s ease;', text: 'Makes the color pour smoothly over 0.7 seconds instead of snapping.' }
     ],
-    tip: "Press Run, then move your mouse over CLICK and your vibe in Live Preview!"
-  },
-  {
-    title: "Step 9: Add 4 Keychain Pictures (index.html)",
+tip: "Press Run, then move your mouse over CLICK and your vibe in Live Preview!"
+},
+{
+title: "Step 9: Add 4 Keychain Pictures (index.html)",
 desc: "Click back to 'index.html'! Put these 4 keychain pictures INSIDE <section class="hero"> right below 'your vibe':",
 code: '  \n  \n  \n  ',
 explain: [
@@ -213,8 +223,8 @@ explain: [
 tip: "Press Click & Run ▶ to see all 3 keychain cards lined up on the green banner!"
 },
 {
-title: "Step 14: Clickable Card Spotlight (script.js)",
-desc: "Click the 'script.js' tab! JavaScript is your website's remote control—it listens for clicks and moves the 'active' spotlight:",
+title: "Step 14: Unlock script.js & Click Cards!",
+desc: "Click the 2nd icon (Code Files) on the green bar and click 'script.js' to open the 3rd tab! Type this JavaScript so clicking any card brings it into the spotlight:",
 code: 'const cards = document.querySelectorAll(".card");\n\ncards.forEach(clickedCard => {\n  clickedCard.addEventListener("click", () => {\n    cards.forEach(c => c.classList.remove("active"));\n    clickedCard.classList.add("active");\n  });\n});',
 explain: [
 { word: 'document.querySelectorAll(".card")', text: 'Finds all 3 product cards on your page and saves them in a list named "cards".' },
@@ -292,158 +302,189 @@ const galleryImages = [
 "cat-paw-clicker.png", "name-clicker.png", "detail-1.png", "detail-2.png"
 ];
 let currentStep = 0;
-let currentFile = 'html';
-const editor = document.getElementById('codeEditor');
-const lineNumbers = document.getElementById('lineNumbers');
-const preview = document.getElementById('livePreview');
-const workspace = document.getElementById('workspace');
+const editor = document.getElementById("codeEditor");
+const lineNumbers = document.getElementById("lineNumbers");
+const preview = document.getElementById("livePreview");
+const workspace = document.getElementById("workspace");
+const editorTabsContainer = document.getElementById("editorTabs");
 // ICON RAIL SWITCHING
-const railBtns = document.querySelectorAll('.rail-btn[data-panel]');
-const drawerPanes = document.querySelectorAll('.drawer-pane');
+const railBtns = document.querySelectorAll(".rail-btn[data-panel]");
+const drawerPanes = document.querySelectorAll(".drawer-pane");
 railBtns.forEach(btn => {
-btn.addEventListener('click', () => {
-workspace.classList.remove('collapsed');
-railBtns.forEach(b => b.classList.remove('active'));
-drawerPanes.forEach(p => p.classList.remove('active'));
-btn.classList.add('active');
-document.getElementById('pane-' + btn.dataset.panel).classList.add('active');
+btn.addEventListener("click", () => {
+workspace.classList.remove("collapsed");
+railBtns.forEach(b => b.classList.remove("active"));
+drawerPanes.forEach(p => p.classList.remove("active"));
+btn.classList.add("active");
+document.getElementById("pane-" + btn.dataset.panel).classList.add("active");
 });
 });
-document.getElementById('collapseBtn').addEventListener('click', () => {
-workspace.classList.toggle('collapsed');
+document.getElementById("collapseBtn").addEventListener("click", () => {
+workspace.classList.toggle("collapsed");
 });
-// FILE TAB & SIDEBAR SYNC
-const fileItems = document.querySelectorAll('.file-item');
-const tabBtns = document.querySelectorAll('.tab-btn');
+// PROGRESSIVE VS CODE-STYLE TABS (Starts with index.html only!)
+const fileItems = document.querySelectorAll(".file-item");
 function updateLineNumbers() {
-const lines = editor.value.split('\n').length;
-lineNumbers.innerHTML = Array.from({ length: lines }, (_, i) => i + 1).join('
-');
+const lines = editor.value.split("\n").length;
+const nums = [];
+for (let i = 1; i <= lines; i++) {
+nums.push(i);
+}
+lineNumbers.innerHTML = nums.join("
+");
+}
+function renderTabs() {
+editorTabsContainer.innerHTML = "";
+openTabs.forEach(fileKey => {
+const tab = document.createElement("button");
+tab.className = "tab-btn" + (fileKey === currentFile ? " active" : "");
+tab.textContent = fileNames[fileKey];
+// Add close '×' button for style.css and script.js (keep index.html pinned)
+if (fileKey !== "html") {
+const closeSpan = document.createElement("span");
+closeSpan.textContent = " ×";
+closeSpan.style.marginLeft = "6px";
+closeSpan.style.opacity = "0.6";
+closeSpan.addEventListener("click", (e) => {
+e.stopPropagation();
+openTabs = openTabs.filter(t => t !== fileKey);
+if (currentFile === fileKey) {
+switchFile(openTabs[openTabs.length - 1]);
+} else {
+renderTabs();
+}
+});
+tab.appendChild(closeSpan);
+}
+tab.addEventListener("click", () => switchFile(fileKey));
+editorTabsContainer.appendChild(tab);
+});
 }
 function switchFile(fileKey) {
+if (!openTabs.includes(fileKey)) {
+openTabs.push(fileKey);
+}
 currentFile = fileKey;
-fileItems.forEach(el => el.classList.toggle('active', el.dataset.file === fileKey));
-tabBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.file === fileKey));
+fileItems.forEach(el => el.classList.toggle("active", el.dataset.file === fileKey));
 editor.value = files[currentFile];
 updateLineNumbers();
+renderTabs();
 }
-editor.value = files.html;
-updateLineNumbers();
-editor.addEventListener('input', () => {
+// Initialize with index.html only
+switchFile("html");
+editor.addEventListener("input", () => {
 files[currentFile] = editor.value;
 updateLineNumbers();
 });
-editor.addEventListener('scroll', () => {
+editor.addEventListener("scroll", () => {
 lineNumbers.scrollTop = editor.scrollTop;
 });
 fileItems.forEach(item => {
-item.addEventListener('click', () => switchFile(item.dataset.file));
-});
-tabBtns.forEach(btn => {
-btn.addEventListener('click', () => switchFile(btn.dataset.file));
+item.addEventListener("click", () => switchFile(item.dataset.file));
 });
 // RENDER 20 KID-FRIENDLY MISSION STEPS (NO COPY BUTTONS)
-const instructionBody = document.getElementById('instructionBody');
-const stepCounter = document.getElementById('stepCounter');
-const prevStepBtn = document.getElementById('prevStepBtn');
-const nextStepBtn = document.getElementById('nextStepBtn');
+const instructionBody = document.getElementById("instructionBody");
+const stepCounter = document.getElementById("stepCounter");
+const prevStepBtn = document.getElementById("prevStepBtn");
+const nextStepBtn = document.getElementById("nextStepBtn");
 function renderStep() {
 const s = steps[currentStep];
-instructionBody.innerHTML = '';
-const h3 = document.createElement('h3');
+instructionBody.innerHTML = "";
+const h3 = document.createElement("h3");
 h3.textContent = s.title;
 instructionBody.appendChild(h3);
-const p = document.createElement('p');
+const p = document.createElement("p");
 p.textContent = s.desc;
 instructionBody.appendChild(p);
-const pre = document.createElement('pre');
-pre.className = 'tut-snippet';
-pre.style.paddingTop = '0.75rem';
+const pre = document.createElement("pre");
+pre.className = "tut-snippet";
+pre.style.paddingTop = "0.75rem";
 pre.textContent = s.code;
 instructionBody.appendChild(pre);
-const ul = document.createElement('ul');
-ul.className = 'kid-explain-list';
+const ul = document.createElement("ul");
+ul.className = "kid-explain-list";
 s.explain.forEach(item => {
-const li = document.createElement('li');
-const badge = document.createElement('div');
-badge.className = 'kid-code-word';
+const li = document.createElement("li");
+const badge = document.createElement("div");
+badge.className = "kid-code-word";
 badge.textContent = item.word;
-const desc = document.createElement('div');
+const desc = document.createElement("div");
 desc.textContent = item.text;
 li.appendChild(badge);
 li.appendChild(desc);
 ul.appendChild(li);
 });
 instructionBody.appendChild(ul);
-const tip = document.createElement('div');
-tip.className = 'tip-box';
-tip.textContent = '💡 ' + s.tip;
+const tip = document.createElement("div");
+tip.className = "tip-box";
+tip.textContent = "💡 " + s.tip;
 instructionBody.appendChild(tip);
-stepCounter.textContent = (currentStep + 1) + ' of ' + steps.length;
+stepCounter.textContent = (currentStep + 1) + " of " + steps.length;
 prevStepBtn.disabled = currentStep === 0;
 nextStepBtn.disabled = currentStep === steps.length - 1;
 }
-prevStepBtn.addEventListener('click', () => {
+prevStepBtn.addEventListener("click", () => {
 if (currentStep > 0) { currentStep--; renderStep(); }
 });
-nextStepBtn.addEventListener('click', () => {
+nextStepBtn.addEventListener("click", () => {
 if (currentStep < steps.length - 1) { currentStep++; renderStep(); }
 });
 renderStep();
-// KEYCHAIN GALLERY (Shows picture + exact path so kids can type it)
-const galleryGrid = document.getElementById('galleryGrid');
+// KEYCHAIN GALLERY
+const galleryGrid = document.getElementById("galleryGrid");
 galleryImages.forEach(imgName => {
-const card = document.createElement('div');
-card.className = 'gallery-card';
-const img = document.createElement('img');
-img.src = 'images/' + imgName;
+const card = document.createElement("div");
+card.className = "gallery-card";
+const img = document.createElement("img");
+img.src = "images/" + imgName;
 img.alt = imgName;
-const span = document.createElement('span');
-span.textContent = 'images/' + imgName;
+const span = document.createElement("span");
+span.textContent = "images/" + imgName;
 card.appendChild(img);
 card.appendChild(span);
 galleryGrid.appendChild(card);
 });
 // SAFE HTML BUILDER
 function buildFullHTML() {
-const lt = '<';
-const gt = '>';
+const lt = "<";
+const gt = ">";
 return [
-lt + '!DOCTYPE html' + gt,
-lt + 'html' + gt,
-lt + 'head' + gt,
+lt + "!DOCTYPE html" + gt,
+lt + "html" + gt,
+lt + "head" + gt,
 lt + 'base href="' + window.location.href + '"' + gt,
-lt + 'style' + gt + '\n' + files.css + '\n' + lt + '/style' + gt,
-lt + '/head' + gt,
-lt + 'body' + gt,
+lt + "style" + gt + "\n" + files.css + "\n" + lt + "/style" + gt,
+lt + "/head" + gt,
+lt + "body" + gt,
 files.html,
-lt + 'script' + gt + '\n' + files.js + '\n' + lt + '/script' + gt,
-lt + '/body' + gt,
-lt + '/html' + gt
-].join('\n');
+lt + "script" + gt + "\n" + files.js + "\n" + lt + "/script" + gt,
+lt + "/body" + gt,
+lt + "/html" + gt
+].join("\n");
 }
 function runCode() {
 preview.srcdoc = buildFullHTML();
 }
-document.getElementById('runBtn').addEventListener('click', runCode);
+document.getElementById("runBtn").addEventListener("click", runCode);
 // RESET STARTER CODE BUTTON
-document.getElementById('resetBtn').addEventListener('click', () => {
-if (confirm('Reset all 3 files back to the starting comment guides?')) {
+document.getElementById("resetBtn").addEventListener("click", () => {
+if (confirm("Reset all 3 files back to the starting comment guides?")) {
 files.html = starterTemplates.html;
 files.css = starterTemplates.css;
 files.js = starterTemplates.js;
-switchFile('html');
+openTabs = ["html"];
+switchFile("html");
 runCode();
 }
 });
 // DOWNLOAD PROJECT BUTTONS
 function downloadProject() {
-const blob = new Blob([buildFullHTML()], { type: 'text/html' });
-const link = document.createElement('a');
+const blob = new Blob([buildFullHTML()], { type: "text/html" });
+const link = document.createElement("a");
 link.href = URL.createObjectURL(blob);
-link.download = 'my-pocket-click-website.html';
+link.download = "my-pocket-click-website.html";
 link.click();
 }
-document.getElementById('topDownloadBtn').addEventListener('click', downloadProject);
-document.getElementById('drawerDownloadBtn').addEventListener('click', downloadProject);
+document.getElementById("topDownloadBtn").addEventListener("click", downloadProject);
+document.getElementById("drawerDownloadBtn").addEventListener("click", downloadProject);
 runCode();
