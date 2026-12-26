@@ -127,7 +127,7 @@ cards.forEach(clickedCard =&gt; {
   }
 ];
 
-// 3. IMAGE GALLERY ITEMS (Matches your images/ folder)
+// 3. IMAGE GALLERY ITEMS
 const galleryImages = [
   "logo.png", "hero-floating-1.png", "hero-floating-2.png",
   "hero-floating-3.png", "hero-floating-4.png", "plain-clicker.png",
@@ -236,27 +236,30 @@ fileItems.forEach(item => {
   });
 });
 
+// SAFE HTML BUILDER FOR PREVIEW & DOWNLOAD
+function buildFullHTML() {
+  return [
+    '<!DOCTYPE html>',
+    '<html>',
+    '<head>',
+    '<base href="' + window.location.href + '">',
+'<' + 'style>' + files.css + '</' + 'style>',
+'',
+'',
+files.html,
+'<' + 'script>' + files.js + '</' + 'script>',
+'',
+''
+].join('\n');
+}
 // RUN LIVE OUTPUT
 function runCode() {
-  preview.srcdoc = `
-    <!DOCTYPE html>
-    <html>
-      <head>
-        <base href="${window.location.href}">
-${files.css}
-
-
-${files.html}
-${files.js}</script>
-
-
-`;
+preview.srcdoc = buildFullHTML();
 }
 document.getElementById('runBtn').addEventListener('click', runCode);
 // DOWNLOAD PROJECT BUTTONS
 function downloadProject() {
-const fullPage = <!DOCTYPE html>\n<html>\n<head>\n<style>\n${files.css}\n</style>\n</head>\n<body>\n${files.html}\n<script>\n${files.js}\n<\/script>\n</body>\n</html>;
-const blob = new Blob([fullPage], { type: 'text/html' });
+const blob = new Blob([buildFullHTML()], { type: 'text/html' });
 const link = document.createElement('a');
 link.href = URL.createObjectURL(blob);
 link.download = 'pocket-click-student.html';
