@@ -381,3 +381,30 @@ body {
   0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
   100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(320deg) scale(0.6); }
 }
+/* KID-FRIENDLY CODE COACH WARNING BOX */
+.coach-alert {
+  background: #FFF4E5;
+  border-bottom: 2px solid #F59E0B;
+  color: #78350F;
+  padding: 0.65rem 1rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  display: none;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+.coach-alert.show {
+  display: flex;
+}
+
+.coach-badge {
+  background: #F59E0B;
+  color: #FFF;
+  font-weight: 800;
+  font-size: 0.72rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 5px;
+  white-space: nowrap;
+  margin-top: 1px;
+}
