@@ -1,32 +1,193 @@
-/* KID-FRIENDLY CODE COACH WARNING BOX */
-.coach-alert {
-  background: #FFF4E5;
-  border-bottom: 2px solid #F59E0B;
-  color: #78350F;
-  padding: 0.65rem 1rem;
-  font-size: 0.82rem;
-  line-height: 1.45;
-  display: none;
-  align-items: flex-start;
-  gap: 0.55rem;
+const L = String.fromCharCode(60);
+const R = String.fromCharCode(62);
+
+const files = { html: '', css: '', js: '' };
+const fileNames = { html: 'index.html', css: 'style.css', js: 'script.js' };
+let openTabs = ['html'];
+let currentFile = 'html';
+let currentStep = 0;
+let steps = new Array();
+
+const editor = document.getElementById('codeEditor');
+const lineNumbers = document.getElementById('lineNumbers');
+const preview = document.getElementById('livePreview');
+const workspace = document.getElementById('workspace');
+const editorTabsContainer = document.getElementById('editorTabs');
+const fileItems = document.querySelectorAll('.file-item');
+
+document.querySelectorAll('.rail-btn[data-panel]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    workspace.classList.remove('collapsed');
+    document.querySelectorAll('.rail-btn[data-panel]').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.drawer-pane').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('pane-' + btn.dataset.panel).classList.add('active');
+  });
+});
+
+document.getElementById('collapseBtn').addEventListener('click', () => {
+  workspace.classList.toggle('collapsed');
+});
+
+function updateLineNumbers() {
+  const count = editor.value.split('\n').length;
+  let text = '';
+  for (let i = 1; i <= count; i++) text += i + '\n';
+  lineNumbers.textContent = text;
 }
 
-.coach-alert.show {
-  display: flex;
+function renderTabs() {
+  editorTabsContainer.innerHTML = '';
+  openTabs.forEach(fileKey => {
+    const tab = document.createElement('button');
+    tab.className = 'tab-btn' + (fileKey === currentFile ? ' active' : '');
+    tab.textContent = fileNames[fileKey];
+    if (fileKey !== 'html') {
+      const x = document.createElement('span');
+      x.textContent = ' ×';
+      x.style.marginLeft = '6px';
+      x.addEventListener('click', e => {
+        e.stopPropagation();
+        openTabs = openTabs.filter(t => t !== fileKey);
+        if (currentFile === fileKey) switchFile(openTabs.at(-1));
+        else renderTabs();
+      });
+      tab.appendChild(x);
+    }
+    tab.addEventListener('click', () => switchFile(fileKey));
+    editorTabsContainer.appendChild(tab);
+  });
 }
 
-.coach-badge {
-  background: #F59E0B;
-  color: #FFF;
-  font-weight: 800;
-  font-size: 0.72rem;
-  padding: 0.15rem 0.45rem;
-  border-radius: 5px;
-  white-space: nowrap;
-  margin-top: 1px;
+function switchFile(fileKey) {
+  if (!openTabs.includes(fileKey)) openTabs.push(fileKey);
+  currentFile = fileKey;
+  fileItems.forEach(el => el.classList.toggle('active', el.dataset.file === fileKey));
+  editor.value = files[currentFile];
+  updateLineNumbers();
+  renderTabs();
 }
+
+switchFile('html');
+editor.addEventListener('input', () => { files[currentFile] = editor.value; updateLineNumbers(); });
+editor.addEventListener('scroll', () => { lineNumbers.scrollTop = editor.scrollTop; });
+fileItems.forEach(item => item.addEventListener('click', () => switchFile(item.dataset.file)));
+
+const instructionBody = document.getElementById('instructionBody');
+const stepCounter = document.getElementById('stepCounter');
+const prevStepBtn = document.getElementById('prevStepBtn');
+const nextStepBtn = document.getElementById('nextStepBtn');
+
+function renderStep() {
+  if (!steps.length) return;
+  const s = steps.at(currentStep);
+  instructionBody.innerHTML = '';
+
+  const h3 = document.createElement('h3');
+  h3.textContent = s.title;
+  instructionBody.appendChild(h3);
+
+  const p = document.createElement('p');
+  p.textContent = s.desc;
+  instructionBody.appendChild(p);
+
+  const wrap = document.createElement('div');
+  wrap.className = 'snippet-wrap';
+
+  const copyBtn = document.createElement('button');
+  copyBtn.className = 'copy-code-btn';
+  copyBtn.textContent = 'Copy';
+  copyBtn.addEventListener('click', () => {
+    navigator.clipboard.writeText(s.code);
+    playSwitchClick('click');
+    copyBtn.textContent = 'Copied!';
+    copyBtn.classList.add('copied');
+    setTimeout(() => {
+      copyBtn.textContent = 'Copy';
+      copyBtn.classList.remove('copied');
+    }, 1500);
+  });
+
+  const pre = document.createElement('pre');
+  pre.className = 'tut-snippet';
+  pre.textContent = s.code;
+
+  wrap.appendChild(copyBtn);
+  wrap.appendChild(pre);
+  instructionBody.appendChild(wrap);
+
+  const ul = document.createElement('ul');
+  ul.className = 'kid-explain-list';
+  s.explain.forEach(item => {
+    const li = document.createElement('li');
+    const b = document.createElement('div');
+    b.className = 'kid-code-word';
+    b.textContent = item.word;
+    const d = document.createElement('div');
+    d.textContent = item.text;
+    li.appendChild(b);
+    li.appendChild(d);
+    ul.appendChild(li);
+  });
+  instructionBody.appendChild(ul);
+
+  const tip = document.createElement('div');
+  tip.className = 'tip-box';
+  tip.textContent = 'Tip: ' + s.tip;
+  instructionBody.appendChild(tip);
+
+  stepCounter.textContent = (currentStep + 1) + ' of ' + steps.length;
+  prevStepBtn.disabled = currentStep === 0;
+  nextStepBtn.disabled = currentStep === steps.length - 1;
+}
+
+function playSwitchClick(mode = 'click') {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const now = ctx.currentTime;
+
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(mode === 'celebrate' ? 620 : 420, now);
+    osc.frequency.exponentialRampToValueAtTime(140, now + 0.045);
+    gain.gain.setValueAtTime(0.25, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.05);
+
+    if (mode === 'celebrate') {
+      const chime = ctx.createOscillator();
+      const chimeGain = ctx.createGain();
+      chime.type = 'sine';
+      chime.frequency.setValueAtTime(587.33, now + 0.06);
+      chime.frequency.setValueAtTime(880, now + 0.14);
+      chimeGain.gain.setValueAtTime(0.18, now + 0.06);
+      chimeGain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+      chime.connect(chimeGain);
+      chimeGain.connect(ctx.destination);
+      chime.start(now + 0.06);
+      chime.stop(now + 0.4);
+    } else if (mode === 'warn') {
+      const boop = ctx.createOscillator();
+      const boopGain = ctx.createGain();
+      boop.type = 'sine';
+      boop.frequency.setValueAtTime(320, now + 0.05);
+      boop.frequency.setValueAtTime(240, now + 0.14);
+      boopGain.gain.setValueAtTime(0.2, now + 0.05);
+      boopGain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      boop.connect(boopGain);
+      boopGain.connect(ctx.destination);
+      boop.start(now + 0.05);
+      boop.stop(now + 0.3);
+    }
+  } catch (e) {}
+}
+
 function triggerStepCelebration(completedStepNum, totalSteps) {
-  playSwitchClick(true);
+  playSwitchClick('celebrate');
 
   const colors = ['#C86D51', '#9EB09A', '#FF7828', '#E85432', '#6E8C69'];
   const rect = nextStepBtn.getBoundingClientRect();
@@ -64,7 +225,7 @@ function triggerStepCelebration(completedStepNum, totalSteps) {
 
 prevStepBtn.addEventListener('click', () => {
   if (currentStep > 0) {
-    playSwitchClick(false);
+    playSwitchClick('click');
     currentStep--;
     renderStep();
   }
@@ -119,154 +280,130 @@ galleryImages.forEach(imgName => {
   span.textContent = 'images/' + imgName;
   card.appendChild(img);
   card.appendChild(span);
-  galleryGrid.appendChild(card);
+galleryGrid.appendChild(card);
 });
-
 const customFonts = [
-  { name: 'Acidrop Demo', path: 'fonts/Acidrop Demo.ttf', family: 'StudioAcidrop' },
-  { name: 'Super Bubble', path: 'fonts/Super Bubble.ttf', family: 'StudioSuperBubble' }
+{ name: 'Acidrop Demo', path: 'fonts/Acidrop Demo.ttf', family: 'StudioAcidrop' },
+{ name: 'Super Bubble', path: 'fonts/Super Bubble.ttf', family: 'StudioSuperBubble' }
 ];
 const fontGrid = document.getElementById('fontGrid');
 if (fontGrid) {
-  customFonts.forEach(f => {
-    const card = document.createElement('div');
-    card.className = 'font-card';
-
-    const sample = document.createElement('div');
-    sample.className = 'font-sample';
-    sample.style.fontFamily = f.family;
-    sample.textContent = f.name + ' (AaBbCc)';
-
-    const path = document.createElement('div');
-    path.className = 'font-path';
-    path.textContent = f.path;
-
-    card.appendChild(sample);
-    card.appendChild(path);
-    fontGrid.appendChild(card);
-  });
+customFonts.forEach(f => {
+const card = document.createElement('div');
+card.className = 'font-card';
+const sample = document.createElement('div');
+sample.className = 'font-sample';
+sample.style.fontFamily = f.family;
+sample.textContent = f.name + ' (AaBbCc)';
+const path = document.createElement('div');
+path.className = 'font-path';
+path.textContent = f.path;
+card.appendChild(sample);
+card.appendChild(path);
+fontGrid.appendChild(card);
+});
 }
-
 function checkStudentCode() {
-  const html = files.html || '';
-  const css = files.css || '';
-  const js = files.js || '';
-  const warnings = new Array();
-
-  if (css.includes(L + 'div') || css.includes(L + 'section') || css.includes(L + 'header')) {
-    warnings.push('Oops! It looks like HTML tags (' + L + 'div' + R + ') were typed inside style.css. Move HTML tags into the index.html tab!');
-  }
-
-  if (html.includes('.top-bar {') || html.includes('@font-face')) {
-    warnings.push('Oops! It looks like CSS styles were typed inside index.html. Move CSS rules into the style.css tab!');
-  }
-
-  ['div', 'section', 'header', 'footer'].forEach(tag => {
-    const openCount = (html.split(L + tag + ' ').length - 1) + (html.split(L + tag + R).length - 1);
-    const closeCount = html.split(L + '/' + tag + R).length - 1;
-    if (openCount > closeCount) {
-      warnings.push('Missing closing tag: You opened ' + openCount + ' ' + L + tag + R + ' tag(s), but only closed ' + closeCount + ' with ' + L + '/' + tag + R + '.');
-    } else if (closeCount > openCount) {
-      warnings.push('Extra closing tag: You have ' + closeCount + ' ' + L + '/' + tag + R + ' tags, which is more than your opening tags!');
-    }
-  });
-
-  if (css.trim().length > 10 && !html.includes('style.css')) {
-    warnings.push('Your style.css will not paint anything yet because index.html is missing ' + L + 'link rel="stylesheet" href="style.css"' + R + ' inside ' + L + 'head' + R + '!');
-  }
-
-  const openBraces = css.split('{').length - 1;
-  const closeBraces = css.split('}').length - 1;
-  if (openBraces !== closeBraces) {
-    warnings.push('Check your curly braces in style.css: You have ' + openBraces + ' "{" and ' + closeBraces + ' "}". Every "{" needs a matching "}"!');
-  }
-
-  if (js.trim().length > 10 && !html.includes('script.js')) {
-    warnings.push('Your script.js will not run yet until you add ' + L + 'script src="script.js" defer' + R + L + '/script' + R + ' at the bottom of index.html!');
-  }
-
-  let banner = document.getElementById('coachAlert');
-  if (!banner) {
-    banner = document.createElement('div');
-    banner.id = 'coachAlert';
-    banner.className = 'coach-alert';
-    const outputPane = document.querySelector('.output-pane');
-    const paneTab = outputPane.querySelector('.pane-tab');
-    outputPane.insertBefore(banner, paneTab.nextSibling);
-  }
-
-  if (warnings.length > 0) {
-    banner.innerHTML = '';
-    const badge = document.createElement('span');
-    badge.className = 'coach-badge';
-    badge.textContent = 'CODE COACH';
-    const msg = document.createElement('div');
-    msg.textContent = warnings.at(0);
-    banner.appendChild(badge);
-    banner.appendChild(msg);
-    banner.classList.add('show');
-    return false;
-  } else {
-    banner.classList.remove('show');
-    return true;
-  }
+const html = files.html || '';
+const css = files.css || '';
+const js = files.js || '';
+const warnings = new Array();
+if (css.includes(L + 'div') || css.includes(L + 'section') || css.includes(L + 'header')) {
+warnings.push('Oops! It looks like HTML tags (' + L + 'div' + R + ') were typed inside style.css. Move HTML tags into the index.html tab!');
 }
-
+if (html.includes('.top-bar {') || html.includes('@font-face')) {
+warnings.push('Oops! It looks like CSS styles were typed inside index.html. Move CSS rules into the style.css tab!');
+}
+['div', 'section', 'header', 'footer'].forEach(tag => {
+const openCount = (html.split(L + tag + ' ').length - 1) + (html.split(L + tag + R).length - 1);
+const closeCount = html.split(L + '/' + tag + R).length - 1;
+if (openCount > closeCount) {
+warnings.push('Missing closing tag: You opened ' + openCount + ' ' + L + tag + R + ' tag(s), but only closed ' + closeCount + ' with ' + L + '/' + tag + R + '.');
+} else if (closeCount > openCount) {
+warnings.push('Extra closing tag: You have ' + closeCount + ' ' + L + '/' + tag + R + ' tags, which is more than your opening tags!');
+}
+});
+if (css.trim().length > 10 && !html.includes('style.css')) {
+warnings.push('Your style.css will not paint anything yet because index.html is missing ' + L + 'link rel="stylesheet" href="style.css"' + R + ' inside ' + L + 'head' + R + '!');
+}
+const openBraces = css.split('{').length - 1;
+const closeBraces = css.split('}').length - 1;
+if (openBraces !== closeBraces) {
+warnings.push('Check your curly braces in style.css: You have ' + openBraces + ' "{" and ' + closeBraces + ' "}". Every "{" needs a matching "}"!');
+}
+if (js.trim().length > 10 && !html.includes('script.js')) {
+warnings.push('Your script.js will not run yet until you add ' + L + 'script src="script.js" defer' + R + L + '/script' + R + ' at the bottom of index.html!');
+}
+let banner = document.getElementById('coachAlert');
+if (!banner) {
+banner = document.createElement('div');
+banner.id = 'coachAlert';
+banner.className = 'coach-alert';
+const outputPane = document.querySelector('.output-pane');
+const paneTab = outputPane.querySelector('.pane-tab');
+outputPane.insertBefore(banner, paneTab.nextSibling);
+}
+if (warnings.length > 0) {
+banner.innerHTML = '';
+const badge = document.createElement('span');
+badge.className = 'coach-badge';
+badge.textContent = 'CODE COACH';
+const msg = document.createElement('div');
+msg.textContent = warnings.at(0);
+banner.appendChild(badge);
+banner.appendChild(msg);
+banner.classList.add('show');
+return false;
+} else {
+banner.classList.remove('show');
+return true;
+}
+}
 function buildFullHTML() {
-  let doc = files.html || '';
-  const baseUrl = window.location.href.split('#').at(0).split('?').at(0);
-  const folderUrl = baseUrl.endsWith('/') ? baseUrl : baseUrl.substring(0, baseUrl.lastIndexOf('/') + 1);
-  const baseTag = L + 'base href="' + folderUrl + '"' + R;
-
-  let fixedCss = files.css || '';
-  fixedCss = fixedCss.split('fonts/Acidrop Demo.ttf').join(folderUrl + 'fonts/Acidrop%20Demo.ttf');
-  fixedCss = fixedCss.split('fonts/Super Bubble.ttf').join(folderUrl + 'fonts/Super%20Bubble.ttf');
-
-  const styleTag = L + 'style' + R + '\n' + fixedCss + '\n' + L + '/style' + R;
-  const scriptTag = L + 'script' + R + '\n' + files.js + '\n' + L + '/script' + R;
-
-  if (doc.includes(L + 'head' + R)) {
-    doc = doc.replace(L + 'head' + R, L + 'head' + R + '\n  ' + baseTag);
-  } else {
-    doc = baseTag + '\n' + doc;
-  }
-
-  if (doc.includes('style.css')) {
-    doc = doc.split('\n').map(line => line.includes('style.css') ? styleTag : line).join('\n');
-  }
-
-  if (doc.includes('script.js')) {
-    doc = doc.split('\n').map(line => line.includes('script.js') ? scriptTag : line).join('\n');
-  }
-
-  return doc;
+let doc = files.html || '';
+const baseUrl = window.location.href.split('#').at(0).split('?').at(0);
+const folderUrl = baseUrl.endsWith('/') ? baseUrl : baseUrl.substring(0, baseUrl.lastIndexOf('/') + 1);
+const baseTag = L + 'base href="' + folderUrl + '"' + R;
+let fixedCss = files.css || '';
+fixedCss = fixedCss.split('fonts/Acidrop Demo.ttf').join(folderUrl + 'fonts/Acidrop%20Demo.ttf');
+fixedCss = fixedCss.split('fonts/Super Bubble.ttf').join(folderUrl + 'fonts/Super%20Bubble.ttf');
+const styleTag = L + 'style' + R + '\n' + fixedCss + '\n' + L + '/style' + R;
+const scriptTag = L + 'script' + R + '\n' + files.js + '\n' + L + '/script' + R;
+if (doc.includes(L + 'head' + R)) {
+doc = doc.replace(L + 'head' + R, L + 'head' + R + '\n  ' + baseTag);
+} else {
+doc = baseTag + '\n' + doc;
 }
-
+if (doc.includes('style.css')) {
+doc = doc.split('\n').map(line => line.includes('style.css') ? styleTag : line).join('\n');
+}
+if (doc.includes('script.js')) {
+doc = doc.split('\n').map(line => line.includes('script.js') ? scriptTag : line).join('\n');
+}
+return doc;
+}
 function runCode() {
-  playSwitchClick(false);
-  checkStudentCode();
-  preview.srcdoc = buildFullHTML();
+const isOk = checkStudentCode();
+playSwitchClick(isOk ? 'click' : 'warn');
+preview.srcdoc = buildFullHTML();
 }
-
 document.getElementById('runBtn').addEventListener('click', runCode);
 document.getElementById('resetBtn').addEventListener('click', () => {
-  if (confirm('Clear all 3 files back to blank?')) {
-    files.html = ''; files.css = ''; files.js = '';
-    openTabs = ['html']; switchFile('html');
-    const banner = document.getElementById('coachAlert');
-    if (banner) banner.classList.remove('show');
-    preview.srcdoc = buildFullHTML();
-  }
+if (confirm('Clear all 3 files back to blank?')) {
+files.html = ''; files.css = ''; files.js = '';
+openTabs = ['html']; switchFile('html');
+const banner = document.getElementById('coachAlert');
+if (banner) banner.classList.remove('show');
+preview.srcdoc = buildFullHTML();
+}
 });
-
 function downloadProject() {
-  const blob = new Blob([buildFullHTML()], { type: 'text/html' });
-  const link = document.createElement('a');
-  link.href = URL.createObjectURL(blob);
-  link.download = 'my-pocket-click-website.html';
-  link.click();
+const blob = new Blob([buildFullHTML()], { type: 'text/html' });
+const link = document.createElement('a');
+link.href = URL.createObjectURL(blob);
+link.download = 'my-pocket-click-website.html';
+link.click();
 }
 document.getElementById('topDownloadBtn').addEventListener('click', downloadProject);
 document.getElementById('drawerDownloadBtn').addEventListener('click', downloadProject);
-
 preview.srcdoc = buildFullHTML();
