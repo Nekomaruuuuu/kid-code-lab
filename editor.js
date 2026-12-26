@@ -1,177 +1,29 @@
-const L = String.fromCharCode(60);
-const R = String.fromCharCode(62);
-
-const files = { html: '', css: '', js: '' };
-const fileNames = { html: 'index.html', css: 'style.css', js: 'script.js' };
-let openTabs = ['html'];
-let currentFile = 'html';
-let currentStep = 0;
-let steps = new Array();
-
-const editor = document.getElementById('codeEditor');
-const lineNumbers = document.getElementById('lineNumbers');
-const preview = document.getElementById('livePreview');
-const workspace = document.getElementById('workspace');
-const editorTabsContainer = document.getElementById('editorTabs');
-const fileItems = document.querySelectorAll('.file-item');
-
-document.querySelectorAll('.rail-btn[data-panel]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    workspace.classList.remove('collapsed');
-    document.querySelectorAll('.rail-btn[data-panel]').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.drawer-pane').forEach(p => p.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById('pane-' + btn.dataset.panel).classList.add('active');
-  });
-});
-
-document.getElementById('collapseBtn').addEventListener('click', () => {
-  workspace.classList.toggle('collapsed');
-});
-
-function updateLineNumbers() {
-  const count = editor.value.split('\n').length;
-  let text = '';
-  for (let i = 1; i <= count; i++) text += i + '\n';
-  lineNumbers.textContent = text;
+/* KID-FRIENDLY CODE COACH WARNING BOX */
+.coach-alert {
+  background: #FFF4E5;
+  border-bottom: 2px solid #F59E0B;
+  color: #78350F;
+  padding: 0.65rem 1rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  display: none;
+  align-items: flex-start;
+  gap: 0.55rem;
 }
 
-function renderTabs() {
-  editorTabsContainer.innerHTML = '';
-  openTabs.forEach(fileKey => {
-    const tab = document.createElement('button');
-    tab.className = 'tab-btn' + (fileKey === currentFile ? ' active' : '');
-    tab.textContent = fileNames[fileKey];
-    if (fileKey !== 'html') {
-      const x = document.createElement('span');
-      x.textContent = ' ×';
-      x.style.marginLeft = '6px';
-      x.addEventListener('click', e => {
-        e.stopPropagation();
-        openTabs = openTabs.filter(t => t !== fileKey);
-        if (currentFile === fileKey) switchFile(openTabs.at(-1));
-        else renderTabs();
-      });
-      tab.appendChild(x);
-    }
-    tab.addEventListener('click', () => switchFile(fileKey));
-    editorTabsContainer.appendChild(tab);
-  });
+.coach-alert.show {
+  display: flex;
 }
 
-function switchFile(fileKey) {
-  if (!openTabs.includes(fileKey)) openTabs.push(fileKey);
-  currentFile = fileKey;
-  fileItems.forEach(el => el.classList.toggle('active', el.dataset.file === fileKey));
-  editor.value = files[currentFile];
-  updateLineNumbers();
-  renderTabs();
-}
-
-switchFile('html');
-editor.addEventListener('input', () => { files[currentFile] = editor.value; updateLineNumbers(); });
-editor.addEventListener('scroll', () => { lineNumbers.scrollTop = editor.scrollTop; });
-fileItems.forEach(item => item.addEventListener('click', () => switchFile(item.dataset.file)));
-
-const instructionBody = document.getElementById('instructionBody');
-const stepCounter = document.getElementById('stepCounter');
-const prevStepBtn = document.getElementById('prevStepBtn');
-const nextStepBtn = document.getElementById('nextStepBtn');
-
-function renderStep() {
-  if (!steps.length) return;
-  const s = steps.at(currentStep);
-  instructionBody.innerHTML = '';
-
-  const h3 = document.createElement('h3');
-  h3.textContent = s.title;
-  instructionBody.appendChild(h3);
-
-  const p = document.createElement('p');
-  p.textContent = s.desc;
-  instructionBody.appendChild(p);
-
-  const wrap = document.createElement('div');
-  wrap.className = 'snippet-wrap';
-
-  const copyBtn = document.createElement('button');
-  copyBtn.className = 'copy-code-btn';
-  copyBtn.textContent = 'Copy';
-  copyBtn.addEventListener('click', () => {
-    navigator.clipboard.writeText(s.code);
-    playSwitchClick(false);
-    copyBtn.textContent = 'Copied!';
-    copyBtn.classList.add('copied');
-    setTimeout(() => {
-      copyBtn.textContent = 'Copy';
-      copyBtn.classList.remove('copied');
-    }, 1500);
-  });
-
-  const pre = document.createElement('pre');
-  pre.className = 'tut-snippet';
-  pre.textContent = s.code;
-
-  wrap.appendChild(copyBtn);
-  wrap.appendChild(pre);
-  instructionBody.appendChild(wrap);
-
-  const ul = document.createElement('ul');
-  ul.className = 'kid-explain-list';
-  s.explain.forEach(item => {
-    const li = document.createElement('li');
-    const b = document.createElement('div');
-    b.className = 'kid-code-word';
-    b.textContent = item.word;
-    const d = document.createElement('div');
-    d.textContent = item.text;
-    li.appendChild(b);
-    li.appendChild(d);
-    ul.appendChild(li);
-  });
-  instructionBody.appendChild(ul);
-
-  const tip = document.createElement('div');
-  tip.className = 'tip-box';
-  tip.textContent = 'Tip: ' + s.tip;
-  instructionBody.appendChild(tip);
-
-  stepCounter.textContent = (currentStep + 1) + ' of ' + steps.length;
-  prevStepBtn.disabled = currentStep === 0;
-  nextStepBtn.disabled = currentStep === steps.length - 1;
-}
-
-function playSwitchClick(isCelebration = false) {
-  try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const now = ctx.currentTime;
-
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(isCelebration ? 620 : 420, now);
-    osc.frequency.exponentialRampToValueAtTime(140, now + 0.045);
-    gain.gain.setValueAtTime(0.25, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(now);
-    osc.stop(now + 0.05);
-
-    if (isCelebration) {
-      const chime = ctx.createOscillator();
-      const chimeGain = ctx.createGain();
-      chime.type = 'sine';
-      chime.frequency.setValueAtTime(587.33, now + 0.06);
-      chime.frequency.setValueAtTime(880, now + 0.14);
-      chimeGain.gain.setValueAtTime(0.18, now + 0.06);
-      chimeGain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
-      chime.connect(chimeGain);
-      chimeGain.connect(ctx.destination);
-      chime.start(now + 0.06);
-      chime.stop(now + 0.4);
-    }
-  } catch (e) {}
+.coach-badge {
+  background: #F59E0B;
+  color: #FFF;
+  font-weight: 800;
+  font-size: 0.72rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 5px;
+  white-space: nowrap;
+  margin-top: 1px;
 }
 function triggerStepCelebration(completedStepNum, totalSteps) {
   playSwitchClick(true);
