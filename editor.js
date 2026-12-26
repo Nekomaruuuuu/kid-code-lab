@@ -136,6 +136,11 @@ function renderStep() {
   tip.textContent = 'Tip: ' + s.tip;
   instructionBody.appendChild(tip);
 
+  const stepHint = document.createElement('div');
+  stepHint.id = 'stepHintBox';
+  stepHint.className = 'step-hint-alert';
+  instructionBody.appendChild(stepHint);
+
   stepCounter.textContent = (currentStep + 1) + ' of ' + steps.length;
   prevStepBtn.disabled = currentStep === 0;
   nextStepBtn.disabled = currentStep === steps.length - 1;
@@ -222,6 +227,100 @@ function triggerStepCelebration(completedStepNum, totalSteps) {
   clearTimeout(toast._timer);
   toast._timer = setTimeout(() => toast.classList.remove('show'), 2200);
 }
+function normalizeLine(str) {
+  return str.replace(/\s+/g, ' ').replace(/'/g, '"').trim();
+}
+
+function getTargetFileForStep(s) {
+  if (s.title.includes('(style.css)')) return 'css';
+  if (s.title.includes('(script.js)')) return 'js';
+  return 'html';
+}
+
+function showStepHint(titleText, reasonText, codeLineText) {
+  const box = document.getElementById('stepHintBox');
+  if (!box) return;
+  box.innerHTML = '';
+
+  const t = document.createElement('div');
+  t.className = 'step-hint-title';
+  t.textContent = '⚠️ ' + titleText;
+  box.appendChild(t);
+
+  const r = document.createElement('div');
+  r.textContent = reasonText;
+  box.appendChild(r);
+
+  if (codeLineText) {
+    const c = document.createElement('code');
+    c.className = 'step-hint-line';
+    c.textContent = codeLineText;
+    box.appendChild(c);
+  }
+
+  box.classList.add('show');
+  box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function clearStepHint() {
+  const box = document.getElementById('stepHintBox');
+  if (box) box.classList.remove('show');
+}
+
+function validateCurrentStep() {
+  if (!steps.length) return true;
+  const s = steps.at(currentStep);
+  const targetKey = getTargetFileForStep(s);
+  const targetName = fileNames[targetKey];
+  const studentCode = files[targetKey] || '';
+
+  const studentLines = studentCode.split('\n').map(normalizeLine).filter(Boolean);
+  const requiredLines = s.code.split('\n').map(l => l.trim()).filter(Boolean);
+
+  if (studentLines.length === 0) {
+    const otherFileWithCode = Object.keys(files).find(k => k !== targetKey && (files[k] || '').trim().length > 0 && currentFile === k);
+    if (otherFileWithCode) {
+      showStepHint(
+        'Wrong File Tab!',
+        'You are currently typing inside ' + fileNames[otherFileWithCode] + ', but this step belongs in ' + targetName + '. Open ' + targetName + ' from the 2nd icon (Code Files) first!',
+        ''
+      );
+    } else {
+      showStepHint(
+        'Nothing Typed Yet!',
+        'Type the code from this step into ' + targetName + ' before moving to the next step.',
+        requiredLines.at(0)
+      );
+    }
+    return false;
+  }
+
+  for (let i = 0; i < requiredLines.length; i++) {
+    const rawReq = requiredLines.at(i);
+    const normReq = normalizeLine(rawReq);
+    if (!studentLines.includes(normReq)) {
+      const firstWord = normReq.split(' ').at(0);
+      const nearMatchIndex = studentLines.findIndex(sl => sl.startsWith(firstWord) && firstWord.length > 2);
+      if (nearMatchIndex > -1) {
+        showStepHint(
+          'Check Spelling on Line ' + (nearMatchIndex + 1) + ' in ' + targetName,
+          'Line ' + (nearMatchIndex + 1) + ' in your ' + targetName + ' has a small typo or missing symbol compared to the step code:',
+          'Expected: ' + rawReq
+        );
+      } else {
+        showStepHint(
+          'Missing Code Line in ' + targetName,
+          'Line ' + (i + 1) + ' of this step is missing or misplaced in ' + targetName + ':',
+          rawReq
+        );
+      }
+      return false;
+    }
+  }
+
+  clearStepHint();
+  return true;
+}
 
 prevStepBtn.addEventListener('click', () => {
   if (currentStep > 0) {
@@ -233,6 +332,12 @@ prevStepBtn.addEventListener('click', () => {
 
 nextStepBtn.addEventListener('click', () => {
   if (currentStep < steps.length - 1) {
+    const stepPassed = validateCurrentStep();
+    checkStudentCode();
+    if (!stepPassed) {
+      playSwitchClick('warn');
+      return;
+    }
     const finishedStep = currentStep + 1;
     currentStep++;
     renderStep();
@@ -280,111 +385,128 @@ galleryImages.forEach(imgName => {
   span.textContent = 'images/' + imgName;
   card.appendChild(img);
   card.appendChild(span);
-galleryGrid.appendChild(card);
+  galleryGrid.appendChild(card);
 });
+
 const customFonts = new Array(
-{ name: 'Acidrop Demo', path: 'fonts/Acidrop Demo.ttf', family: 'StudioAcidrop' },
-{ name: 'Super Bubble', path: 'fonts/Super Bubble.ttf', family: 'StudioSuperBubble' }
+  { name: 'Acidrop Demo', path: 'fonts/Acidrop Demo.ttf', family: 'StudioAcidrop' },
+  { name: 'Super Bubble', path: 'fonts/Super Bubble.ttf', family: 'StudioSuperBubble' }
 );
 const fontGrid = document.getElementById('fontGrid');
 if (fontGrid) {
-customFonts.forEach(f => {
-const card = document.createElement('div');
-card.className = 'font-card';
-const sample = document.createElement('div');
-sample.className = 'font-sample';
-sample.style.fontFamily = f.family;
-sample.textContent = f.name + ' (AaBbCc)';
-const path = document.createElement('div');
-path.className = 'font-path';
-path.textContent = f.path;
-card.appendChild(sample);
-card.appendChild(path);
-fontGrid.appendChild(card);
-});
+  customFonts.forEach(f => {
+    const card = document.createElement('div');
+    card.className = 'font-card';
+    const sample = document.createElement('div');
+    sample.className = 'font-sample';
+    sample.style.fontFamily = f.family;
+    sample.textContent = f.name + ' (AaBbCc)';
+    const path = document.createElement('div');
+    path.className = 'font-path';
+    path.textContent = f.path;
+    card.appendChild(sample);
+    card.appendChild(path);
+    fontGrid.appendChild(card);
+  });
 }
+
 function checkStudentCode() {
-const html = files.html || '';
-const css = files.css || '';
-const js = files.js || '';
-const warnings = new Array();
-if (css.includes(L + 'div') || css.includes(L + 'section') || css.includes(L + 'header')) {
-warnings.push('Oops! It looks like HTML tags (' + L + 'div' + R + ') were typed inside style.css. Move HTML tags into the index.html tab!');
+  const html = files.html || '';
+  const css = files.css || '';
+  const js = files.js || '';
+  const warnings = new Array();
+
+  if (css.includes(L + 'div') || css.includes(L + 'section') || css.includes(L + 'header')) {
+    warnings.push('Oops! It looks like HTML tags (' + L + 'div' + R + ') were typed inside style.css. Move HTML tags into the index.html tab!');
+  }
+
+  if (html.includes('.top-bar {') || html.includes('@font-face')) {
+    warnings.push('Oops! It looks like CSS styles were typed inside index.html. Move CSS rules into the style.css tab!');
+  }
+
+  ['div', 'section', 'header', 'footer'].forEach(tag => {
+    const openCount = (html.split(L + tag + ' ').length - 1) + (html.split(L + tag + R).length - 1);
+    const closeCount = html.split(L + '/' + tag + R).length - 1;
+    if (openCount > closeCount) {
+      warnings.push('Missing closing tag: You opened ' + openCount + ' ' + L + tag + R + ' tag(s), but only closed ' + closeCount + ' with ' + L + '/' + tag + R + '.');
+    } else if (closeCount > openCount) {
+      warnings.push('Extra closing tag: You have ' + closeCount + ' ' + L + '/' + tag + R + ' tags, which is more than your opening tags!');
+    }
+  });
+
+  if (css.trim().length > 10 && !html.includes('style.css')) {
+    warnings.push('Your style.css will not paint anything yet because index.html is missing ' + L + 'link rel="stylesheet" href="style.css"' + R + ' inside ' + L + 'head' + R + '!');
+  }
+
+  const openBraces = css.split('{').length - 1;
+  const closeBraces = css.split('}').length - 1;
+  if (openBraces !== closeBraces) {
+    warnings.push('Check your curly braces in style.css: You have ' + openBraces + ' "{" and ' + closeBraces + ' "}". Every "{" needs a matching "}"!');
+  }
+
+  if (js.trim().length > 10 && !html.includes('script.js')) {
+    warnings.push('Your script.js will not run yet until you add ' + L + 'script src="script.js" defer' + R + L + '/script' + R + ' at the bottom of index.html!');
+  }
+
+  let banner = document.getElementById('coachAlert');
+  if (!banner) {
+    banner = document.createElement('div');
+    banner.id = 'coachAlert';
+    banner.className = 'coach-alert';
+    const outputPane = document.querySelector('.output-pane');
+    const paneTab = outputPane.querySelector('.pane-tab');
+    outputPane.insertBefore(banner, paneTab.nextSibling);
+  }
+
+  if (warnings.length > 0) {
+    banner.innerHTML = '';
+    const badge = document.createElement('span');
+    badge.className = 'coach-badge';
+    badge.textContent = 'CODE COACH';
+    const msg = document.createElement('div');
+    msg.textContent = warnings.at(0);
+    banner.appendChild(badge);
+    banner.appendChild(msg);
+    banner.classList.add('show');
+    return false;
+  } else {
+    banner.classList.remove('show');
+    return true;
+  }
 }
-if (html.includes('.top-bar {') || html.includes('@font-face')) {
-warnings.push('Oops! It looks like CSS styles were typed inside index.html. Move CSS rules into the style.css tab!');
-}
-['div', 'section', 'header', 'footer'].forEach(tag => {
-const openCount = (html.split(L + tag + ' ').length - 1) + (html.split(L + tag + R).length - 1);
-const closeCount = html.split(L + '/' + tag + R).length - 1;
-if (openCount > closeCount) {
-warnings.push('Missing closing tag: You opened ' + openCount + ' ' + L + tag + R + ' tag(s), but only closed ' + closeCount + ' with ' + L + '/' + tag + R + '.');
-} else if (closeCount > openCount) {
-warnings.push('Extra closing tag: You have ' + closeCount + ' ' + L + '/' + tag + R + ' tags, which is more than your opening tags!');
-}
-});
-if (css.trim().length > 10 && !html.includes('style.css')) {
-warnings.push('Your style.css will not paint anything yet because index.html is missing ' + L + 'link rel="stylesheet" href="style.css"' + R + ' inside ' + L + 'head' + R + '!');
-}
-const openBraces = css.split('{').length - 1;
-const closeBraces = css.split('}').length - 1;
-if (openBraces !== closeBraces) {
-warnings.push('Check your curly braces in style.css: You have ' + openBraces + ' "{" and ' + closeBraces + ' "}". Every "{" needs a matching "}"!');
-}
-if (js.trim().length > 10 && !html.includes('script.js')) {
-warnings.push('Your script.js will not run yet until you add ' + L + 'script src="script.js" defer' + R + L + '/script' + R + ' at the bottom of index.html!');
-}
-let banner = document.getElementById('coachAlert');
-if (!banner) {
-banner = document.createElement('div');
-banner.id = 'coachAlert';
-banner.className = 'coach-alert';
-const outputPane = document.querySelector('.output-pane');
-const paneTab = outputPane.querySelector('.pane-tab');
-outputPane.insertBefore(banner, paneTab.nextSibling);
-}
-if (warnings.length > 0) {
-banner.innerHTML = '';
-const badge = document.createElement('span');
-badge.className = 'coach-badge';
-badge.textContent = 'CODE COACH';
-const msg = document.createElement('div');
-msg.textContent = warnings.at(0);
-banner.appendChild(badge);
-banner.appendChild(msg);
-banner.classList.add('show');
-return false;
-} else {
-banner.classList.remove('show');
-return true;
-}
-}
+
 function buildFullHTML() {
-let doc = files.html || '';
-const baseUrl = window.location.href.split('#').at(0).split('?').at(0);
-const folderUrl = baseUrl.endsWith('/') ? baseUrl : baseUrl.substring(0, baseUrl.lastIndexOf('/') + 1);
-const baseTag = L + 'base href="' + folderUrl + '"' + R;
-let fixedCss = files.css || '';
-fixedCss = fixedCss.split('fonts/Acidrop Demo.ttf').join(folderUrl + 'fonts/Acidrop%20Demo.ttf');
-fixedCss = fixedCss.split('fonts/Super Bubble.ttf').join(folderUrl + 'fonts/Super%20Bubble.ttf');
-const styleTag = L + 'style' + R + '\n' + fixedCss + '\n' + L + '/style' + R;
-const scriptTag = L + 'script' + R + '\n' + files.js + '\n' + L + '/script' + R;
-if (doc.includes(L + 'head' + R)) {
-doc = doc.replace(L + 'head' + R, L + 'head' + R + '\n  ' + baseTag);
-} else {
-doc = baseTag + '\n' + doc;
-}
-if (doc.includes('style.css')) {
-doc = doc.split('\n').map(line => line.includes('style.css') ? styleTag : line).join('\n');
-}
-if (doc.includes('script.js')) {
-doc = doc.split('\n').map(line => line.includes('script.js') ? scriptTag : line).join('\n');
+  let doc = files.html || '';
+  const baseUrl = window.location.href.split('#').at(0).split('?').at(0);
+  const folderUrl = baseUrl.endsWith('/') ? baseUrl : baseUrl.substring(0, baseUrl.lastIndexOf('/') + 1);
+  const baseTag = L + 'base href="' + folderUrl + '"' + R;
+
+  let fixedCss = files.css || '';
+  fixedCss = fixedCss.split('fonts/Acidrop Demo.ttf').join(folderUrl + 'fonts/Acidrop%20Demo.ttf');
+  fixedCss = fixedCss.split('fonts/Super Bubble.ttf').join(folderUrl + 'fonts/Super%20Bubble.ttf');
+
+  const styleTag = L + 'style' + R + '\n' + fixedCss + '\n' + L + '/style' + R;
+  const scriptTag = L + 'script' + R + '\n' + files.js + '\n' + L + '/script' + R;
+
+  if (doc.includes(L + 'head' + R)) {
+    doc = doc.replace(L + 'head' + R, L + 'head' + R + '\n  ' + baseTag);
+  } else {
+    doc = baseTag + '\n' + doc;
+  }
+
+  if (doc.includes('style.css')) {
+    doc = doc.split('\n').map(line => line.includes('style.css') ? styleTag : line).join('\n');
+  }
+
+  if (doc.includes('script.js')) {
+    doc = doc.split('\n').map(line => line.includes('script.js') ? scriptTag : line).join('\n');
 }
 return doc;
 }
 function runCode() {
-const isOk = checkStudentCode();
-playSwitchClick(isOk ? 'click' : 'warn');
+const syntaxOk = checkStudentCode();
+const stepOk = validateCurrentStep();
+playSwitchClick(syntaxOk && stepOk ? 'click' : 'warn');
 preview.srcdoc = buildFullHTML();
 }
 document.getElementById('runBtn').addEventListener('click', runCode);
@@ -394,6 +516,7 @@ files.html = ''; files.css = ''; files.js = '';
 openTabs = ['html']; switchFile('html');
 const banner = document.getElementById('coachAlert');
 if (banner) banner.classList.remove('show');
+clearStepHint();
 preview.srcdoc = buildFullHTML();
 }
 });
