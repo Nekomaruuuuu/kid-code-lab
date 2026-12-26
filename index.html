@@ -3,51 +3,101 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pocket Click — Student Code Editor</title>
+  <title>Pocket Click — Kid's Code Lab</title>
   <link rel="icon" type="image/png" href="images/logo.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- TOP HEADER BAR -->
-  <header class="editor-header">
+  <!-- TOP BAR -->
+  <header class="top-header">
     <div class="header-left">
-      <span class="logo-dot"></span>
-      <h1>Pocket Click Kid's Code Lab</h1>
+      <img src="images/logo.png" alt="Logo" class="header-logo">
+      <span class="project-badge">Pocket Click Starter</span>
     </div>
-    <div class="header-actions">
-      <button id="downloadBtn" class="btn-outline">Download Project</button>
-      <button id="runBtn" class="btn-primary">Run &#9654;</button>
+    <div class="header-right">
+      <button id="topDownloadBtn" class="pill-btn-outline">Download &#8595;</button>
+      <button id="runBtn" class="pill-btn-dark">Run &#9654;</button>
     </div>
   </header>
 
-  <!-- 3-COLUMN WORKSPACE -->
-  <main class="workspace">
-    
-    <!-- COLUMN 1: PROJECT FILES SIDEBAR -->
-    <aside class="sidebar">
-      <div class="sidebar-title">Project files</div>
-      <ul class="file-list">
-        <li class="file-item active" data-file="html">index.html</li>
-        <li class="file-item" data-file="css">style.css</li>
-        <li class="file-item" data-file="js">script.js</li>
-      </ul>
-      <div class="teacher-tip">
-        <strong>Tip for Kids:</strong><br>
-        Click a file above to edit its code, then press <b>Run &#9654;</b> to see your website update!
+  <!-- MAIN WORKSPACE -->
+  <main class="workspace" id="workspace">
+
+    <!-- FAR-LEFT VERTICAL ICON RAIL -->
+    <nav class="icon-rail">
+      <div class="rail-top">
+        <button class="rail-btn active" data-panel="instructions" title="Project instructions">📋</button>
+        <button class="rail-btn" data-panel="files" title="Project files">📄</button>
+        <button class="rail-btn" data-panel="gallery" title="Image Gallery">🖼️</button>
+        <button class="rail-btn" data-panel="save" title="Save &amp; download">💾</button>
       </div>
+      <button class="rail-btn collapse-btn" id="collapseBtn" title="Collapse sidebar">&laquo;</button>
+    </nav>
+
+    <!-- SWITCHABLE LEFT DRAWER -->
+    <aside class="drawer" id="drawer">
+      
+      <!-- TAB 1: PROJECT INSTRUCTIONS -->
+      <div class="drawer-pane active" id="pane-instructions">
+        <div class="drawer-header">Project instructions</div>
+        <div class="drawer-scroll" id="instructionBody"></div>
+        <div class="step-pager">
+          <button id="prevStepBtn" class="circle-nav" aria-label="Previous step">&lsaquo;</button>
+          <span id="stepCounter">1 of 5</span>
+          <button id="nextStepBtn" class="circle-nav" aria-label="Next step">&rsaquo;</button>
+        </div>
+      </div>
+
+      <!-- TAB 2: PROJECT FILES -->
+      <div class="drawer-pane" id="pane-files">
+        <div class="drawer-header">Project files</div>
+        <div class="drawer-scroll">
+          <ul class="file-list">
+            <li class="file-item active" data-file="html">&lt;&gt; index.html</li>
+            <li class="file-item" data-file="css"># style.css</li>
+            <li class="file-item" data-file="js">JS script.js</li>
+          </ul>
+          <div class="tip-box">
+            <strong>💡 Tip</strong><br>
+            Click a file above to edit its code, then press <b>Run &#9654;</b> to test!
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: IMAGE GALLERY -->
+      <div class="drawer-pane" id="pane-gallery">
+        <div class="drawer-header">Image Gallery</div>
+        <div class="drawer-scroll">
+          <p class="gallery-hint">Click any picture below to copy its <code>&lt;img&gt;</code> code!</p>
+          <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+      </div>
+
+      <!-- TAB 4: SAVE & DOWNLOAD -->
+      <div class="drawer-pane" id="pane-save">
+        <div class="drawer-header">Save &amp; download</div>
+        <div class="drawer-scroll">
+          <p class="save-desc">Download your finished Pocket Click webpage so you can keep it on your computer or open it anytime!</p>
+          <button id="drawerDownloadBtn" class="full-pill-btn">Download project &#8595;</button>
+        </div>
+      </div>
+
     </aside>
 
-    <!-- COLUMN 2: CODE EDITOR PANEL -->
-    <section class="code-panel">
-      <div class="panel-tab" id="activeFileName">index.html</div>
-      <textarea id="codeEditor" spellcheck="false"></textarea>
+    <!-- MIDDLE: CODE EDITOR WITH LINE NUMBERS -->
+    <section class="editor-pane">
+      <div class="pane-tab" id="activeFileLabel">index.html</div>
+      <div class="code-wrap">
+        <div class="line-numbers" id="lineNumbers">1</div>
+        <textarea id="codeEditor" spellcheck="false"></textarea>
+      </div>
     </section>
 
-    <!-- COLUMN 3: LIVE WEBSITE OUTPUT -->
-    <section class="preview-panel">
-      <div class="panel-tab">Live Output</div>
-      <iframe id="livePreview" title="Live Website Preview"></iframe>
+    <!-- RIGHT: LIVE OUTPUT PREVIEW -->
+    <section class="output-pane">
+      <div class="pane-tab">Live Output</div>
+      <iframe id="livePreview" title="Live Output"></iframe>
     </section>
 
   </main>
