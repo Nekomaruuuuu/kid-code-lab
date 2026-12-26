@@ -343,3 +343,42 @@ body {
   0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
   100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(320deg) scale(0.6); }
 }
+/* STEP GATEKEEPER HINT BOX INSIDE MISSION GUIDE */
+.step-hint-alert {
+  background: #FFF4E5;
+  border: 1.5px solid #F59E0B;
+  border-left: 5px solid #F59E0B;
+  color: #78350F;
+  border-radius: 8px;
+  padding: 0.75rem 0.85rem;
+  margin-top: 0.9rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  display: none;
+}
+
+.step-hint-alert.show {
+  display: block;
+}
+
+.step-hint-title {
+  font-weight: 800;
+  color: #B45309;
+  margin-bottom: 0.3rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.step-hint-line {
+  display: block;
+  margin-top: 0.4rem;
+  background: #FEF3C7;
+  border: 1px solid #FCD34D;
+  padding: 0.35rem 0.55rem;
+  border-radius: 6px;
+  font-family: Consolas, monospace;
+  font-size: 0.77rem;
+  color: #92400E;
+  word-break: break-word;
+}
