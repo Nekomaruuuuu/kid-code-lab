@@ -6,6 +6,7 @@ const fileNames = { html: 'index.html', css: 'style.css', js: 'script.js' };
 let openTabs = ['html'];
 let currentFile = 'html';
 let currentStep = 0;
+let steps = [];
 
 const editor = document.getElementById('codeEditor');
 const lineNumbers = document.getElementById('lineNumbers');
@@ -78,7 +79,7 @@ const prevStepBtn = document.getElementById('prevStepBtn');
 const nextStepBtn = document.getElementById('nextStepBtn');
 
 function renderStep() {
-  if (typeof steps === 'undefined' || !steps.length) return;
+  if (!steps.length) return;
   const s = steps[currentStep];
   instructionBody.innerHTML = '';
 
@@ -122,7 +123,13 @@ function renderStep() {
 
 prevStepBtn.addEventListener('click', () => { if (currentStep > 0) { currentStep--; renderStep(); } });
 nextStepBtn.addEventListener('click', () => { if (currentStep < steps.length - 1) { currentStep++; renderStep(); } });
-renderStep();
+
+fetch('steps.json')
+  .then(res => res.json())
+  .then(data => {
+    steps = data;
+    renderStep();
+  });
 
 const galleryImages = [
   'logo.png', 'hero-floating-1.png', 'hero-floating-2.png',
