@@ -4,12 +4,7 @@ const starterTemplates = {
   js: "// SCRIPT.JS: Your Website Remote Control\n\n// BONUS: Interactive JavaScript goes below!\n"
 };
 
-const files = {
-  html: starterTemplates.html,
-  css: starterTemplates.css,
-  js: starterTemplates.js
-};
-
+const files = { html: starterTemplates.html, css: starterTemplates.css, js: starterTemplates.js };
 const fileNames = { html: "index.html", css: "style.css", js: "script.js" };
 let openTabs = ["html"];
 let currentFile = "html";
@@ -110,117 +105,132 @@ const steps = [
   {
     title: "Step 10: Style Footer & Interactive JS!",
     desc: "Style your footer in style.css, then unlock script.js (2nd icon on left) to make the product cards clickable!",
-code: '/* In style.css: */\n.mini-footer { max-width: 900px; margin: 0 auto; padding: 1.5rem; display: flex; justify-content: space-between; color: #686E68; }\n\n// In script.js:\nconst cards = document.querySelectorAll(".card");\ncards.forEach(c => c.addEventListener("click", () => {\n  cards.forEach(x => x.classList.remove("active"));\n  c.classList.add("active");\n}));',
-explain: [
-{ word: "addEventListener", text: "Makes the cards switch spotlight whenever you click them!" }
-],
-tip: "Click Export HTML at the top right to download your finished website!"
-}
+    code: '/* In style.css: */\n.mini-footer { max-width: 900px; margin: 0 auto; padding: 1.5rem; display: flex; justify-content: space-between; color: #686E68; }\n\n// In script.js:\nconst cards = document.querySelectorAll(".card");\ncards.forEach(c => c.addEventListener("click", () => {\n  cards.forEach(x => x.classList.remove("active"));\n  c.classList.add("active");\n}));',
+    explain: [
+      { word: "addEventListener", text: "Makes the cards switch spotlight whenever you click them!" }
+    ],
+    tip: "Click Export HTML at the top right to download your finished website!"
+  }
 ];
+
 const galleryImages = ["logo.png", "hero-floating-1.png", "hero-floating-2.png", "hero-floating-3.png", "hero-floating-4.png", "plain-clicker.png", "cat-paw-clicker.png", "name-clicker.png", "detail-1.png", "detail-2.png"];
 let currentStep = 0;
+
 const editor = document.getElementById("codeEditor");
 const lineNumbers = document.getElementById("lineNumbers");
 const preview = document.getElementById("livePreview");
 const workspace = document.getElementById("workspace");
 const editorTabsContainer = document.getElementById("editorTabs");
 const fileItems = document.querySelectorAll(".file-item");
+
 document.querySelectorAll(".rail-btn[data-panel]").forEach(btn => {
-btn.addEventListener("click", () => {
-workspace.classList.remove("collapsed");
-document.querySelectorAll(".rail-btn[data-panel]").forEach(b => b.classList.remove("active"));
-document.querySelectorAll(".drawer-pane").forEach(p => p.classList.remove("active"));
-btn.classList.add("active");
-document.getElementById("pane-" + btn.dataset.panel).classList.add("active");
+  btn.addEventListener("click", () => {
+    workspace.classList.remove("collapsed");
+    document.querySelectorAll(".rail-btn[data-panel]").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".drawer-pane").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("pane-" + btn.dataset.panel).classList.add("active");
+  });
 });
-});
+
 document.getElementById("collapseBtn").addEventListener("click", () => workspace.classList.toggle("collapsed"));
+
 function updateLineNumbers() {
-const count = editor.value.split("\n").length;
-let text = "";
-for (let i = 1; i <= count; i++) text += i + "\n";
-lineNumbers.textContent = text;
+  const count = editor.value.split("\n").length;
+  let text = "";
+  for (let i = 1; i <= count; i++) text += i + "\n";
+  lineNumbers.textContent = text;
 }
+
 function renderTabs() {
-editorTabsContainer.innerHTML = "";
-openTabs.forEach(fileKey => {
-const tab = document.createElement("button");
-tab.className = "tab-btn" + (fileKey === currentFile ? " active" : "");
-tab.textContent = fileNames[fileKey];
-if (fileKey !== "html") {
-const x = document.createElement("span");
-x.textContent = " ×";
-x.style.marginLeft = "6px";
-x.addEventListener("click", e => {
-e.stopPropagation();
-openTabs = openTabs.filter(t => t !== fileKey);
-if (currentFile === fileKey) switchFile(openTabs[openTabs.length - 1]);
-else renderTabs();
-});
-tab.appendChild(x);
+  editorTabsContainer.innerHTML = "";
+  openTabs.forEach(fileKey => {
+    const tab = document.createElement("button");
+    tab.className = "tab-btn" + (fileKey === currentFile ? " active" : "");
+    tab.textContent = fileNames[fileKey];
+    if (fileKey !== "html") {
+      const x = document.createElement("span");
+      x.textContent = " ×";
+      x.style.marginLeft = "6px";
+      x.addEventListener("click", e => {
+        e.stopPropagation();
+        openTabs = openTabs.filter(t => t !== fileKey);
+        if (currentFile === fileKey) switchFile(openTabs[openTabs.length - 1]);
+        else renderTabs();
+      });
+      tab.appendChild(x);
+    }
+    tab.addEventListener("click", () => switchFile(fileKey));
+    editorTabsContainer.appendChild(tab);
+  });
 }
-tab.addEventListener("click", () => switchFile(fileKey));
-editorTabsContainer.appendChild(tab);
-});
-}
+
 function switchFile(fileKey) {
-if (!openTabs.includes(fileKey)) openTabs.push(fileKey);
-currentFile = fileKey;
-fileItems.forEach(el => el.classList.toggle("active", el.dataset.file === fileKey));
-editor.value = files[currentFile];
-updateLineNumbers();
-renderTabs();
+  if (!openTabs.includes(fileKey)) openTabs.push(fileKey);
+  currentFile = fileKey;
+  fileItems.forEach(el => el.classList.toggle("active", el.dataset.file === fileKey));
+  editor.value = files[currentFile];
+  updateLineNumbers();
+  renderTabs();
 }
+
 switchFile("html");
 editor.addEventListener("input", () => { files[currentFile] = editor.value; updateLineNumbers(); });
 editor.addEventListener("scroll", () => { lineNumbers.scrollTop = editor.scrollTop; });
 fileItems.forEach(item => item.addEventListener("click", () => switchFile(item.dataset.file)));
+
 const instructionBody = document.getElementById("instructionBody");
 const stepCounter = document.getElementById("stepCounter");
 const prevStepBtn = document.getElementById("prevStepBtn");
 const nextStepBtn = document.getElementById("nextStepBtn");
+
 function renderStep() {
-const s = steps[currentStep];
-instructionBody.innerHTML = "";
-const h3 = document.createElement("h3"); h3.textContent = s.title; instructionBody.appendChild(h3);
-const p = document.createElement("p"); p.textContent = s.desc; instructionBody.appendChild(p);
-const pre = document.createElement("pre"); pre.className = "tut-snippet"; pre.textContent = s.code; instructionBody.appendChild(pre);
-const ul = document.createElement("ul"); ul.className = "kid-explain-list";
-s.explain.forEach(item => {
-const li = document.createElement("li");
-const b = document.createElement("div"); b.className = "kid-code-word"; b.textContent = item.word;
-const d = document.createElement("div"); d.textContent = item.text;
-li.appendChild(b); li.appendChild(d); ul.appendChild(li);
-});
-instructionBody.appendChild(ul);
-const tip = document.createElement("div"); tip.className = "tip-box"; tip.textContent = "Tip: " + s.tip; instructionBody.appendChild(tip);
-stepCounter.textContent = (currentStep + 1) + " of " + steps.length;
-prevStepBtn.disabled = currentStep === 0;
-nextStepBtn.disabled = currentStep === steps.length - 1;
+  const s = steps[currentStep];
+  instructionBody.innerHTML = "";
+  const h3 = document.createElement("h3"); h3.textContent = s.title; instructionBody.appendChild(h3);
+  const p = document.createElement("p"); p.textContent = s.desc; instructionBody.appendChild(p);
+  const pre = document.createElement("pre"); pre.className = "tut-snippet"; pre.textContent = s.code; instructionBody.appendChild(pre);
+  const ul = document.createElement("ul"); ul.className = "kid-explain-list";
+  s.explain.forEach(item => {
+    const li = document.createElement("li");
+    const b = document.createElement("div"); b.className = "kid-code-word"; b.textContent = item.word;
+    const d = document.createElement("div"); d.textContent = item.text;
+    li.appendChild(b); li.appendChild(d); ul.appendChild(li);
+  });
+  instructionBody.appendChild(ul);
+  const tip = document.createElement("div"); tip.className = "tip-box"; tip.textContent = "Tip: " + s.tip; instructionBody.appendChild(tip);
+  stepCounter.textContent = (currentStep + 1) + " of " + steps.length;
+  prevStepBtn.disabled = currentStep === 0;
+  nextStepBtn.disabled = currentStep === steps.length - 1;
 }
+
 prevStepBtn.addEventListener("click", () => { if (currentStep > 0) { currentStep--; renderStep(); } });
 nextStepBtn.addEventListener("click", () => { if (currentStep < steps.length - 1) { currentStep++; renderStep(); } });
 renderStep();
+
 const galleryGrid = document.getElementById("galleryGrid");
 galleryImages.forEach(imgName => {
-const card = document.createElement("div"); card.className = "gallery-card";
-const img = document.createElement("img"); img.src = "images/" + imgName;
-const span = document.createElement("span"); span.textContent = "images/" + imgName;
-card.appendChild(img); card.appendChild(span); galleryGrid.appendChild(card);
+  const card = document.createElement("div"); card.className = "gallery-card";
+  const img = document.createElement("img"); img.src = "images/" + imgName;
+  const span = document.createElement("span"); span.textContent = "images/" + imgName;
+  card.appendChild(img); card.appendChild(span); galleryGrid.appendChild(card);
 });
+
 function buildFullHTML() {
-return L + "!DOCTYPE html" + R + "\n" + L + "html" + R + "\n" + L + "head" + R + "\n" + L + 'base href="' + window.location.href + '"' + R + "\n" + L + "style" + R + "\n" + files.css + "\n" + L + "/style" + R + "\n" + L + "/head" + R + "\n" + L + "body" + R + "\n" + files.html + "\n" + L + "script" + R + "\n" + files.js + "\n" + L + "/script" + R + "\n" + L + "/body" + R + "\n" + L + "/html" + R;
+  return L + "!DOCTYPE html" + R + "\n" + L + "html" + R + "\n" + L + "head" + R + "\n" + L + 'base href="' + window.location.href + '"' + R + "\n" + L + "style" + R + "\n" + files.css + "\n" + L + "/style" + R + "\n" + L + "/head" + R + "\n" + L + "body" + R + "\n" + files.html + "\n" + L + "script" + R + "\n" + files.js + "\n" + L + "/script" + R + "\n" + L + "/body" + R + "\n" + L + "/html" + R;
 }
+
 function runCode() { preview.srcdoc = buildFullHTML(); }
 document.getElementById("runBtn").addEventListener("click", runCode);
 document.getElementById("resetBtn").addEventListener("click", () => {
-if (confirm("Reset all 3 files back to the starting comment guides?")) {
-files.html = starterTemplates.html; files.css = starterTemplates.css; files.js = starterTemplates.js;
-openTabs = ["html"]; switchFile("html"); runCode();
-}
+  if (confirm("Reset all 3 files back to the starting comment guides?")) {
+    files.html = starterTemplates.html; files.css = starterTemplates.css; files.js = starterTemplates.js;
+    openTabs = ["html"]; switchFile("html"); runCode();
+  }
 });
+
 function downloadProject() {
-const blob = new Blob([buildFullHTML()], { type: "text/html" });
+  const blob = new Blob([buildFullHTML()], { type: "text/html" });
 const link = document.createElement("a"); link.href = URL.createObjectURL(blob); link.download = "my-pocket-click-website.html"; link.click();
 }
 document.getElementById("topDownloadBtn").addEventListener("click", downloadProject);
