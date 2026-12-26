@@ -270,26 +270,28 @@ function clearStepHint() {
 
 function validateCurrentStep() {
   if (!steps.length) return true;
-  const s = steps.at(currentStep);
-  const targetKey = getTargetFileForStep(s);
-  const targetName = fileNames[targetKey];
-  const studentCode = files[targetKey] || '';
 
-  const studentLines = studentCode.split('\n').map(normalizeLine).filter(Boolean);
-  const requiredLines = s.code.split('\n').map(l => l.trim()).filter(Boolean);
+  for (let stepIdx = 0; stepIdx <= currentStep; stepIdx++) {
+    const s = steps.at(stepIdx);
+    const targetKey = getTargetFileForStep(s);
+    const targetName = fileNames[targetKey];
+    const studentCode = files[targetKey] || '';
 
-  if (studentLines.length === 0) {
-    const otherFileWithCode = Object.keys(files).find(k => k !== targetKey && (files[k] || '').trim().length > 0 && currentFile === k);
-    if (otherFileWithCode) {
-      showStepHint(
-        'Wrong File Tab!',
-        'You are typing inside ' + fileNames[otherFileWithCode] + ', but this step belongs in ' + targetName + '. Open ' + targetName + ' from the 2nd icon (Code Files) first!',
-        ''
-      );
+    const studentLines = studentCode.split('\n').map(normalizeLine).filter(Boolean);
+    const requiredLines = s.code.split('\n').map(l => l.trim()).filter(Boolean);
+
+    if (studentLines.length === 0) {
+      const otherFileWithCode = Object.keys(files).find(k => k !== targetKey && (files[k] || '').trim().length > 0 && currentFile === k);
+      if (otherFileWithCode) {
+        showStepHint(
+          'Wrong File Tab!',
+'You are typing inside ' + fileNames[otherFileWithCode] + ', but Step ' + (stepIdx + 1) + ' belongs in ' + targetName + '. Open ' + targetName + ' from the 2nd icon (Code Files) first!',
+''
+);
 } else {
 showStepHint(
-'Nothing Typed Yet!',
-'Type the code from this step into ' + targetName + ' before moving to the next step.',
+'Nothing Typed Yet in ' + targetName,
+'Type the code from Step ' + (stepIdx + 1) + ' into ' + targetName + ' before moving forward.',
 requiredLines.at(0)
 );
 }
@@ -303,18 +305,19 @@ const firstWord = normReq.split(' ').at(0);
 const nearMatchIndex = studentLines.findIndex(sl => sl.startsWith(firstWord) && firstWord.length > 2);
 if (nearMatchIndex > -1) {
 showStepHint(
-'Check Spelling on Line ' + (nearMatchIndex + 1) + ' in ' + targetName,
-'Line ' + (nearMatchIndex + 1) + ' in your ' + targetName + ' has a typo or missing symbol compared to this step:',
+'Check Spelling on Line ' + (nearMatchIndex + 1) + ' of ' + targetName,
+'Line ' + (nearMatchIndex + 1) + ' in your ' + targetName + ' file has a small typo or missing symbol compared to Step ' + (stepIdx + 1) + ':',
 'Expected: ' + rawReq
 );
 } else {
 showStepHint(
-'Missing Code Line in ' + targetName,
-'Line ' + (i + 1) + ' of this step is missing or misplaced in ' + targetName + ':',
+'Missing Code from Step ' + (stepIdx + 1) + ' in ' + targetName,
+'You are missing part #' + (i + 1) + ' from Step ' + (stepIdx + 1) + ''s code box inside ' + targetName + ':',
 rawReq
 );
 }
 return false;
+}
 }
 }
 clearStepHint();
