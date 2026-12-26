@@ -1,27 +1,23 @@
-// 1. STARTER FILES
 const files = {
   html: `<!-- Build your Pocket Click website step-by-step! -->\n`,
   css: `/* Add your CSS styles here! */\n`,
   js: `// Add your JavaScript interactivity here!\n`
 };
 
-// 2. KID-FRIENDLY STEP-BY-STEP INSTRUCTIONS (1 of 5)
 const steps = [
   {
-    title: "Add a header & logo",
-    body: `<p>Start by creating the top navigation bar with your orange <b>C</b> logo stacked above <b>POCKET CLICK</b>.</p>
-           <div class="tip-box"><strong>💡 Tip:</strong> The <span class="code-tag-pill">&lt;header&gt;</span> tag holds the top bar of your website.</div>
-           <p>Add this to <b>index.html</b>:</p>
-           <pre class="tut-snippet">&lt;header class="top-bar"&gt;
-  &lt;div&gt;&amp;#9776; MENU&lt;/div&gt;
-  &lt;div class="brand-lockup"&gt;
-    &lt;img src="images/logo.png" class="brand-logo"&gt;
-    &lt;span class="brand-name"&gt;POCKET CLICK&lt;/span&gt;
-  &lt;/div&gt;
-  &lt;a href="#"&gt;ORDER &amp;rarr;&lt;/a&gt;
-&lt;/header&gt;</pre>
-           <p>Then open <b>style.css</b> (📄 icon) and add:</p>
-           <pre class="tut-snippet">@font-face {
+    title: "1. Add Header & Stacked Logo",
+    desc: "Start by creating the top navigation bar with your orange C logo stacked above POCKET CLICK.",
+    tip: "The <header> tag holds the top bar of your website.",
+    htmlCode: `<header class="top-bar">
+  <div>&#9776; MENU</div>
+  <div class="brand-lockup">
+    <img src="images/logo.png" class="brand-logo">
+    <span class="brand-name">POCKET CLICK</span>
+  </div>
+  <a href="#" class="cart-tag">ORDER &rarr;</a>
+</header>`,
+    cssCode: `@font-face {
   font-family: 'Acidrop';
   src: url('fonts/Acidrop Demo.ttf') format('truetype');
 }
@@ -29,17 +25,18 @@ body { background: #F7F5F0; font-family: 'Times New Roman', serif; margin: 0; }
 .top-bar { display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 2rem; }
 .brand-lockup { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
 .brand-logo { width: 64px; height: 64px; object-fit: contain; }
-.brand-name { font-family: 'Acidrop', sans-serif; color: #FF7828; font-size: 0.95rem; }</pre>`
+.brand-name { font-family: 'Acidrop', sans-serif; color: #FF7828; font-size: 0.95rem; }
+.cart-tag { color: #252825; text-decoration: none; border-bottom: 1px solid #252825; }`
   },
   {
-    title: "Hero liquid title",
-    body: `<p>Now add the giant <b>CLICK your vibe</b> title below <span class="code-tag-pill">&lt;/header&gt;</span>!</p>
-           <pre class="tut-snippet">&lt;section class="hero"&gt;
-  &lt;span class="line-top"&gt;CLICK&lt;/span&gt;
-  &lt;span class="line-bottom"&gt;your vibe&lt;/span&gt;
-&lt;/section&gt;</pre>
-           <p>Add the liquid hover colors in <b>style.css</b>:</p>
-           <pre class="tut-snippet">@font-face {
+    title: "2. Hero Liquid Title",
+    desc: "Add the giant CLICK your vibe title below </header> with liquid hover color sweeps!",
+    tip: "Hover your mouse over CLICK and your vibe in Live Preview to see the liquid wave!",
+    htmlCode: `<section class="hero">
+  <span class="line-top">CLICK</span>
+  <span class="line-bottom">your vibe</span>
+</section>`,
+    cssCode: `@font-face {
   font-family: 'SuperBubble';
   src: url('fonts/Super Bubble.ttf') format('truetype');
 }
@@ -59,19 +56,19 @@ body { background: #F7F5F0; font-family: 'Times New Roman', serif; margin: 0; }
   -webkit-background-clip: text; color: transparent;
   transition: background-position 0.7s ease; cursor: pointer;
 }
-.line-bottom:hover { background-position: 0% 0; }</pre>`
+.line-bottom:hover { background-position: 0% 0; }`
   },
   {
-    title: "4 floating keychains",
-    body: `<p>Check the <b>Image Gallery</b> (🖼️ icon on the left) to see all your keychain pictures! Add 4 floating keychains inside your hero section:</p>
-           <pre class="tut-snippet">&lt;div class="stage"&gt;
-  &lt;img src="images/hero-floating-1.png" class="float-item tl"&gt;
-  &lt;img src="images/hero-floating-2.png" class="float-item tr"&gt;
-  &lt;img src="images/hero-floating-3.png" class="float-item bl"&gt;
-  &lt;img src="images/hero-floating-4.png" class="float-item br"&gt;
-&lt;/div&gt;</pre>
-           <p>Add floating animation in <b>style.css</b>:</p>
-           <pre class="tut-snippet">@keyframes bob {
+    title: "3. 4 Floating Keychains",
+    desc: "Open Keychain Assets (3rd icon on the left) to see your images, then add 4 floating keychains!",
+    tip: "Click any keychain in Live Preview—it squishes down like a real mechanical key!",
+    htmlCode: `<div class="stage">
+  <img src="images/hero-floating-1.png" class="float-item tl">
+  <img src="images/hero-floating-2.png" class="float-item tr">
+  <img src="images/hero-floating-3.png" class="float-item bl">
+  <img src="images/hero-floating-4.png" class="float-item br">
+</div>`,
+    cssCode: `@keyframes bob {
   0%, 100% { transform: translateY(0px) rotate(-6deg); }
   50% { transform: translateY(-12px) rotate(4deg); }
 }
@@ -83,51 +80,50 @@ body { background: #F7F5F0; font-family: 'Times New Roman', serif; margin: 0; }
 }
 .float-item:active { transform: scale(0.85); animation: none; }
 .tl { top: 0; left: 5%; } .tr { top: 0; right: 5%; }
-.bl { bottom: 0; left: 10%; } .br { bottom: 0; right: 10%; }</pre>`
+.bl { bottom: 0; left: 10%; } .br { bottom: 0; right: 10%; }`
   },
   {
-    title: "New Arrivals cards",
-    body: `<p>Create the sage green showcase banner with 3 keychain cards in <b>index.html</b>:</p>
-           <pre class="tut-snippet">&lt;section class="arrivals"&gt;
-  &lt;h2&gt;NEW ARRIVALS&lt;/h2&gt;
-  &lt;div class="cards"&gt;
-    &lt;div class="card"&gt;
-      &lt;img src="images/plain-clicker.png"&gt;
-      &lt;h3&gt;Plain Clicker&lt;/h3&gt;&lt;p&gt;RM 10.00&lt;/p&gt;
-    &lt;/div&gt;
-    &lt;div class="card active"&gt;
-      &lt;img src="images/cat-paw-clicker.png"&gt;
-      &lt;h3&gt;Cat Paw Clicker&lt;/h3&gt;&lt;p&gt;RM 14.00&lt;/p&gt;
-    &lt;/div&gt;
-    &lt;div class="card"&gt;
-      &lt;img src="images/name-clicker.png"&gt;
-      &lt;h3&gt;Name Clicker&lt;/h3&gt;&lt;p&gt;RM 16.00&lt;/p&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-&lt;/section&gt;</pre>
-           <p>Style the cards in <b>style.css</b>:</p>
-           <pre class="tut-snippet">.arrivals { background: #9EB09A; color: white; padding: 2.5rem 1rem; text-align: center; }
+    title: "4. New Arrivals Cards",
+    desc: "Create the sage green showcase banner with our 3 fidget keychain cards.",
+    tip: "Try changing the RM prices in index.html!",
+    htmlCode: `<section class="arrivals">
+  <h2>NEW ARRIVALS</h2>
+  <div class="cards">
+    <div class="card">
+      <img src="images/plain-clicker.png">
+      <h3>Plain Clicker</h3><p>RM 10.00</p>
+    </div>
+    <div class="card active">
+      <img src="images/cat-paw-clicker.png">
+      <h3>Cat Paw Clicker</h3><p>RM 14.00</p>
+    </div>
+    <div class="card">
+      <img src="images/name-clicker.png">
+      <h3>Name Clicker</h3><p>RM 16.00</p>
+    </div>
+  </div>
+</section>`,
+    cssCode: `.arrivals { background: #9EB09A; color: white; padding: 2.5rem 1rem; text-align: center; }
 .cards { display: flex; justify-content: center; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; }
 .card { background: #B4C3B0; padding: 1rem; border-radius: 16px; width: 160px; cursor: pointer; transition: 0.3s; }
 .card.active { transform: scale(1.08); background: #C2D0BE; }
-.card img { width: 100px; height: 100px; object-fit: contain; }</pre>`
+.card img { width: 100px; height: 100px; object-fit: contain; }`
   },
   {
-    title: "Make cards clickable (JS)",
-    body: `<p>Open <b>script.js</b> (📄 icon) and add JavaScript so clicking any card pops it into the spotlight!</p>
-           <div class="tip-box"><strong>🎉 Final Step:</strong> Press <b>Run &#9654;</b> and click the left or right product cards!</div>
-           <pre class="tut-snippet">const cards = document.querySelectorAll('.card');
+    title: "5. Clickable Cards (JS)",
+    desc: "Switch to script.js (2nd icon on the left) and add JavaScript so clicking any card brings it forward!",
+    tip: "Press Click & Run, then tap the left or right keychain cards!",
+    jsCode: `const cards = document.querySelectorAll('.card');
 
-cards.forEach(clickedCard =&gt; {
-  clickedCard.addEventListener('click', () =&gt; {
-    cards.forEach(c =&gt; c.classList.remove('active'));
+cards.forEach(clickedCard => {
+  clickedCard.addEventListener('click', () => {
+    cards.forEach(c => c.classList.remove('active'));
     clickedCard.classList.add('active');
   });
-});</pre>`
+});`
   }
 ];
 
-// 3. IMAGE GALLERY ITEMS
 const galleryImages = [
   "logo.png", "hero-floating-1.png", "hero-floating-2.png",
   "hero-floating-3.png", "hero-floating-4.png", "plain-clicker.png",
@@ -152,27 +148,65 @@ railBtns.forEach(btn => {
     workspace.classList.remove('collapsed');
     railBtns.forEach(b => b.classList.remove('active'));
     drawerPanes.forEach(p => p.classList.remove('active'));
-
     btn.classList.add('active');
     document.getElementById('pane-' + btn.dataset.panel).classList.add('active');
   });
 });
 
-// COLLAPSE SIDEBAR BUTTON («)
 document.getElementById('collapseBtn').addEventListener('click', () => {
   workspace.classList.toggle('collapsed');
 });
 
-// TUTORIAL PAGER (1 of 5)
+// RENDER MISSION GUIDE & COPY BUTTONS
 const instructionBody = document.getElementById('instructionBody');
 const stepCounter = document.getElementById('stepCounter');
 const prevStepBtn = document.getElementById('prevStepBtn');
 const nextStepBtn = document.getElementById('nextStepBtn');
 
+function makeSnippetBox(label, codeText) {
+  const wrap = document.createElement('div');
+  wrap.className = 'snippet-wrap';
+
+  const copyBtn = document.createElement('button');
+  copyBtn.className = 'copy-mini-btn';
+  copyBtn.textContent = 'Copy ' + label;
+  copyBtn.addEventListener('click', () => {
+    navigator.clipboard.writeText(codeText);
+    copyBtn.textContent = 'Copied! ✓';
+    setTimeout(() => { copyBtn.textContent = 'Copy ' + label; }, 1200);
+  });
+
+  const pre = document.createElement('pre');
+  pre.className = 'tut-snippet';
+  pre.textContent = codeText;
+
+  wrap.appendChild(copyBtn);
+  wrap.appendChild(pre);
+  return wrap;
+}
+
 function renderStep() {
   const s = steps[currentStep];
-  instructionBody.innerHTML = `<h3>${s.title}</h3>${s.body}`;
-  stepCounter.textContent = `${currentStep + 1} of ${steps.length}`;
+  instructionBody.innerHTML = '';
+
+  const h3 = document.createElement('h3');
+  h3.textContent = s.title;
+  instructionBody.appendChild(h3);
+
+  const p = document.createElement('p');
+  p.textContent = s.desc;
+  instructionBody.appendChild(p);
+
+  if (s.htmlCode) instructionBody.appendChild(makeSnippetBox('HTML', s.htmlCode));
+  if (s.cssCode) instructionBody.appendChild(makeSnippetBox('CSS', s.cssCode));
+  if (s.jsCode) instructionBody.appendChild(makeSnippetBox('JS', s.jsCode));
+
+  const tip = document.createElement('div');
+  tip.className = 'tip-box';
+  tip.textContent = s.tip;
+  instructionBody.appendChild(tip);
+
+  stepCounter.textContent = (currentStep + 1) + ' of ' + steps.length;
   prevStepBtn.disabled = currentStep === 0;
   nextStepBtn.disabled = currentStep === steps.length - 1;
 }
@@ -187,23 +221,22 @@ nextStepBtn.addEventListener('click', () => {
 
 renderStep();
 
-// POPULATE IMAGE GALLERY WITH CLICK-TO-COPY
+// IMAGE GALLERY
 const galleryGrid = document.getElementById('galleryGrid');
 galleryImages.forEach(imgName => {
   const card = document.createElement('div');
   card.className = 'gallery-card';
-  card.innerHTML = `<img src="images/${imgName}" alt="${imgName}"><span>${imgName}</span>`;
+  card.innerHTML = '<img src="images/' + imgName + '" alt="' + imgName + '"><span>' + imgName + '</span>';
   card.addEventListener('click', () => {
-    const snippet = `<img src="images/${imgName}" alt="${imgName}">`;
-    navigator.clipboard.writeText(snippet);
+    navigator.clipboard.writeText('<img src="images/' + imgName + '" alt="' + imgName + '">');
     const label = card.querySelector('span');
-    label.textContent = "Copied! ✓";
-    setTimeout(() => label.textContent = imgName, 1200);
+    label.textContent = 'Copied! ✓';
+    setTimeout(() => { label.textContent = imgName; }, 1200);
   });
   galleryGrid.appendChild(card);
 });
 
-// FILE SWITCHING & LINE NUMBERS
+// EDITOR FILE SWITCHING & LINE NUMBERS
 const fileNames = { html: 'index.html', css: 'style.css', js: 'script.js' };
 const fileItems = document.querySelectorAll('.file-item');
 
@@ -228,36 +261,36 @@ fileItems.forEach(item => {
   item.addEventListener('click', () => {
     fileItems.forEach(el => el.classList.remove('active'));
     item.classList.add('active');
-
     currentFile = item.dataset.file;
-    activeFileLabel.textContent = fileNames[currentFile];
-    editor.value = files[currentFile];
-    updateLineNumbers();
-  });
+activeFileLabel.textContent = fileNames[currentFile];
+editor.value = files[currentFile];
+updateLineNumbers();
 });
-
-// SAFE HTML BUILDER FOR PREVIEW & DOWNLOAD
+});
+// SAFE HTML BUILDER
 function buildFullHTML() {
-  return [
-    '<!DOCTYPE html>',
-    '<html>',
-    '<head>',
-    '<base href="' + window.location.href + '">',
-'<' + 'style>' + files.css + '</' + 'style>',
+const openStyle = '<' + 'style>';
+const closeStyle = '</' + 'style>';
+const openScript = '<' + 'script>';
+const closeScript = '</' + 'script>';
+return [
+'',
+'',
+'',
+'',
+openStyle + files.css + closeStyle,
 '',
 '',
 files.html,
-'<' + 'script>' + files.js + '</' + 'script>',
+openScript + files.js + closeScript,
 '',
 ''
 ].join('\n');
 }
-// RUN LIVE OUTPUT
 function runCode() {
 preview.srcdoc = buildFullHTML();
 }
 document.getElementById('runBtn').addEventListener('click', runCode);
-// DOWNLOAD PROJECT BUTTONS
 function downloadProject() {
 const blob = new Blob([buildFullHTML()], { type: 'text/html' });
 const link = document.createElement('a');
