@@ -280,43 +280,66 @@ if (fontGrid) {
 
 function buildFullHTML() {
   let doc = files.html || '';
-  const baseUrl = window.location.href.replace(/\/[^\/]*$/, '/');
-  const baseTag = L + 'base href="' + baseUrl + '"' + R;
+  const baseUrl = window.location.href.split('#')[0].split('?')[0];
+  const folderUrl = baseUrl.endsWith('/') ? baseUrl : baseUrl.substring(0, baseUrl.lastIndexOf('/') + 1);
+  const baseTag = L + 'base href="' + folderUrl + '"' + R;
 
-const fixedCss = (files.css || '').replace(/url['"]?(fonts\/[^'")]+)['"]?/gi, (match, path) => {
-return 'url("' + baseUrl + path.replace(/ /g, '%20') + '")';
-});
-const styleTag = L + 'style' + R + '\n' + fixedCss + '\n' + L + '/style' + R;
-const scriptTag = L + 'script' + R + '\n' + files.js + '\n' + L + '/script' + R;
-if (doc.includes(L + 'head' + R)) {
-doc = doc.replace(L + 'head' + R, L + 'head' + R + '\n  ' + baseTag);
-} else {
-doc = baseTag + '\n' + doc;
+  // Encode spaces in fonts/ paths without using regex backslashes
+  let fixedCss = files.css || '';
+  fixedCss = fixedCss.split('fonts/Acidrop Demo.ttf').join(folderUrl + 'fonts/Acidrop%20Demo.ttf');
+  fixedCss = fixedCss.split('fonts/Super Bubble.ttf').join(folderUrl + 'fonts/Super%20Bubble.ttf');
+
+  const styleTag = L + 'style' + R + '\n' + fixedCss + '\n' + L + '/style' + R;
+  const scriptTag = L + 'script' + R + '\n' + files.js + '\n' + L + '/script' + R;
+
+  if (doc.includes(L + 'head' + R)) {
+    doc = doc.replace(L + 'head' + R, L + 'head' + R + '\n  ' + baseTag);
+  } else {
+    doc = baseTag + '\n' + doc;
+  }
+
+  // Replace <link rel="stylesheet" href="style.css"> safely
+  const linkStart = doc.indexOf(L + 'link');
+  if (doc.includes('style.css')) {
+    const lines = doc.split('\n').map(line =>
+      line.includes('style.css') ? styleTag : line
+    );
+    doc = lines.join('\n');
+  }
+
+  // Replace <script src="script.js" defer></script> safely
+  if (doc.includes('script.js')) {
+    const lines = doc.split('\n').map(line =>
+      line.includes('script.js') ? scriptTag : line
+    );
+    doc = lines.join('\n');
+  }
+
+  return doc;
 }
-const linkRegex = new RegExp(L + 'link[^>]style\.css[^>]' + R, 'i');
-doc = doc.replace(linkRegex, styleTag);
-const scriptRegex = new RegExp(L + 'script[^>]script\.js[^>]' + R + '\s*' + L + '/script' + R, 'i');
-doc = doc.replace(scriptRegex, scriptTag);
-return doc;
-}
+
 function runCode() {
-playSwitchClick(false);
-preview.srcdoc = buildFullHTML();
+  playSwitchClick(false);
+  preview.srcdoc = buildFullHTML();
 }
+
 document.getElementById('runBtn').addEventListener('click', runCode);
 document.getElementById('resetBtn').addEventListener('click', () => {
-if (confirm('Clear all 3 files back to blank?')) {
-files.html = ''; files.css = ''; files.js = '';
-openTabs = ['html']; switchFile('html'); preview.srcdoc = buildFullHTML();
-}
+  if (confirm('Clear all 3 files back to blank?')) {
+    files.html = ''; files.css = ''; files.js = '';
+    openTabs = ['html']; switchFile('html'); preview.srcdoc = buildFullHTML();
+  }
 });
+
 function downloadProject() {
-const blob = new Blob([buildFullHTML()], { type: 'text/html' });
-const link = document.createElement('a');
-link.href = URL.createObjectURL(blob);
-link.download = 'my-pocket-click-website.html';
-link.click();
+  const blob = new Blob([buildFullHTML()], { type: 'text/html' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'my-pocket-click-website.html';
+  link.click();
 }
 document.getElementById('topDownloadBtn').addEventListener('click', downloadProject);
 document.getElementById('drawerDownloadBtn').addEventListener('click', downloadProject);
+
 preview.srcdoc = buildFullHTML();
+
