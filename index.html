@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pocket Click — Student Code Editor</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- TOP HEADER BAR -->
+  <header class="editor-header">
+    <div class="header-left">
+      <span class="logo-dot"></span>
+      <h1>Pocket Click Kid's Code Lab</h1>
+    </div>
+    <div class="header-actions">
+      <button id="downloadBtn" class="btn-outline">Download Project</button>
+      <button id="runBtn" class="btn-primary">Run &#9654;</button>
+    </div>
+  </header>
+
+  <!-- 3-COLUMN WORKSPACE -->
+  <main class="workspace">
+    
+    <!-- COLUMN 1: PROJECT FILES SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-title">Project files</div>
+      <ul class="file-list">
+        <li class="file-item active" data-file="html">index.html</li>
+        <li class="file-item" data-file="css">style.css</li>
+        <li class="file-item" data-file="js">script.js</li>
+      </ul>
+      <div class="teacher-tip">
+        <strong>Tip for Kids:</strong><br>
+        Click a file above to edit its code, then press <b>Run &#9654;</b> to see your website update!
+      </div>
+    </aside>
+
+    <!-- COLUMN 2: CODE EDITOR PANEL -->
+    <section class="code-panel">
+      <div class="panel-tab" id="activeFileName">index.html</div>
+      <textarea id="codeEditor" spellcheck="false"></textarea>
+    </section>
+
+    <!-- COLUMN 3: LIVE WEBSITE OUTPUT -->
+    <section class="preview-panel">
+      <div class="panel-tab">Live Output</div>
+      <iframe id="livePreview" title="Live Website Preview"></iframe>
+    </section>
+
+  </main>
+
+  <script src="editor.js"></script>
+</body>
+</html>
