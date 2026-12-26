@@ -124,10 +124,28 @@ function renderStep() {
 prevStepBtn.addEventListener('click', () => { if (currentStep > 0) { currentStep--; renderStep(); } });
 nextStepBtn.addEventListener('click', () => { if (currentStep < steps.length - 1) { currentStep++; renderStep(); } });
 
-fetch('steps.json')
-  .then(res => res.json())
-  .then(data => {
-    steps = data;
+function parseStepsText(raw) {
+  return raw.split('===STEP===').map(block => block.trim()).filter(Boolean).map(block => {
+    const title = (block.match(/TITLE:\s*(.*)/) || ['', ''])[1].trim();
+    const desc = (block.match(/DESC:\s*(.*)/) || ['', ''])[1].trim();
+    const tip = (block.match(/TIP:\s*(.*)/) || ['', ''])[1].trim();
+    const codeMatch = block.match(/CODE:\n([\s\S]*?)\nEXPLAIN:/);
+    const code = codeMatch ? codeMatch[1] : '';
+    const explainMatch = block.match(/EXPLAIN:\n([\s\S]*?)\nTIP:/);
+    const explain = explainMatch ? explainMatch[1].split('\n').filter(Boolean).map(line => {
+      const idx = line.indexOf('::');
+      return idx > -1
+        ? { word: line.slice(0, idx).trim(), text: line.slice(idx + 2).trim() }
+        : { word: 'Note', text: line.trim() };
+    }) : [];
+    return { title, desc, code, explain, tip };
+  });
+}
+
+fetch('steps.txt')
+  .then(res => res.text())
+  .then(txt => {
+    steps = parseStepsText(txt);
     renderStep();
   });
 
