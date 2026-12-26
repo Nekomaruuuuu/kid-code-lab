@@ -9,100 +9,105 @@
 </head>
 <body>
 
-  <!-- TOP BRANDED STUDIO BAR -->
+  <!-- TOP STUDIO BAR -->
   <header class="top-header">
     <div class="header-left">
       <img src="images/logo.png" alt="Logo" class="header-logo">
       <span class="studio-title">POCKET CLICK <span>STUDIO</span></span>
     </div>
     <div class="header-right">
+      <button id="resetBtn" class="pill-btn-outline" title="Reset starter code">Reset &#8634;</button>
       <button id="topDownloadBtn" class="pill-btn-outline">Export HTML &#8595;</button>
       <button id="runBtn" class="pill-btn-accent">Click &amp; Run &#9654;</button>
     </div>
   </header>
 
-  <!-- MAIN WORKSPACE -->
+  <!-- MAIN 4-ZONE WORKSPACE -->
   <main class="workspace" id="workspace">
 
-    <!-- SAGE GREEN ICON DOCK -->
+    <!-- 1. SAGE GREEN ICON RAIL -->
     <nav class="icon-rail">
       <div class="rail-top">
-        <button class="rail-btn active" data-panel="instructions" title="Step-by-step guide">
+        <button class="rail-btn active" data-panel="instructions" title="Mission Guide">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
         </button>
-        <button class="rail-btn" data-panel="files" title="Project files">
+        <button class="rail-btn" data-panel="files" title="Code Files">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
         </button>
-        <button class="rail-btn" data-panel="gallery" title="Keychain Gallery">
+        <button class="rail-btn" data-panel="gallery" title="Keychain Pictures">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
         </button>
-        <button class="rail-btn" data-panel="save" title="Save project">
+        <button class="rail-btn" data-panel="save" title="Save Website">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         </button>
       </div>
-      <button class="rail-btn collapse-btn" id="collapseBtn" title="Toggle guide panel">&laquo;</button>
+      <button class="rail-btn collapse-btn" id="collapseBtn" title="Hide or Show Guide">&laquo;</button>
     </nav>
 
-    <!-- SWITCHABLE GUIDE DRAWER -->
+    <!-- 2. SWITCHABLE GUIDE DRAWER -->
     <aside class="drawer" id="drawer">
       
-      <!-- TAB 1: LESSON GUIDE -->
+      <!-- TAB 1: 12-STEP MISSION GUIDE -->
       <div class="drawer-pane active" id="pane-instructions">
         <div class="drawer-header">Mission Guide</div>
         <div class="drawer-scroll" id="instructionBody"></div>
         <div class="step-pager">
           <button id="prevStepBtn" class="circle-nav" aria-label="Previous step">&lsaquo;</button>
-          <span id="stepCounter">1 of 5</span>
+          <span id="stepCounter">1 of 12</span>
           <button id="nextStepBtn" class="circle-nav" aria-label="Next step">&rsaquo;</button>
         </div>
       </div>
 
-      <!-- TAB 2: PROJECT FILES -->
+      <!-- TAB 2: CODE FILES -->
       <div class="drawer-pane" id="pane-files">
         <div class="drawer-header">Code Files</div>
         <div class="drawer-scroll">
           <ul class="file-list">
-            <li class="file-item active" data-file="html">&lt;/&gt; index.html</li>
-            <li class="file-item" data-file="css"># style.css</li>
-            <li class="file-item" data-file="js">{ } script.js</li>
+            <li class="file-item active" data-file="html">&lt;/&gt; index.html (LEGO Bricks)</li>
+            <li class="file-item" data-file="css"># style.css (Paint &amp; Motion)</li>
+            <li class="file-item" data-file="js">{ } script.js (Remote Control)</li>
           </ul>
           <div class="tip-box">
-            <strong>Switchboard Tip:</strong><br>
-            Pick a file above, type your code, and press <b>Click &amp; Run &#9654;</b>!
+            <strong>Quick Tip:</strong><br>
+            You can also click the tabs directly above the code box to switch files faster!
           </div>
         </div>
       </div>
 
       <!-- TAB 3: KEYCHAIN GALLERY -->
       <div class="drawer-pane" id="pane-gallery">
-        <div class="drawer-header">Keychain Assets</div>
+        <div class="drawer-header">Keychain Pictures</div>
         <div class="drawer-scroll">
-          <p class="gallery-hint">Tap any keychain below to copy its <code>&lt;img&gt;</code> tag!</p>
+          <p class="gallery-hint">Click any picture below to copy its <code>&lt;img&gt;</code> tag!</p>
           <div class="gallery-grid" id="galleryGrid"></div>
         </div>
       </div>
 
       <!-- TAB 4: EXPORT -->
       <div class="drawer-pane" id="pane-save">
-        <div class="drawer-header">Export Website</div>
+        <div class="drawer-header">Save Your Website</div>
         <div class="drawer-scroll">
-          <p class="save-desc">Save your finished Pocket Click webpage as a single HTML file to keep or share with friends!</p>
+          <p class="save-desc">Click below to download your finished Pocket Click website as a single HTML file you can open anytime!</p>
           <button id="drawerDownloadBtn" class="full-pill-btn">Download .HTML &#8595;</button>
         </div>
       </div>
 
     </aside>
 
-    <!-- MIDDLE: CODE EDITOR -->
+    <!-- 3. MIDDLE: CODE EDITOR WITH SIDE-BY-SIDE TABS -->
     <section class="editor-pane">
-      <div class="pane-tab" id="activeFileLabel">index.html</div>
+      <div class="editor-tabs">
+        <button class="tab-btn active" data-file="html">index.html</button>
+        <button class="tab-btn" data-file="css">style.css</button>
+        <button class="tab-btn" data-file="js">script.js</button>
+      </div>
       <div class="code-wrap">
         <div class="line-numbers" id="lineNumbers">1</div>
         <textarea id="codeEditor" spellcheck="false"></textarea>
       </div>
     </section>
 
-    <!-- RIGHT: LIVE OUTPUT -->
+    <!-- 4. RIGHT: LIVE OUTPUT -->
     <section class="output-pane">
       <div class="pane-tab">Live Preview</div>
       <iframe id="livePreview" title="Live Output"></iframe>
