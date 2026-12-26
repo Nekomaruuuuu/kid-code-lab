@@ -1,50 +1,58 @@
-// 1. BLANK + COMMENT-GUIDED STARTER FILES
+// 1. COMMENT-GUIDED STARTER FILES (Blank slate with signposts)
 const starterTemplates = {
-  html: `<!-- ========================================== -->
-<!-- WELCOME TO POCKET CLICK STUDIO!            -->
-<!-- Follow the Mission Guide on the left (1-12)-->
-<!-- ========================================== -->
+  html: [
+    "<!-- ========================================== -->",
+    "<!-- POCKET CLICK STUDIO: Follow Steps 1 to 20! -->",
+    "<!-- ========================================== -->",
+    "",
+    "<!-- STEP 1-3: Top Navigation Bar (<header>) goes below -->",
+    "",
+    "",
+    "<!-- STEP 5-9: Hero Title & 4 Keychains (<section class=\"hero\">) goes below -->",
+    "",
+    "",
+    "<!-- STEP 11-12: New Arrivals Cards (<section class=\"arrivals\">) goes below -->",
+    "",
+    "",
+    "<!-- STEP 15-16: About Collage & Watermark (<section class=\"about\">) goes below -->",
+    "",
+    "",
+    "<!-- STEP 18: Bottom Footer (<footer>) goes below -->",
+    ""
+  ].join("\n"),
 
-<!-- STEP 1: Put your Top Bar (<header>) below -->
+  css: [
+    "/* ========================================== */",
+    "/* STYLE.CSS: Paint, Fonts & Animations       */",
+    "/* ========================================== */",
+    "",
+    "/* STEP 4: Page background & Top Bar styles go below */",
+    "",
+    "",
+    "/* STEP 6-8: Custom fonts, Hero Title & Liquid Hover go below */",
+    "",
+    "",
+    "/* STEP 10: 4 Floating Keychains animation goes below */",
+    "",
+    "",
+    "/* STEP 13: New Arrivals sage green cards go below */",
+    "",
+    "",
+    "/* STEP 17: About cat-paw collage & CLICKS watermark go below */",
+    "",
+    "",
+    "/* STEP 19: Bottom footer styles go below */",
+    ""
+  ].join("\n"),
 
-
-<!-- STEP 3: Put your Big Title (<section class="hero">) below -->
-
-
-<!-- STEP 6: Put your 4 Floating Keychains inside hero above -->
-
-
-<!-- STEP 8: Put your New Arrivals Cards below -->
-
-
-<!-- STEP 11: Put your Bottom Footer (<footer>) below -->
-`,
-
-  css: `/* ========================================== */
-/* STYLE.CSS: Paint, Fonts & Animations       */
-/* ========================================== */
-
-/* STEP 2: Paint your page & style the Top Bar below */
-
-
-/* STEP 4: Load custom fonts & style CLICK your vibe below */
-
-
-/* STEP 5: Add liquid hover color sweep below */
-
-
-/* STEP 7: Make the 4 keychains float & squish on click below */
-
-
-/* STEP 9: Style the green New Arrivals cards below */
-`,
-
-  js: `// ==========================================
-// SCRIPT.JS: Your Website's Remote Control
-// ==========================================
-
-// STEP 10: Make the product cards clickable below!
-`
+  js: [
+    "// ==========================================",
+    "// SCRIPT.JS: Your Website's Remote Control",
+    "// ==========================================",
+    "",
+    "// STEP 14 & 20: Interactive JavaScript goes below!",
+    ""
+  ].join("\n")
 };
 
 const files = {
@@ -53,297 +61,229 @@ const files = {
   js: starterTemplates.js
 };
 
-// 2. 12 KID-FRIENDLY MICRO-STEPS (Ages 8-17)
+// 2. 20 DETAILED MICRO-STEPS FOR KIDS (Ages 8-17)
 const steps = [
   {
-    title: "Step 1: Build the Top Bar (HTML)",
-    desc: "HTML is like LEGO bricks! Every opening tag <header> needs a closing tag </header> like bread slices around a sandwich.",
-    targetFile: "html",
-    codeLabel: "index.html",
-    code: `<header class="top-bar">
-  <div>&#9776; MENU</div>
-  <div class="brand-lockup">
-    <img src="images/logo.png" class="brand-logo">
-    <span class="brand-name">POCKET CLICK</span>
-  </div>
-  <a href="#" class="order-link">ORDER &rarr;</a>
-</header>`,
+    title: "Step 1: Create the Top Bar Box (index.html)",
+    desc: "HTML works like LEGO bricks! An opening tag <header> and closing tag </header> act like two slices of bread around a sandwich. Type this under STEP 1-3 in index.html:",
+    code: '<header class="top-bar">\n  <div>&#9776; MENU</div>\n</header>',
     explain: [
       { word: '<header class="top-bar">', text: 'Creates the top strip of your website and gives it a nametag called "top-bar".' },
-      { word: '&#9776; and &rarr;', text: 'Secret symbol codes! &#9776; draws 3 menu lines (☰) and &rarr; draws a right arrow (→).' },
-      { word: '<img src="images/logo.png">', text: 'Grabs the orange "C" logo picture from your images folder.' },
-      { word: '<span> & <a>', text: '<span> holds short text (POCKET CLICK). <a> creates a clickable link (ORDER →).' }
+      { word: '<div>', text: 'A small invisible box used to hold words or pictures.' },
+      { word: '&#9776;', text: 'A secret computer code that draws three horizontal menu lines (☰).' },
+      { word: '</header>', text: 'The forward slash (/) closes the header box so the browser knows it ends here.' }
     ],
-    tip: "Paste this under STEP 1 in index.html, then click the orange 'Click & Run ▶' button!"
+    tip: "Type these 3 lines in index.html, then click 'Click & Run ▶' at the top right!"
   },
   {
-    title: "Step 2: Paint the Top Bar (CSS)",
-    desc: "Right now the logo looks huge! Click the 'style.css' tab at the top of the editor and add paint and layout rules.",
-    targetFile: "css",
-    codeLabel: "style.css",
-    code: `body {
-  background-color: #F7F5F0;
-  font-family: 'Times New Roman', serif;
-  margin: 0;
-}
-
-.top-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1.2rem 2rem;
-}
-
-.brand-lockup {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.3rem;
-}
-
-.brand-logo {
-  width: 64px;
-  height: 64px;
-  object-fit: contain;
-}
-
-.brand-name {
-  font-weight: bold;
-  color: #FF7828;
-}
-
-.order-link {
-  color: #252825;
-  text-decoration: none;
-  border-bottom: 1px solid #252825;
-}`,
+    title: "Step 2: Add the Brand Logo & Name (index.html)",
+    desc: "Now let's put your orange 'C' logo and shop name inside <header> right below the MENU line:",
+    code: '  <div class="brand-lockup">\n    <img src="images/logo.png" class="brand-logo">\n    <span class="brand-name">POCKET CLICK</span>\n  </div>',
     explain: [
-      { word: '.top-bar (with a dot)', text: 'In CSS, a dot (.) finds any HTML brick with that class nametag.' },
-      { word: 'display: flex;', text: 'Lines items up side-by-side in a row instead of stacking them.' },
-      { word: 'justify-content: space-between;', text: 'Pushes MENU to the left, the logo to the middle, and ORDER to the right.' },
-      { word: 'flex-direction: column;', text: 'Stacks the orange "C" logo neatly on top of POCKET CLICK!' }
+      { word: 'class="brand-lockup"', text: 'A container box that groups your logo and shop name together so they stay centered.' },
+      { word: '<img>', text: 'Short for "image"—puts a picture on your webpage (it does not need a closing tag!).' },
+      { word: 'src="images/logo.png"', text: 'src stands for "source"—tells the browser to look inside the images folder for logo.png.' },
+      { word: '<span>POCKET CLICK</span>', text: '<span> wraps a short word so we can paint it orange-red later.' }
     ],
-    tip: "Try changing #F7F5F0 to #FFF0F5 (light pink) or #EBF5FB (sky blue) and press Run!"
+    tip: "Press Click & Run ▶—you will see your logo appear (it looks huge right now until we shrink it in Step 4!)."
   },
   {
-    title: "Step 3: Add the Big Hero Title (HTML)",
-    desc: "Click back to the 'index.html' tab and add the two big headline words under STEP 3.",
-    targetFile: "html",
-    codeLabel: "index.html",
-    code: `<section class="hero">
-  <span class="line-top">CLICK</span>
-  <span class="line-bottom">your vibe</span>
-</section>`,
+    title: "Step 3: Add the Order Link (index.html)",
+    desc: "Add a clickable ORDER link on the right side of the top bar (right above </header>):",
+    code: '  <a href="#arrivals" class="order-link">ORDER &rarr;</a>',
+    explain: [
+      { word: '<a href="#arrivals">', text: '<a> stands for "anchor" (a clickable link). href="#arrivals" jumps down to the products section!' },
+      { word: '&rarr;', text: 'Secret symbol code for Right Arrow (→).' }
+    ],
+    tip: "Check that all 3 items (MENU, logo group, and ORDER) are inside <header>...</header>."
+  },
+  {
+    title: "Step 4: Paint & Arrange the Top Bar (style.css)",
+    desc: "Click the 'style.css' tab at the top of the editor! Let's paint the page cream, shrink the giant logo, and line items up neatly:",
+    code: 'body {\n  background-color: #F7F5F0;\n  font-family: "Times New Roman", serif;\n  margin: 0;\n}\n\n.top-bar {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 1.2rem 2rem;\n}\n\n.brand-lockup {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 0.3rem;\n}\n\n.brand-logo {\n  width: 64px;\n  height: 64px;\n  object-fit: contain;\n}\n\n.brand-name {\n  font-weight: bold;\n  color: #FF7828;\n}\n\n.order-link {\n  color: #252825;\n  text-decoration: none;\n  border-bottom: 1px solid #252825;\n}',
+    explain: [
+      { word: 'background-color: #F7F5F0;', text: 'Hex codes (#F7F5F0) are secret color recipes! This one paints the page warm cream.' },
+      { word: '.top-bar (with a dot)', text: 'In CSS, a dot (.) searches for any HTML brick with that class nametag.' },
+      { word: 'display: flex;', text: 'Flexbox puts items side-by-side in a row instead of stacking them vertically.' },
+      { word: 'justify-content: space-between;', text: 'Pushes MENU to the left, the logo to the middle, and ORDER to the right.' },
+      { word: 'flex-direction: column;', text: 'Stacks the orange "C" logo directly on top of POCKET CLICK!' },
+      { word: 'width: 64px; object-fit: contain;', text: 'Shrinks the logo to 64 pixels without squishing or stretching it.' }
+    ],
+    tip: "Press Click & Run ▶! Your header now looks clean and balanced."
+  },
+  {
+    title: "Step 5: Create the Big Hero Title (index.html)",
+    desc: "Click back to the 'index.html' tab! Under STEP 5-9, create a new <section> with our two big headline phrases:",
+    code: '<section class="hero">\n  <span class="line-top">CLICK</span>\n  <span class="line-bottom">your vibe</span>\n</section>',
     explain: [
       { word: '<section class="hero">', text: 'Creates a big new section box on your page for the main showcase.' },
-      { word: 'class="line-top"', text: 'Gives the word CLICK its own nametag so we can make it huge and orange-red.' },
-      { word: 'class="line-bottom"', text: 'Gives "your vibe" its own nametag so we can make it bubbly and green.' }
+      { word: 'class="line-top"', text: 'Nametag for the top word CLICK.' },
+      { word: 'class="line-bottom"', text: 'Nametag for the second phrase "your vibe".' }
     ],
-    tip: "You can change 'CLICK' and 'your vibe' to any words you want!"
+    tip: "You can change 'CLICK' and 'your vibe' to any two catchy words you want!"
   },
   {
-    title: "Step 4: Load Custom Fonts (CSS)",
-    desc: "Open 'style.css' and teach the browser how to use your two custom font files: Acidrop and Super Bubble!",
-    targetFile: "css",
-    codeLabel: "style.css",
-    code: `@font-face {
-  font-family: 'Acidrop';
-  src: url('fonts/Acidrop Demo.ttf') format('truetype');
-}
-
-@font-face {
-  font-family: 'SuperBubble';
-  src: url('fonts/Super Bubble.ttf') format('truetype');
-}
-
-.hero {
-  text-align: center;
-  padding: 2.5rem 1rem;
-}
-
-.line-top {
-  display: block;
-  font-family: 'Acidrop', sans-serif;
-  font-size: 4.8rem;
-  color: #E85432;
-}
-
-.line-bottom {
-  display: block;
-  font-family: 'SuperBubble', sans-serif;
-  font-size: 3.2rem;
-  color: #6E8C69;
-}`,
+    title: "Step 6: Load Your Custom Fonts (style.css)",
+    desc: "Click the 'style.css' tab! Let's load your two custom font files (Acidrop and Super Bubble) from the fonts/ folder:",
+    code: '@font-face {\n  font-family: "Acidrop";\n  src: url("fonts/Acidrop Demo.ttf") format("truetype");\n}\n\n@font-face {\n  font-family: "SuperBubble";\n  src: url("fonts/Super Bubble.ttf") format("truetype");\n}',
     explain: [
-      { word: '@font-face', text: 'Loads a custom font file from your fonts/ folder so your website can use it.' },
-      { word: 'display: block;', text: 'Forces each word onto its own separate line (CLICK on top, your vibe below).' },
-      { word: 'font-size: 4.8rem;', text: 'rem is a computer ruler unit—4.8rem makes the letters giant!' }
+      { word: '@font-face', text: 'Teaches the browser how to read a custom font file stored in your project folder.' },
+      { word: 'font-family: "Acidrop";', text: 'Gives the font a short nickname so we can use it on any text.' },
+      { word: 'src: url(...)', text: 'Points directly to the .ttf font file inside your fonts folder.' }
     ],
-    tip: "Press Click & Run ▶ to see your custom droplet and bubble fonts appear!"
+    tip: "Nothing changes on screen yet until we apply these fonts to CLICK and your vibe in Step 7!"
   },
   {
-    title: "Step 5: Liquid Hover Magic (CSS)",
-    desc: "Let's make CLICK turn green and 'your vibe' turn orange-red like pouring liquid whenever your mouse touches them!",
-    targetFile: "css",
-    codeLabel: "style.css",
-    code: `.line-top, .line-bottom {
-  background-size: 240% 100%;
-  background-position: 100% 0;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  transition: background-position 0.7s ease;
-  cursor: pointer;
-}
-
-.line-top {
-  background-image: linear-gradient(120deg, #6E8C69 45%, #E85432 55%);
-}
-
-.line-bottom {
-  background-image: linear-gradient(120deg, #E85432 45%, #6E8C69 55%);
-}
-
-.line-top:hover, .line-bottom:hover {
-  background-position: 0% 0;
-}`,
+    title: "Step 7: Style CLICK & your vibe (style.css)",
+    desc: "Still in 'style.css', add these rules right below @font-face to center the hero text and apply your custom fonts:",
+    code: '.hero {\n  text-align: center;\n  padding: 3rem 1rem;\n}\n\n.line-top {\n  display: block;\n  font-family: "Acidrop", sans-serif;\n  font-size: 4.5rem;\n  color: #E85432;\n}\n\n.line-bottom {\n  display: block;\n  font-family: "SuperBubble", sans-serif;\n  font-size: 3rem;\n  color: #6E8C69;\n}',
+    explain: [
+      { word: 'text-align: center;', text: 'Moves all words inside .hero into the middle of the page.' },
+      { word: 'display: block;', text: 'Forces each word onto its own line so CLICK sits above your vibe.' },
+      { word: 'font-size: 4.5rem;', text: 'rem is a computer ruler unit—4.5rem makes the letters giant!' }
+    ],
+    tip: "Press Click & Run ▶ to see your droplet and bubble fonts appear!"
+  },
+  {
+    title: "Step 8: Liquid Hover Color Wave (style.css)",
+    desc: "Let's make CLICK turn green and 'your vibe' turn orange-red like pouring liquid whenever your mouse touches them:",
+    code: '.line-top, .line-bottom {\n  background-size: 240% 100%;\n  background-position: 100% 0;\n  -webkit-background-clip: text;\n  background-clip: text;\n  color: transparent;\n  transition: background-position 0.7s ease;\n  cursor: pointer;\n}\n\n.line-top {\n  background-image: linear-gradient(120deg, #6E8C69 45%, #E85432 55%);\n}\n\n.line-bottom {\n  background-image: linear-gradient(120deg, #E85432 45%, #6E8C69 55%);\n}\n\n.line-top:hover, .line-bottom:hover {\n  background-position: 0% 0;\n}',
     explain: [
       { word: 'linear-gradient(...)', text: 'Paints a 2-color rainbow behind the letters (half green, half orange-red).' },
-      { word: 'background-clip: text;', text: 'Uses the letters like a cookie cutter so the paint only shows inside the letters!' },
-      { word: ':hover', text: 'A special rule that only turns on when your mouse pointer touches the word.' },
-      { word: 'transition: 0.7s;', text: 'Makes the color pour smoothly over 0.7 seconds instead of snapping.' }
+      { word: 'background-clip: text;', text: 'Uses the letters like a cookie cutter so the paint only shows inside the letter shapes!' },
+      { word: 'color: transparent;', text: 'Makes the normal solid text invisible so the gradient behind it shines through.' },
+      { word: ':hover', text: 'A special trigger that only turns on when your mouse pointer touches the word.' },
+      { word: 'transition: 0.7s ease;', text: 'Makes the color pour smoothly over 0.7 seconds instead of snapping.' }
     ],
-    tip: "Move your mouse back and forth over CLICK and your vibe in Live Preview!"
+    tip: "Press Run, then move your mouse over CLICK and your vibe in Live Preview!"
   },
   {
-    title: "Step 6: Add 4 Keychain Pictures (HTML)",
-    desc: "Go to 'index.html' and put these 4 keychain images INSIDE <section class=\"hero\"> right under 'your vibe'.",
-    targetFile: "html",
-    codeLabel: "index.html",
-    code: `  <img src="images/hero-floating-1.png" class="float-item tl">
-  <img src="images/hero-floating-2.png" class="float-item tr">
-  <img src="images/hero-floating-3.png" class="float-item bl">
-  <img src="images/hero-floating-4.png" class="float-item br">`,
-    explain: [
-      { word: 'class="float-item tl"', text: 'Gives each picture TWO nametags: "float-item" (for size) and "tl" (top-left corner).' },
-      { word: 'tl, tr, bl, br', text: 'Short nicknames for Top-Left, Top-Right, Bottom-Left, and Bottom-Right!' }
-    ],
-    tip: "Want to see all available pictures? Click the 3rd icon (Picture frame) on the green bar!"
-  },
-  {
-    title: "Step 7: Float & Squish Keychains (CSS)",
-    desc: "Open 'style.css' to pin the 4 keychains to the corners, make them float, and make them squish when clicked!",
-    targetFile: "css",
-    codeLabel: "style.css",
-    code: `@keyframes bob {
-  0%, 100% { transform: translateY(0px) rotate(-6deg); }
-  50% { transform: translateY(-14px) rotate(4deg); }
-}
-
-.hero {
-  position: relative;
-  max-width: 650px;
-  margin: 0 auto;
-  padding: 4rem 1rem;
-}
-
-.float-item {
-  position: absolute;
-  width: 115px;
-  filter: drop-shadow(0 12px 16px rgba(0,0,0,0.16));
-  animation: bob 3.5s ease-in-out infinite;
-  cursor: pointer;
-  transition: transform 0.15s ease;
-}
-
-.float-item:active {
-  transform: scale(0.85) !important;
-  animation: none !important;
-}
-
-.tl { top: 0; left: 0; }
-.tr { top: 0; right: 0; }
-.bl { bottom: 0; left: 2%; }
-.br { bottom: 0; right: 2%; }`,
-    explain: [
-      { word: 'position: relative & absolute', text: 'Relative sets the fence around .hero; absolute lets keychains float at exact corners inside it.' },
-      { word: '@keyframes bob', text: 'An animation recipe that lifts keychains up 14px (-14px) and tilts them forever (infinite).' },
-      { word: ':active { transform: scale(0.85); }', text: ':active happens the exact moment you click down—shrinking the keychain like a real switch!' }
-    ],
-    tip: "Click on any of the 4 floating keychains in Live Preview to test the squish effect!"
-  },
-  {
-    title: "Step 8: New Arrivals Cards (HTML)",
-    desc: "Open 'index.html' and add the green New Arrivals section with 3 product cards below </section>.",
-    targetFile: "html",
-    codeLabel: "index.html",
-    code: `<section class="arrivals">
-  <h2>NEW ARRIVALS</h2>
-  <div class="cards">
-    <div class="card">
-      <img src="images/plain-clicker.png">
-      <h3>Plain Clicker</h3>
-      <p>RM 10.00</p>
-    </div>
-    <div class="card active">
-      <img src="images/cat-paw-clicker.png">
-Cat Paw Clicker
-RM 14.00
-Name Clicker
-RM 16.00
-, explain: [ { word: '<h2> and <h3>', text: 'Heading tags! <h2> is a section title, and <h3> is a smaller title for each product.' }, { word: '<p>RM 14.00</p>', text: '<p> stands for paragraph—used here to show each keychain price.' }, { word: 'class="card active"', text: 'Gives the middle Cat Paw card an extra "active" nametag so it starts bigger!' } ], tip: "You can customize the keychain names or RM prices right inside the tags!" }, { title: "Step 9: Style the Cards (CSS)", desc: "Open 'style.css' and paint the sage green banner and rounded product cards.", targetFile: "css", codeLabel: "style.css", code: .arrivals {
-background-color: #9EB09A;
-color: #FFFFFF;
-padding: 3rem 1rem;
-text-align: center;
-}
-.cards {
-display: flex;
-justify-content: center;
-gap: 1.2rem;
-margin-top: 1.5rem;
-flex-wrap: wrap;
-}
-.card {
-background: #B4C3B0;
-padding: 1.2rem;
-border-radius: 18px;
-width: 170px;
-cursor: pointer;
-transition: all 0.3s ease;
-}
-.card.active {
-transform: scale(1.1);
-background: #C5D3C1;
-box-shadow: 0 14px 26px rgba(0,0,0,0.16);
-}
-.card img {
-width: 105px;
-height: 105px;
-object-fit: contain;
-}, explain: [ { word: 'border-radius: 18px;', text: 'Rounds sharp square corners into smooth, friendly card corners.' }, { word: 'flex-wrap: wrap;', text: 'Lets cards automatically wrap onto a new row on small phone screens.' }, { word: 'transform: scale(1.1);', text: 'Grows the active card to 110% size so it stands out in the spotlight.' } ], tip: "Try changing border-radius to 50px for super round bubble cards!" }, { title: "Step 10: Clickable Spotlight Cards (JS)", desc: "Click the 'script.js' tab! JavaScript is the remote control that listens for clicks and moves the 'active' spotlight.", targetFile: "js", codeLabel: "script.js", code: const cards = document.querySelectorAll('.card');
-cards.forEach(clickedCard => {
-clickedCard.addEventListener('click', () => {
-cards.forEach(c => c.classList.remove('active'));
-clickedCard.classList.add('active');
-});
-});, explain: [ { word: "querySelectorAll('.card')", text: 'Finds all 3 product cards on your page and puts them in a list.' }, { word: "addEventListener('click', ...)", text: 'Tells the computer to listen for a mouse click on each card.' }, { word: "classList.remove & add", text: 'Removes "active" from all cards, then puts "active" onto the exact card you clicked!' } ], tip: "Press Click & Run ▶, then click the left or right product cards in Live Preview!" }, { title: "Step 11: Add a Page Footer (HTML)", desc: "Go back to 'index.html' and add a neat closing footer bar at the very bottom under STEP 11.", targetFile: "html", codeLabel: "index.html", code: 
-Made by Me • Pocket Click 3D
-© 2026
-, explain: [ { word: '<footer>', text: 'The bottom strip of a webpage showing who built it.' }, { word: '&bull; and &copy;', text: '&bull; draws a middle dot (•) and &copy; draws the copyright symbol (©).' } ], tip: "Replace 'Made by Me' with your own name!" }, { title: "Step 12: Style Footer & Export! 🎉", desc: "Add the final CSS rule for your footer in 'style.css', then click 'Export HTML ↓' at the top right to save your website!", targetFile: "css", codeLabel: "style.css", code: .mini-footer {
-max-width: 900px;
-margin: 0 auto;
-padding: 1.5rem 2rem;
-display: flex;
-justify-content: space-between;
-font-size: 0.85rem;
-color: #686E68;
-}`,
+    title: "Step 9: Add 4 Keychain Pictures (index.html)",
+desc: "Click back to 'index.html'! Put these 4 keychain pictures INSIDE <section class="hero"> right below 'your vibe':",
+code: '  \n  \n  \n  ',
 explain: [
-{ word: 'Congratulations!', text: 'You just built a real interactive website using HTML, CSS, and JavaScript!' },
-{ word: 'Export HTML ↓', text: 'Click the Export HTML button at the top right to download your website file.' }
+{ word: 'class="float-item tl"', text: 'Gives each picture TWO nametags: "float-item" (for size & floating) and "tl" (top-left corner).' },
+{ word: 'tl, tr, bl, br', text: 'Short nicknames for Top-Left, Top-Right, Bottom-Left, and Bottom-Right!' }
 ],
-tip: "Double-click your downloaded .html file on your computer—it opens in Chrome like a real website!"
+tip: "Want to see all 10 pictures in your folder? Click the 3rd icon (Picture frame) on the green bar!"
+},
+{
+title: "Step 10: Float & Squish Keychains (style.css)",
+desc: "Open 'style.css' and add this under STEP 10 to pin the keychains to the corners, make them float, and squish them when clicked:",
+code: '@keyframes bob {\n  0%, 100% { transform: translateY(0px) rotate(-6deg); }\n  50% { transform: translateY(-14px) rotate(4deg); }\n}\n\n.hero {\n  position: relative;\n  max-width: 650px;\n  margin: 0 auto;\n}\n\n.float-item {\n  position: absolute;\n  width: 115px;\n  filter: drop-shadow(0 12px 16px rgba(0,0,0,0.16));\n  animation: bob 3.5s ease-in-out infinite;\n  cursor: pointer;\n  transition: transform 0.15s ease;\n}\n\n.float-item:active {\n  transform: scale(0.85) !important;\n  animation: none !important;\n}\n\n.tl { top: 0; left: 0; }\n.tr { top: 0; right: 0; }\n.bl { bottom: 0; left: 2%; }\n.br { bottom: 0; right: 2%; }',
+explain: [
+{ word: '@keyframes bob', text: 'An animation recipe! At 50% (halfway), it lifts the keychain up 14px (-14px) and tilts it.' },
+{ word: 'position: relative & absolute', text: 'Relative sets the fence around .hero; absolute lets keychains float at exact corners inside it.' },
+{ word: 'filter: drop-shadow(...)', text: 'Draws a soft shadow hugging the exact curve of the transparent keychain cutout.' },
+{ word: ':active { transform: scale(0.85); }', text: ':active triggers the exact split-second you click down—shrinking the keychain like a real switch!' }
+],
+tip: "Press Run and click any of the 4 floating keychains in Live Preview!"
+},
+{
+title: "Step 11: Add New Arrivals Banner (index.html)",
+desc: "Open 'index.html' and start the green New Arrivals section under STEP 11-12 (below ):",
+code: '\n  NEW ARRIVALS\n  \n  \n',
+explain: [
+{ word: 'id="arrivals"', text: 'Gives this section an ID target so clicking ORDER → at the top scrolls straight here!' },
+{ word: 'NEW ARRIVALS', text: ' is a big section heading tag.' },
+{ word: '', text: 'An empty tray box that will hold our 3 keychain cards in the next step.' }
+],
+tip: "Keep your cursor inside <div class="cards"> for Step 12!"
+},
+{
+title: "Step 12: Add 3 Product Cards (index.html)",
+desc: "Type these 3 product cards INSIDE <div class="cards"> in 'index.html':",
+code: '    \n      \n      Plain Clicker\n      RM 10.00\n    \n    \n      \n      Cat Paw Clicker\n      RM 14.00\n    \n    \n      \n      Name Clicker\n      RM 16.00\n    ',
+explain: [
+{ word: 'class="card active"', text: 'Gives the middle Cat Paw card an extra "active" nametag so it starts bigger in the spotlight!' },
+{ word: ' and ', text: ' shows each keychain name, and  shows the price underneath.' }
+],
+tip: "You can change the product names or RM prices to anything you want!"
+},
+{
+title: "Step 13: Style the Product Cards (style.css)",
+desc: "Click the 'style.css' tab and type this under STEP 13 to paint the sage green banner and rounded cards:",
+code: '.arrivals {\n  background-color: #9EB09A;\n  color: #FFFFFF;\n  padding: 3rem 1rem;\n  text-align: center;\n}\n\n.cards {\n  display: flex;\n  justify-content: center;\n  gap: 1.2rem;\n  margin-top: 1.5rem;\n  flex-wrap: wrap;\n}\n\n.card {\n  background: #B4C3B0;\n  padding: 1.2rem;\n  border-radius: 18px;\n  width: 170px;\n  cursor: pointer;\n  transition: all 0.3s ease;\n}\n\n.card.active {\n  transform: scale(1.1);\n  background: #C5D3C1;\n  box-shadow: 0 14px 26px rgba(0,0,0,0.16);\n}\n\n.card img {\n  width: 105px;\n  height: 105px;\n  object-fit: contain;\n}',
+explain: [
+{ word: 'background-color: #9EB09A;', text: 'Paints the entire New Arrivals banner our signature sage green.' },
+{ word: 'flex-wrap: wrap;', text: 'Lets cards wrap onto a new row on small phone screens.' },
+{ word: 'border-radius: 18px;', text: 'Rounds sharp square corners into smooth, friendly card corners.' },
+{ word: '.card.active { transform: scale(1.1); }', text: 'Grows whichever card has the "active" nametag to 110% size!' }
+],
+tip: "Press Click & Run ▶ to see all 3 keychain cards lined up on the green banner!"
+},
+{
+title: "Step 14: Clickable Card Spotlight (script.js)",
+desc: "Click the 'script.js' tab! JavaScript is your website's remote control—it listens for clicks and moves the 'active' spotlight:",
+code: 'const cards = document.querySelectorAll(".card");\n\ncards.forEach(clickedCard => {\n  clickedCard.addEventListener("click", () => {\n    cards.forEach(c => c.classList.remove("active"));\n    clickedCard.classList.add("active");\n  });\n});',
+explain: [
+{ word: 'document.querySelectorAll(".card")', text: 'Finds all 3 product cards on your page and saves them in a list named "cards".' },
+{ word: 'cards.forEach(...)', text: 'Loops through every card in the list one by one so each card gets its own click listener.' },
+{ word: 'addEventListener("click", ...)', text: 'Tells the computer: "Wait and listen! Run this code when someone clicks this card."' },
+{ word: 'classList.remove("active")', text: 'First, removes the "active" spotlight nametag from all 3 cards.' },
+{ word: 'clickedCard.classList.add("active")', text: 'Then, puts the "active" spotlight nametag onto the exact card you just clicked!' }
+],
+tip: "Press Click & Run ▶, then click the left or right product cards in Live Preview!"
+},
+{
+title: "Step 15: Add the About Collage (index.html)",
+desc: "Click back to 'index.html'! Under STEP 15-16, let's add the 3D printing story and the 2 cat-paw assembly pictures:",
+code: '\n  \n    \n      Crafted in 3D\n      Every keychain is 3D printed in matte PLA and fitted with real mechanical keyboard switches.\n    \n    \n      \n      \n    \n  \n',
+explain: [
+{ word: '', text: 'A 2-column box that will hold text on the left and pictures on the right.' },
+{ word: 'detail-1.png & detail-2.png', text: 'Your 5-paw color wheel and exploded cat-paw switch diagram!' }
+],
+tip: "Next we'll add the giant CLICKS watermark right inside this section!"
+},
+{
+title: "Step 16: Add the Giant Watermark (index.html)",
+desc: "Add this single line right above  of your About section in 'index.html':",
+code: '  CLICKS',
+explain: [
+{ word: 'id="watermark"', text: 'Gives this huge background word a unique ID so JavaScript can slide it sideways when you scroll!' }
+],
+tip: "Now let's style the About section and giant watermark in Step 17!"
+},
+{
+title: "Step 17: Style About & Watermark (style.css)",
+desc: "Open 'style.css' and type this under STEP 17 to create the 2-column layout and giant faint Acidrop watermark:",
+code: '.about {\n  max-width: 900px;\n  margin: 0 auto;\n  padding: 3.5rem 1.5rem 1rem;\n}\n\n.about-grid {\n  display: grid;\n  grid-template-columns: 1fr 1.2fr;\n  gap: 2rem;\n  align-items: center;\n}\n\n.about-pics {\n  display: flex;\n  gap: 1rem;\n  align-items: center;\n}\n\n.pic-sm { width: 42%; object-fit: contain; }\n.pic-lg { width: 58%; object-fit: contain; }\n\n.watermark {\n  font-family: "Acidrop", sans-serif;\n  font-size: 6.5rem;\n  color: #D5DDD2;\n  line-height: 1;\n  margin-top: 0.5rem;\n  user-select: none;\n}',
+explain: [
+{ word: 'display: grid; grid-template-columns: 1fr 1.2fr;', text: 'CSS Grid splits the box into 2 columns (1 part left for text, 1.2 parts right for pictures).' },
+{ word: 'color: #D5DDD2;', text: 'A soft, faint sage tint so CLICKS looks like a subtle watermark in the background.' },
+{ word: 'user-select: none;', text: 'Stops visitors from accidentally highlighting the giant watermark when dragging their mouse.' }
+],
+tip: "Press Click & Run ▶ and scroll down in Live Preview to see your cat-paw collage and watermark!"
+},
+{
+title: "Step 18: Add the Bottom Footer (index.html)",
+desc: "Open 'index.html' and add your closing footer strip at the very bottom under STEP 18:",
+code: '\n  Made by Me • Pocket Click 3D\n  © 2026\n',
+explain: [
+{ word: '', text: 'Creates the bottom closing bar of your webpage.' },
+{ word: '• and ©', text: '• draws a middle dot (•) and © draws the copyright symbol (©).' }
+],
+tip: "Replace 'Made by Me' with your own name!"
+},
+{
+title: "Step 19: Style the Footer (style.css)",
+desc: "Open 'style.css' and add this final CSS rule at the bottom under STEP 19:",
+code: '.mini-footer {\n  max-width: 900px;\n  margin: 0 auto;\n  padding: 1.5rem;\n  display: flex;\n  justify-content: space-between;\n  font-size: 0.85rem;\n  color: #686E68;\n  border-top: 1px solid #E4E0D6;\n}',
+explain: [
+{ word: 'border-top: 1px solid #E4E0D6;', text: 'Draws a neat, thin divider line right above your footer text.' }
+],
+tip: "One final JavaScript bonus step left in Step 20!"
+},
+{
+title: "Step 20: Parallax Watermark Scroll & Export! 🎉",
+desc: "Open 'script.js' and add this scroll effect at the bottom so the giant CLICKS watermark drifts sideways when you scroll—then click 'Export HTML ↓' to save your website!",
+code: 'const watermark = document.getElementById("watermark");\n\nwindow.addEventListener("scroll", () => {\n  if (watermark) {\n    const shift = window.scrollY * 0.08;\n    watermark.style.transform = "translateX(" + shift + "px)";\n  }\n});',
+explain: [
+{ word: 'window.addEventListener("scroll", ...)', text: 'Runs this code every time you scroll the mouse wheel up or down.' },
+{ word: 'window.scrollY * 0.08', text: 'Measures how far down you scrolled and multiplies by 0.08 for a smooth gentle slide.' },
+{ word: 'Export HTML ↓', text: 'Click Export HTML at the top right to download your finished website file!' }
+],
+tip: "Congratulations! Double-click your downloaded .html file—it opens in Chrome like a real published website!"
 }
 ];
 const galleryImages = [
@@ -402,7 +342,7 @@ item.addEventListener('click', () => switchFile(item.dataset.file));
 tabBtns.forEach(btn => {
 btn.addEventListener('click', () => switchFile(btn.dataset.file));
 });
-// RENDER KID-FRIENDLY MISSION STEPS (1 of 12)
+// RENDER 20 KID-FRIENDLY MISSION STEPS (NO COPY BUTTONS)
 const instructionBody = document.getElementById('instructionBody');
 const stepCounter = document.getElementById('stepCounter');
 const prevStepBtn = document.getElementById('prevStepBtn');
@@ -416,25 +356,11 @@ instructionBody.appendChild(h3);
 const p = document.createElement('p');
 p.textContent = s.desc;
 instructionBody.appendChild(p);
-// Code snippet with Copy button
-const wrap = document.createElement('div');
-wrap.className = 'snippet-wrap';
-const copyBtn = document.createElement('button');
-copyBtn.className = 'copy-mini-btn';
-copyBtn.textContent = 'Copy ' + s.codeLabel;
-copyBtn.addEventListener('click', () => {
-navigator.clipboard.writeText(s.code);
-switchFile(s.targetFile);
-copyBtn.textContent = 'Copied! ✓';
-setTimeout(() => { copyBtn.textContent = 'Copy ' + s.codeLabel; }, 1200);
-});
 const pre = document.createElement('pre');
 pre.className = 'tut-snippet';
+pre.style.paddingTop = '0.75rem';
 pre.textContent = s.code;
-wrap.appendChild(copyBtn);
-wrap.appendChild(pre);
-instructionBody.appendChild(wrap);
-// Kid-friendly breakdown of every line/concept
+instructionBody.appendChild(pre);
 const ul = document.createElement('ul');
 ul.className = 'kid-explain-list';
 s.explain.forEach(item => {
@@ -449,7 +375,6 @@ li.appendChild(desc);
 ul.appendChild(li);
 });
 instructionBody.appendChild(ul);
-// Mini challenge tip
 const tip = document.createElement('div');
 tip.className = 'tip-box';
 tip.textContent = '💡 ' + s.tip;
@@ -465,38 +390,36 @@ nextStepBtn.addEventListener('click', () => {
 if (currentStep < steps.length - 1) { currentStep++; renderStep(); }
 });
 renderStep();
-// KEYCHAIN GALLERY
+// KEYCHAIN GALLERY (Shows picture + exact path so kids can type it)
 const galleryGrid = document.getElementById('galleryGrid');
 galleryImages.forEach(imgName => {
 const card = document.createElement('div');
 card.className = 'gallery-card';
-card.innerHTML = '' + imgName + '';
-card.addEventListener('click', () => {
-navigator.clipboard.writeText('');
-const label = card.querySelector('span');
-label.textContent = 'Copied! ✓';
-setTimeout(() => { label.textContent = imgName; }, 1200);
-});
+const img = document.createElement('img');
+img.src = 'images/' + imgName;
+img.alt = imgName;
+const span = document.createElement('span');
+span.textContent = 'images/' + imgName;
+card.appendChild(img);
+card.appendChild(span);
 galleryGrid.appendChild(card);
 });
 // SAFE HTML BUILDER
 function buildFullHTML() {
-const openStyle = '<' + 'style>';
-const closeStyle = '</' + 'style>';
-const openScript = '<' + 'script>';
-const closeScript = '</' + 'script>';
+const lt = '<';
+const gt = '>';
 return [
-'',
-'',
-'',
-'',
-openStyle + files.css + closeStyle,
-'',
-'',
+lt + '!DOCTYPE html' + gt,
+lt + 'html' + gt,
+lt + 'head' + gt,
+lt + 'base href="' + window.location.href + '"' + gt,
+lt + 'style' + gt + '\n' + files.css + '\n' + lt + '/style' + gt,
+lt + '/head' + gt,
+lt + 'body' + gt,
 files.html,
-openScript + files.js + closeScript,
-'',
-''
+lt + 'script' + gt + '\n' + files.js + '\n' + lt + '/script' + gt,
+lt + '/body' + gt,
+lt + '/html' + gt
 ].join('\n');
 }
 function runCode() {
