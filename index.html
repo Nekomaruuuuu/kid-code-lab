@@ -47,13 +47,13 @@
     <!-- 2. SWITCHABLE GUIDE DRAWER -->
     <aside class="drawer" id="drawer">
       
-      <!-- TAB 1: 12-STEP MISSION GUIDE -->
+      <!-- TAB 1: 20-STEP MISSION GUIDE -->
       <div class="drawer-pane active" id="pane-instructions">
         <div class="drawer-header">Mission Guide</div>
         <div class="drawer-scroll" id="instructionBody"></div>
         <div class="step-pager">
           <button id="prevStepBtn" class="circle-nav" aria-label="Previous step">&lsaquo;</button>
-          <span id="stepCounter">1 of 12</span>
+          <span id="stepCounter">1 of 20</span>
           <button id="nextStepBtn" class="circle-nav" aria-label="Next step">&rsaquo;</button>
         </div>
       </div>
@@ -69,7 +69,7 @@
           </ul>
           <div class="tip-box">
             <strong>Quick Tip:</strong><br>
-            You can also click the tabs directly above the code box to switch files faster!
+            Click any file above to open its tab at the top of the editor!
           </div>
         </div>
       </div>
@@ -78,7 +78,7 @@
       <div class="drawer-pane" id="pane-gallery">
         <div class="drawer-header">Keychain Pictures</div>
         <div class="drawer-scroll">
-          <p class="gallery-hint">Click any picture below to copy its <code>&lt;img&gt;</code> tag!</p>
+          <p class="gallery-hint">Type these exact image paths inside <code>src="..."</code>!</p>
           <div class="gallery-grid" id="galleryGrid"></div>
         </div>
       </div>
@@ -94,7 +94,7 @@
 
     </aside>
 
-        <!-- 3. MIDDLE: CODE EDITOR WITH PROGRESSIVE TABS -->
+    <!-- 3. MIDDLE: CODE EDITOR WITH PROGRESSIVE TABS -->
     <section class="editor-pane">
       <div class="editor-tabs" id="editorTabs"></div>
       <div class="code-wrap">
@@ -102,7 +102,6 @@
         <textarea id="codeEditor" spellcheck="false"></textarea>
       </div>
     </section>
-
 
     <!-- 4. RIGHT: LIVE OUTPUT -->
     <section class="output-pane">
