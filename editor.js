@@ -1,16 +1,16 @@
+const L = String.fromCharCode(60);
+const R = String.fromCharCode(62);
+
 const starterTemplates = {
-  html: "<!-- POCKET CLICK STUDIO -->\n<!-- Follow Steps 1 to 10 on the left! -->\n\n<!-- STEP 1: Top Header goes below -->\n\n\n<!-- STEP 3: Hero Title goes below -->\n\n\n<!-- STEP 5: 4 Floating Keychains go below -->\n\n\n<!-- STEP 7: New Arrivals Cards go below -->\n\n\n<!-- STEP 9: Bottom Footer goes below -->\n",
+  html: L + "!-- POCKET CLICK STUDIO --" + R + "\n" + L + "!-- Follow Steps 1 to 10 on the left! --" + R + "\n\n" + L + "!-- STEP 1: Top Header goes below --" + R + "\n\n\n" + L + "!-- STEP 3: Hero Title goes below --" + R + "\n\n\n" + L + "!-- STEP 5: 4 Floating Keychains go below --" + R + "\n\n\n" + L + "!-- STEP 7: New Arrivals Cards go below --" + R + "\n\n\n" + L + "!-- STEP 9: Bottom Footer goes below --" + R + "\n",
   css: "/* STYLE.CSS: Paint, Fonts & Animations */\n\n/* STEP 2: Page & Header styles go below */\n\n\n/* STEP 4: Custom fonts & Liquid Hover go below */\n\n\n/* STEP 6: Floating Keychains animation goes below */\n\n\n/* STEP 8: Product Cards styles go below */\n\n\n/* STEP 10: Footer styles go below */\n",
-  js: "// SCRIPT.JS: Your Website Remote Control\n\n// BONUS: Interactive JavaScript goes below!\n"
+  js: "// SCRIPT.JS: Your Website Remote Control\n\n// STEP 10: Interactive JavaScript goes below!\n"
 };
 
 const files = { html: starterTemplates.html, css: starterTemplates.css, js: starterTemplates.js };
 const fileNames = { html: "index.html", css: "style.css", js: "script.js" };
 let openTabs = ["html"];
 let currentFile = "html";
-
-const L = String.fromCharCode(60);
-const R = String.fromCharCode(62);
 
 const steps = [
   {
@@ -104,8 +104,8 @@ const steps = [
   },
   {
     title: "Step 10: Style Footer & Interactive JS!",
-    desc: "Style your footer in style.css, then unlock script.js (2nd icon on left) to make the product cards clickable!",
-code: '/* In style.css: */\n.mini-footer { max-width: 900px; margin: 0 auto; padding: 1.5rem; display: flex; justify-content: space-between; color: #686E68; }\n\n// In script.js:\nconst cards = document.querySelectorAll(".card");\ncards.forEach(c => c.addEventListener("click", () => {\n  cards.forEach(x => x.classList.remove("active"));\n  c.classList.add("active");\n}));',
+    desc: "Add the footer style in style.css, then unlock script.js (2nd icon on left) to make the product cards clickable!",
+code: '.mini-footer { max-width: 900px; margin: 0 auto; padding: 1.5rem; display: flex; justify-content: space-between; color: #686E68; }\n\nconst cards = document.querySelectorAll(".card");\ncards.forEach(c => c.addEventListener("click", () => {\n  cards.forEach(x => x.classList.remove("active"));\n  c.classList.add("active");\n}));',
 explain: [
 { word: "addEventListener", text: "Makes the cards switch spotlight whenever you click them!" }
 ],
