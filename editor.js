@@ -265,11 +265,11 @@ fetch('steps.txt')
     renderStep();
   });
 
-const galleryImages = [
+const galleryImages = new Array(
   'logo.png', 'hero-floating-1.png', 'hero-floating-2.png',
   'hero-floating-3.png', 'hero-floating-4.png', 'plain-clicker.png',
   'cat-paw-clicker.png', 'name-clicker.png', 'detail-1.png', 'detail-2.png'
-];
+);
 const galleryGrid = document.getElementById('galleryGrid');
 galleryImages.forEach(imgName => {
   const card = document.createElement('div');
@@ -282,10 +282,10 @@ galleryImages.forEach(imgName => {
   card.appendChild(span);
 galleryGrid.appendChild(card);
 });
-const customFonts = [
+const customFonts = new Array(
 { name: 'Acidrop Demo', path: 'fonts/Acidrop Demo.ttf', family: 'StudioAcidrop' },
 { name: 'Super Bubble', path: 'fonts/Super Bubble.ttf', family: 'StudioSuperBubble' }
-];
+);
 const fontGrid = document.getElementById('fontGrid');
 if (fontGrid) {
 customFonts.forEach(f => {
