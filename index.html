@@ -9,23 +9,19 @@
 </head>
 <body>
 
-  <!-- TOP STUDIO BAR -->
   <header class="top-header">
     <div class="header-left">
       <img src="images/logo.png" alt="Logo" class="header-logo">
       <span class="studio-title">POCKET CLICK <span>STUDIO</span></span>
     </div>
     <div class="header-right">
-      <button id="resetBtn" class="pill-btn-outline" title="Reset starter code">Reset &#8634;</button>
+      <button id="resetBtn" class="pill-btn-outline">Reset &#8634;</button>
       <button id="topDownloadBtn" class="pill-btn-outline">Export HTML &#8595;</button>
       <button id="runBtn" class="pill-btn-accent">Click &amp; Run &#9654;</button>
     </div>
   </header>
 
-  <!-- MAIN 4-ZONE WORKSPACE -->
   <main class="workspace" id="workspace">
-
-    <!-- 1. SAGE GREEN ICON RAIL -->
     <nav class="icon-rail">
       <div class="rail-top">
         <button class="rail-btn active" data-panel="instructions" title="Mission Guide">
@@ -44,21 +40,17 @@
       <button class="rail-btn collapse-btn" id="collapseBtn" title="Hide or Show Guide">&laquo;</button>
     </nav>
 
-    <!-- 2. SWITCHABLE GUIDE DRAWER -->
     <aside class="drawer" id="drawer">
-      
-      <!-- TAB 1: 20-STEP MISSION GUIDE -->
       <div class="drawer-pane active" id="pane-instructions">
         <div class="drawer-header">Mission Guide</div>
         <div class="drawer-scroll" id="instructionBody"></div>
         <div class="step-pager">
-          <button id="prevStepBtn" class="circle-nav" aria-label="Previous step">&lsaquo;</button>
-          <span id="stepCounter">1 of 20</span>
-          <button id="nextStepBtn" class="circle-nav" aria-label="Next step">&rsaquo;</button>
+          <button id="prevStepBtn" class="circle-nav">&lsaquo;</button>
+          <span id="stepCounter">1 of 10</span>
+          <button id="nextStepBtn" class="circle-nav">&rsaquo;</button>
         </div>
       </div>
 
-      <!-- TAB 2: CODE FILES -->
       <div class="drawer-pane" id="pane-files">
         <div class="drawer-header">Code Files</div>
         <div class="drawer-scroll">
@@ -67,34 +59,27 @@
             <li class="file-item" data-file="css"># style.css (Paint &amp; Motion)</li>
             <li class="file-item" data-file="js">{ } script.js (Remote Control)</li>
           </ul>
-          <div class="tip-box">
-            <strong>Quick Tip:</strong><br>
-            Click any file above to open its tab at the top of the editor!
-          </div>
+          <div class="tip-box">Click any file above to open its tab at the top of the editor!</div>
         </div>
       </div>
 
-      <!-- TAB 3: KEYCHAIN GALLERY -->
       <div class="drawer-pane" id="pane-gallery">
         <div class="drawer-header">Keychain Pictures</div>
         <div class="drawer-scroll">
-          <p class="gallery-hint">Type these exact image paths inside <code>src="..."</code>!</p>
+          <p class="gallery-hint">Type these image paths inside <code>src="..."</code>:</p>
           <div class="gallery-grid" id="galleryGrid"></div>
         </div>
       </div>
 
-      <!-- TAB 4: EXPORT -->
       <div class="drawer-pane" id="pane-save">
         <div class="drawer-header">Save Your Website</div>
         <div class="drawer-scroll">
-          <p class="save-desc">Click below to download your finished Pocket Click website as a single HTML file you can open anytime!</p>
+          <p>Download your finished Pocket Click webpage as a single HTML file!</p>
           <button id="drawerDownloadBtn" class="full-pill-btn">Download .HTML &#8595;</button>
         </div>
       </div>
-
     </aside>
 
-    <!-- 3. MIDDLE: CODE EDITOR WITH PROGRESSIVE TABS -->
     <section class="editor-pane">
       <div class="editor-tabs" id="editorTabs"></div>
       <div class="code-wrap">
@@ -103,12 +88,10 @@
       </div>
     </section>
 
-    <!-- 4. RIGHT: LIVE OUTPUT -->
     <section class="output-pane">
       <div class="pane-tab">Live Preview</div>
       <iframe id="livePreview" title="Live Output"></iframe>
     </section>
-
   </main>
 
   <script src="editor.js"></script>
