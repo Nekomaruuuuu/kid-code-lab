@@ -227,7 +227,6 @@ function triggerStepCelebration(completedStepNum, totalSteps) {
   clearTimeout(toast._timer);
   toast._timer = setTimeout(() => toast.classList.remove('show'), 2200);
 }
-
 function normalizeLine(str) {
   return str.replace(/\s+/g, ' ').replace(/'/g, '"').trim();
 }
@@ -285,190 +284,225 @@ function validateCurrentStep() {
       if (otherFileWithCode) {
         showStepHint(
           'Wrong File Tab!',
-'You are typing inside ' + fileNames[otherFileWithCode] + ', but Step ' + (stepIdx + 1) + ' belongs in ' + targetName + '. Open ' + targetName + ' from the 2nd icon (Code Files) first!',
-''
-);
-} else {
-showStepHint(
-'Nothing Typed Yet in ' + targetName,
-'Type the code from Step ' + (stepIdx + 1) + ' into ' + targetName + ' before moving forward.',
-requiredLines.at(0)
-);
+          'You are typing inside ' + fileNames[otherFileWithCode] + ', but Step ' + (stepIdx + 1) + ' belongs in ' + targetName + '. Open ' + targetName + ' from the 2nd icon (Code Files) first!',
+          ''
+        );
+      } else {
+        showStepHint(
+          'Nothing Typed Yet in ' + targetName,
+          'Type the code from Step ' + (stepIdx + 1) + ' into ' + targetName + ' before moving forward.',
+          requiredLines.at(0)
+        );
+      }
+      return false;
+    }
+
+    for (let i = 0; i < requiredLines.length; i++) {
+      const rawReq = requiredLines.at(i);
+      const normReq = normalizeLine(rawReq);
+      if (!studentLines.includes(normReq)) {
+        const firstWord = normReq.split(' ').at(0);
+        const nearMatchIndex = studentLines.findIndex(sl => sl.startsWith(firstWord) && firstWord.length > 2);
+        if (nearMatchIndex > -1) {
+          showStepHint(
+            'Check Spelling on Line ' + (nearMatchIndex + 1) + ' of ' + targetName,
+            'Line ' + (nearMatchIndex + 1) + ' in your ' + targetName + ' file has a small typo or missing symbol compared to Step ' + (stepIdx + 1) + ':',
+            'Expected: ' + rawReq
+          );
+        } else {
+          showStepHint(
+            'Missing Code from Step ' + (stepIdx + 1) + ' in ' + targetName,
+            'You are missing part #' + (i + 1) + ' from Step ' + (stepIdx + 1) + ' inside ' + targetName + ':',
+            rawReq
+          );
+        }
+        return false;
+      }
+    }
+  }
+
+  clearStepHint();
+  return true;
 }
-return false;
-}
-for (let i = 0; i < requiredLines.length; i++) {
-const rawReq = requiredLines.at(i);
-const normReq = normalizeLine(rawReq);
-if (!studentLines.includes(normReq)) {
-const firstWord = normReq.split(' ').at(0);
-const nearMatchIndex = studentLines.findIndex(sl => sl.startsWith(firstWord) && firstWord.length > 2);
-if (nearMatchIndex > -1) {
-showStepHint(
-'Check Spelling on Line ' + (nearMatchIndex + 1) + ' of ' + targetName,
-'Line ' + (nearMatchIndex + 1) + ' in your ' + targetName + ' file has a small typo or missing symbol compared to Step ' + (stepIdx + 1) + ':',
-'Expected: ' + rawReq
-);
-} else {
-showStepHint(
-'Missing Code from Step ' + (stepIdx + 1) + ' in ' + targetName,
-'You are missing part #' + (i + 1) + ' from Step ' + (stepIdx + 1) + ''s code box inside ' + targetName + ':',
-rawReq
-);
-}
-return false;
-}
-}
-}
-clearStepHint();
-return true;
-}
+
 prevStepBtn.addEventListener('click', () => {
-if (currentStep > 0) {
-playSwitchClick('click');
-currentStep--;
-renderStep();
-}
+  if (currentStep > 0) {
+    playSwitchClick('click');
+    currentStep--;
+    renderStep();
+  }
 });
+
 nextStepBtn.addEventListener('click', () => {
-if (currentStep < steps.length - 1) {
-const stepPassed = validateCurrentStep();
-checkStudentCode();
-if (!stepPassed) {
-playSwitchClick('warn');
-return;
-}
-const finishedStep = currentStep + 1;
-currentStep++;
-renderStep();
-triggerStepCelebration(finishedStep, steps.length);
-}
+  if (currentStep < steps.length - 1) {
+    const stepPassed = validateCurrentStep();
+    checkStudentCode();
+    if (!stepPassed) {
+      playSwitchClick('warn');
+      return;
+    }
+    const finishedStep = currentStep + 1;
+    currentStep++;
+    renderStep();
+    triggerStepCelebration(finishedStep, steps.length);
+  }
 });
+
 function parseStepsText(raw) {
-return raw.split('===STEP===').map(block => block.trim()).filter(Boolean).map(block => {
-const title = (block.match(/TITLE:\s*(.)/) || new Array('', '')).at(1).trim();
-const desc = (block.match(/DESC:\s(.)/) || new Array('', '')).at(1).trim();
-const tip = (block.match(/TIP:\s(.)/) || new Array('', '')).at(1).trim();
-const codeMatch = block.match(/CODE:\n([\s\S]?)\nEXPLAIN:/);
-const code = codeMatch ? codeMatch.at(1) : '';
-const explainMatch = block.match(/EXPLAIN:\n([\s\S]*?)\nTIP:/);
-const explain = explainMatch ? explainMatch.at(1).split('\n').filter(Boolean).map(line => {
-const idx = line.indexOf('::');
-return idx > -1
-? { word: line.slice(0, idx).trim(), text: line.slice(idx + 2).trim() }
-: { word: 'Note', text: line.trim() };
-}) : new Array();
-return { title, desc, code, explain, tip };
-});
+  return raw.split('===STEP===').map(block => block.trim()).filter(Boolean).map(block => {
+    const lines = block.split('\n');
+    const titleLine = lines.find(l => l.startsWith('TITLE:')) || '';
+    const descLine = lines.find(l => l.startsWith('DESC:')) || '';
+    const tipLine = lines.find(l => l.startsWith('TIP:')) || '';
+
+    const title = titleLine.replace('TITLE:', '').trim();
+    const desc = descLine.replace('DESC:', '').trim();
+    const tip = tipLine.replace('TIP:', '').trim();
+
+    const codeStart = block.indexOf('CODE:\n');
+    const explainStart = block.indexOf('\nEXPLAIN:\n');
+    const tipStart = block.indexOf('\nTIP:');
+
+    const code = (codeStart > -1 && explainStart > -1)
+      ? block.slice(codeStart + 6, explainStart)
+      : '';
+
+    const explainRaw = (explainStart > -1 && tipStart > -1)
+      ? block.slice(explainStart + 10, tipStart)
+      : '';
+
+    const explain = explainRaw.split('\n').filter(Boolean).map(line => {
+      const idx = line.indexOf('::');
+      return idx > -1
+        ? { word: line.slice(0, idx).trim(), text: line.slice(idx + 2).trim() }
+        : { word: 'Note', text: line.trim() };
+    });
+
+    return { title, desc, code, explain, tip };
+  });
 }
+
 fetch('steps.txt')
-.then(res => res.text())
-.then(txt => {
-steps = parseStepsText(txt);
-renderStep();
-});
+  .then(res => res.text())
+  .then(txt => {
+    steps = parseStepsText(txt);
+    renderStep();
+  });
+
 const galleryImages = new Array(
-'logo.png', 'hero-floating-1.png', 'hero-floating-2.png',
-'hero-floating-3.png', 'hero-floating-4.png', 'plain-clicker.png',
-'cat-paw-clicker.png', 'name-clicker.png', 'detail-1.png', 'detail-2.png'
+  'logo.png', 'hero-floating-1.png', 'hero-floating-2.png',
+  'hero-floating-3.png', 'hero-floating-4.png', 'plain-clicker.png',
+  'cat-paw-clicker.png', 'name-clicker.png', 'detail-1.png', 'detail-2.png'
 );
 const galleryGrid = document.getElementById('galleryGrid');
 galleryImages.forEach(imgName => {
-const card = document.createElement('div');
-card.className = 'gallery-card';
-const img = document.createElement('img');
-img.src = 'images/' + imgName;
-const span = document.createElement('span');
-span.textContent = 'images/' + imgName;
-card.appendChild(img);
-card.appendChild(span);
-galleryGrid.appendChild(card);
+  const card = document.createElement('div');
+  card.className = 'gallery-card';
+  const img = document.createElement('img');
+  img.src = 'images/' + imgName;
+  const span = document.createElement('span');
+  span.textContent = 'images/' + imgName;
+  card.appendChild(img);
+  card.appendChild(span);
+  galleryGrid.appendChild(card);
 });
+
 const customFonts = new Array(
-{ name: 'Acidrop Demo', path: 'fonts/Acidrop Demo.ttf', family: 'StudioAcidrop' },
-{ name: 'Super Bubble', path: 'fonts/Super Bubble.ttf', family: 'StudioSuperBubble' }
+  { name: 'Acidrop Demo', path: 'fonts/Acidrop Demo.ttf', family: 'StudioAcidrop' },
+  { name: 'Super Bubble', path: 'fonts/Super Bubble.ttf', family: 'StudioSuperBubble' }
 );
 const fontGrid = document.getElementById('fontGrid');
 if (fontGrid) {
-customFonts.forEach(f => {
-const card = document.createElement('div');
-card.className = 'font-card';
-const sample = document.createElement('div');
-sample.className = 'font-sample';
-sample.style.fontFamily = f.family;
-sample.textContent = f.name + ' (AaBbCc)';
-const path = document.createElement('div');
-path.className = 'font-path';
-path.textContent = f.path;
-card.appendChild(sample);
-card.appendChild(path);
-fontGrid.appendChild(card);
-});
+  customFonts.forEach(f => {
+    const card = document.createElement('div');
+    card.className = 'font-card';
+    const sample = document.createElement('div');
+    sample.className = 'font-sample';
+    sample.style.fontFamily = f.family;
+    sample.textContent = f.name + ' (AaBbCc)';
+    const path = document.createElement('div');
+    path.className = 'font-path';
+    path.textContent = f.path;
+    card.appendChild(sample);
+    card.appendChild(path);
+    fontGrid.appendChild(card);
+  });
 }
+
 function checkStudentCode() {
-const html = files.html || '';
-const css = files.css || '';
-const js = files.js || '';
-const warnings = new Array();
-if (css.includes(L + 'div') || css.includes(L + 'section') || css.includes(L + 'header')) {
-warnings.push('Oops! It looks like HTML tags (' + L + 'div' + R + ') were typed inside style.css. Move HTML tags into the index.html tab!');
+  const html = files.html || '';
+  const css = files.css || '';
+  const js = files.js || '';
+  const warnings = new Array();
+
+  if (css.includes(L + 'div') || css.includes(L + 'section') || css.includes(L + 'header')) {
+    warnings.push('Oops! It looks like HTML tags (' + L + 'div' + R + ') were typed inside style.css. Move HTML tags into the index.html tab!');
+  }
+
+  if (html.includes('.top-bar {') || html.includes('@font-face')) {
+    warnings.push('Oops! It looks like CSS styles were typed inside index.html. Move CSS rules into the style.css tab!');
+  }
+
+  ['div', 'section', 'header', 'footer'].forEach(tag => {
+    const openCount = (html.split(L + tag + ' ').length - 1) + (html.split(L + tag + R).length - 1);
+    const closeCount = html.split(L + '/' + tag + R).length - 1;
+    if (openCount > closeCount) {
+      warnings.push('Missing closing tag: You opened ' + openCount + ' ' + L + tag + R + ' tag(s), but only closed ' + closeCount + ' with ' + L + '/' + tag + R + '.');
+    } else if (closeCount > openCount) {
+      warnings.push('Extra closing tag: You have ' + closeCount + ' ' + L + '/' + tag + R + ' tags, which is more than your opening tags!');
+    }
+  });
+
+  if (css.trim().length > 10 && !html.includes('style.css')) {
+    warnings.push('Your style.css will not paint anything yet because index.html is missing ' + L + 'link rel="stylesheet" href="style.css"' + R + ' inside ' + L + 'head' + R + '!');
+  }
+
+  const openBraces = css.split('{').length - 1;
+  const closeBraces = css.split('}').length - 1;
+  if (openBraces !== closeBraces) {
+    warnings.push('Check your curly braces in style.css: You have ' + openBraces + ' "{" and ' + closeBraces + ' "}". Every "{" needs a matching "}"!');
+  }
+
+  if (js.trim().length > 10 && !html.includes('script.js')) {
+    warnings.push('Your script.js will not run yet until you add ' + L + 'script src="script.js" defer' + R + L + '/script' + R + ' at the bottom of index.html!');
+  }
+
+  let banner = document.getElementById('coachAlert');
+  if (!banner) {
+    banner = document.createElement('div');
+    banner.id = 'coachAlert';
+    banner.className = 'coach-alert';
+    const outputPane = document.querySelector('.output-pane');
+    const paneTab = outputPane.querySelector('.pane-tab');
+    outputPane.insertBefore(banner, paneTab.nextSibling);
+  }
+
+  if (warnings.length > 0) {
+    banner.innerHTML = '';
+    const badge = document.createElement('span');
+    badge.className = 'coach-badge';
+    badge.textContent = 'CODE COACH';
+    const msg = document.createElement('div');
+    msg.textContent = warnings.at(0);
+    banner.appendChild(badge);
+    banner.appendChild(msg);
+    banner.classList.add('show');
+    return false;
+  } else {
+    banner.classList.remove('show');
+    return true;
+  }
 }
-if (html.includes('.top-bar {') || html.includes('@font-face')) {
-warnings.push('Oops! It looks like CSS styles were typed inside index.html. Move CSS rules into the style.css tab!');
-}
-['div', 'section', 'header', 'footer'].forEach(tag => {
-const openCount = (html.split(L + tag + ' ').length - 1) + (html.split(L + tag + R).length - 1);
-const closeCount = html.split(L + '/' + tag + R).length - 1;
-if (openCount > closeCount) {
-warnings.push('Missing closing tag: You opened ' + openCount + ' ' + L + tag + R + ' tag(s), but only closed ' + closeCount + ' with ' + L + '/' + tag + R + '.');
-} else if (closeCount > openCount) {
-warnings.push('Extra closing tag: You have ' + closeCount + ' ' + L + '/' + tag + R + ' tags, which is more than your opening tags!');
-}
-});
-if (css.trim().length > 10 && !html.includes('style.css')) {
-warnings.push('Your style.css will not paint anything yet because index.html is missing ' + L + 'link rel="stylesheet" href="style.css"' + R + ' inside ' + L + 'head' + R + '!');
-}
-const openBraces = css.split('{').length - 1;
-const closeBraces = css.split('}').length - 1;
-if (openBraces !== closeBraces) {
-warnings.push('Check your curly braces in style.css: You have ' + openBraces + ' "{" and ' + closeBraces + ' "}". Every "{" needs a matching "}"!');
-}
-if (js.trim().length > 10 && !html.includes('script.js')) {
-warnings.push('Your script.js will not run yet until you add ' + L + 'script src="script.js" defer' + R + L + '/script' + R + ' at the bottom of index.html!');
-}
-let banner = document.getElementById('coachAlert');
-if (!banner) {
-banner = document.createElement('div');
-banner.id = 'coachAlert';
-banner.className = 'coach-alert';
-const outputPane = document.querySelector('.output-pane');
-const paneTab = outputPane.querySelector('.pane-tab');
-outputPane.insertBefore(banner, paneTab.nextSibling);
-}
-if (warnings.length > 0) {
-banner.innerHTML = '';
-const badge = document.createElement('span');
-badge.className = 'coach-badge';
-badge.textContent = 'CODE COACH';
-const msg = document.createElement('div');
-msg.textContent = warnings.at(0);
-banner.appendChild(badge);
-banner.appendChild(msg);
-banner.classList.add('show');
-return false;
-} else {
-banner.classList.remove('show');
-return true;
-}
-}
+
 function buildFullHTML() {
-let doc = files.html || '';
-const baseUrl = window.location.href.split('#').at(0).split('?').at(0);
-const folderUrl = baseUrl.endsWith('/') ? baseUrl : baseUrl.substring(0, baseUrl.lastIndexOf('/') + 1);
-const baseTag = L + 'base href="' + folderUrl + '"' + R;
-let fixedCss = files.css || '';
-fixedCss = fixedCss.split('fonts/Acidrop Demo.ttf').join(folderUrl + 'fonts/Acidrop%20Demo.ttf');
-fixedCss = fixedCss.split('fonts/Super Bubble.ttf').join(folderUrl + 'fonts/Super%20Bubble.ttf');
+  let doc = files.html || '';
+  const baseUrl = window.location.href.split('#').at(0).split('?').at(0);
+  const folderUrl = baseUrl.endsWith('/') ? baseUrl : baseUrl.substring(0, baseUrl.lastIndexOf('/') + 1);
+  const baseTag = L + 'base href="' + folderUrl + '"' + R;
+
+  let fixedCss = files.css || '';
+  fixedCss = fixedCss.split('fonts/Acidrop Demo.ttf').join(folderUrl + 'fonts/Acidrop%20Demo.ttf');
+  fixedCss = fixedCss.split('fonts/Super Bubble.ttf').join(folderUrl + 'fonts/Super%20Bubble.ttf');
 const styleTag = L + 'style' + R + '\n' + fixedCss + '\n' + L + '/style' + R;
 const scriptTag = L + 'script' + R + '\n' + files.js + '\n' + L + '/script' + R;
 if (doc.includes(L + 'head' + R)) {
