@@ -91,10 +91,30 @@ function renderStep() {
   p.textContent = s.desc;
   instructionBody.appendChild(p);
 
+  const wrap = document.createElement('div');
+  wrap.className = 'snippet-wrap';
+
+  const copyBtn = document.createElement('button');
+  copyBtn.className = 'copy-code-btn';
+  copyBtn.textContent = 'Copy';
+  copyBtn.addEventListener('click', () => {
+    navigator.clipboard.writeText(s.code);
+    playSwitchClick(false);
+    copyBtn.textContent = 'Copied!';
+    copyBtn.classList.add('copied');
+    setTimeout(() => {
+      copyBtn.textContent = 'Copy';
+      copyBtn.classList.remove('copied');
+    }, 1500);
+  });
+
   const pre = document.createElement('pre');
   pre.className = 'tut-snippet';
   pre.textContent = s.code;
-  instructionBody.appendChild(pre);
+
+  wrap.appendChild(copyBtn);
+  wrap.appendChild(pre);
+  instructionBody.appendChild(wrap);
 
   const ul = document.createElement('ul');
   ul.className = 'kid-explain-list';
@@ -121,7 +141,6 @@ function renderStep() {
   nextStepBtn.disabled = currentStep === steps.length - 1;
 }
 
-// Mechanical switch click + celebration chime via Web Audio API
 function playSwitchClick(isCelebration = false) {
   try {
     const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -155,7 +174,6 @@ function playSwitchClick(isCelebration = false) {
   } catch (e) {}
 }
 
-// Confetti burst + celebration toast banner
 function triggerStepCelebration(completedStepNum, totalSteps) {
   playSwitchClick(true);
 
@@ -266,80 +284,116 @@ if (fontGrid) {
     const sample = document.createElement('div');
     sample.className = 'font-sample';
     sample.style.fontFamily = f.family;
-    sample.textContent = f.name + ' (AaBbCc)';
-
-    const path = document.createElement('div');
-    path.className = 'font-path';
-    path.textContent = f.path;
-
-    card.appendChild(sample);
-    card.appendChild(path);
-    fontGrid.appendChild(card);
-  });
+sample.textContent = f.name + ' (AaBbCc)';
+const path = document.createElement('div');
+path.className = 'font-path';
+path.textContent = f.path;
+card.appendChild(sample);
+card.appendChild(path);
+fontGrid.appendChild(card);
+});
 }
-
+function checkStudentCode() {
+const html = files.html || '';
+const css = files.css || '';
+const js = files.js || '';
+const warnings = [];
+if (css.includes(L + 'div') || css.includes(L + 'section') || css.includes(L + 'header')) {
+warnings.push('Oops! It looks like HTML tags (' + L + 'div' + R + ') were typed inside style.css. Move HTML tags into the index.html tab!');
+}
+if (html.includes('.top-bar {') || html.includes('@font-face')) {
+warnings.push('Oops! It looks like CSS styles were typed inside index.html. Move CSS rules into the style.css tab!');
+}
+['div', 'section', 'header', 'footer'].forEach(tag => {
+const openCount = (html.split(L + tag + ' ').length - 1) + (html.split(L + tag + R).length - 1);
+const closeCount = html.split(L + '/' + tag + R).length - 1;
+if (openCount > closeCount) {
+warnings.push('Missing closing tag: You opened ' + openCount + ' ' + L + tag + R + ' tag(s), but only closed ' + closeCount + ' with ' + L + '/' + tag + R + '.');
+} else if (closeCount > openCount) {
+warnings.push('Extra closing tag: You have ' + closeCount + ' ' + L + '/' + tag + R + ' tags, which is more than your opening tags!');
+}
+});
+if (css.trim().length > 10 && !html.includes('style.css')) {
+warnings.push('Your style.css will not paint anything yet because index.html is missing ' + L + 'link rel="stylesheet" href="style.css"' + R + ' inside ' + L + 'head' + R + '!');
+}
+const openBraces = css.split('{').length - 1;
+const closeBraces = css.split('}').length - 1;
+if (openBraces !== closeBraces) {
+warnings.push('Check your curly braces in style.css: You have ' + openBraces + ' "{" and ' + closeBraces + ' "}". Every "{" needs a matching "}"!');
+}
+if (js.trim().length > 10 && !html.includes('script.js')) {
+warnings.push('Your script.js will not run yet until you add ' + L + 'script src="script.js" defer' + R + L + '/script' + R + ' at the bottom of index.html!');
+}
+let banner = document.getElementById('coachAlert');
+if (!banner) {
+banner = document.createElement('div');
+banner.id = 'coachAlert';
+banner.className = 'coach-alert';
+const outputPane = document.querySelector('.output-pane');
+const paneTab = outputPane.querySelector('.pane-tab');
+outputPane.insertBefore(banner, paneTab.nextSibling);
+}
+if (warnings.length > 0) {
+banner.innerHTML = '';
+const badge = document.createElement('span');
+badge.className = 'coach-badge';
+badge.textContent = 'CODE COACH';
+const msg = document.createElement('div');
+msg.textContent = warnings[0];
+banner.appendChild(badge);
+banner.appendChild(msg);
+banner.classList.add('show');
+return false;
+} else {
+banner.classList.remove('show');
+return true;
+}
+}
 function buildFullHTML() {
-  let doc = files.html || '';
-  const baseUrl = window.location.href.split('#')[0].split('?')[0];
-  const folderUrl = baseUrl.endsWith('/') ? baseUrl : baseUrl.substring(0, baseUrl.lastIndexOf('/') + 1);
-  const baseTag = L + 'base href="' + folderUrl + '"' + R;
-
-  // Encode spaces in fonts/ paths without using regex backslashes
-  let fixedCss = files.css || '';
-  fixedCss = fixedCss.split('fonts/Acidrop Demo.ttf').join(folderUrl + 'fonts/Acidrop%20Demo.ttf');
-  fixedCss = fixedCss.split('fonts/Super Bubble.ttf').join(folderUrl + 'fonts/Super%20Bubble.ttf');
-
-  const styleTag = L + 'style' + R + '\n' + fixedCss + '\n' + L + '/style' + R;
-  const scriptTag = L + 'script' + R + '\n' + files.js + '\n' + L + '/script' + R;
-
-  if (doc.includes(L + 'head' + R)) {
-    doc = doc.replace(L + 'head' + R, L + 'head' + R + '\n  ' + baseTag);
-  } else {
-    doc = baseTag + '\n' + doc;
-  }
-
-  // Replace <link rel="stylesheet" href="style.css"> safely
-  const linkStart = doc.indexOf(L + 'link');
-  if (doc.includes('style.css')) {
-    const lines = doc.split('\n').map(line =>
-      line.includes('style.css') ? styleTag : line
-    );
-    doc = lines.join('\n');
-  }
-
-  // Replace <script src="script.js" defer></script> safely
-  if (doc.includes('script.js')) {
-    const lines = doc.split('\n').map(line =>
-      line.includes('script.js') ? scriptTag : line
-    );
-    doc = lines.join('\n');
-  }
-
-  return doc;
+let doc = files.html || '';
+const baseUrl = window.location.href.split('#')[0].split('?')[0];
+const folderUrl = baseUrl.endsWith('/') ? baseUrl : baseUrl.substring(0, baseUrl.lastIndexOf('/') + 1);
+const baseTag = L + 'base href="' + folderUrl + '"' + R;
+let fixedCss = files.css || '';
+fixedCss = fixedCss.split('fonts/Acidrop Demo.ttf').join(folderUrl + 'fonts/Acidrop%20Demo.ttf');
+fixedCss = fixedCss.split('fonts/Super Bubble.ttf').join(folderUrl + 'fonts/Super%20Bubble.ttf');
+const styleTag = L + 'style' + R + '\n' + fixedCss + '\n' + L + '/style' + R;
+const scriptTag = L + 'script' + R + '\n' + files.js + '\n' + L + '/script' + R;
+if (doc.includes(L + 'head' + R)) {
+doc = doc.replace(L + 'head' + R, L + 'head' + R + '\n  ' + baseTag);
+} else {
+doc = baseTag + '\n' + doc;
 }
-
+if (doc.includes('style.css')) {
+doc = doc.split('\n').map(line => line.includes('style.css') ? styleTag : line).join('\n');
+}
+if (doc.includes('script.js')) {
+doc = doc.split('\n').map(line => line.includes('script.js') ? scriptTag : line).join('\n');
+}
+return doc;
+}
 function runCode() {
-  playSwitchClick(false);
-  preview.srcdoc = buildFullHTML();
+playSwitchClick(false);
+checkStudentCode();
+preview.srcdoc = buildFullHTML();
 }
-
 document.getElementById('runBtn').addEventListener('click', runCode);
 document.getElementById('resetBtn').addEventListener('click', () => {
-  if (confirm('Clear all 3 files back to blank?')) {
-    files.html = ''; files.css = ''; files.js = '';
-    openTabs = ['html']; switchFile('html'); preview.srcdoc = buildFullHTML();
-  }
+if (confirm('Clear all 3 files back to blank?')) {
+files.html = ''; files.css = ''; files.js = '';
+openTabs = ['html']; switchFile('html');
+const banner = document.getElementById('coachAlert');
+if (banner) banner.classList.remove('show');
+preview.srcdoc = buildFullHTML();
+}
 });
-
 function downloadProject() {
-  const blob = new Blob([buildFullHTML()], { type: 'text/html' });
-  const link = document.createElement('a');
-  link.href = URL.createObjectURL(blob);
-  link.download = 'my-pocket-click-website.html';
-  link.click();
+const blob = new Blob([buildFullHTML()], { type: 'text/html' });
+const link = document.createElement('a');
+link.href = URL.createObjectURL(blob);
+link.download = 'my-pocket-click-website.html';
+link.click();
 }
 document.getElementById('topDownloadBtn').addEventListener('click', downloadProject);
 document.getElementById('drawerDownloadBtn').addEventListener('click', downloadProject);
-
 preview.srcdoc = buildFullHTML();
-
