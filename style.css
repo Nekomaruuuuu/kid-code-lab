@@ -6,18 +6,19 @@
 
 body {
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-  background-color: #F4F5F7;
-  color: #22252A;
+  background-color: #F6F7F9;
+  color: #1F2329;
   height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 
-/* TOP HEADER */
-.editor-header {
-  background-color: #FFFFFF;
-  border-bottom: 1px solid #DCDFE4;
-  padding: 0.75rem 1.5rem;
+/* TOP BAR */
+.top-header {
+  background: #FFFFFF;
+  border-bottom: 1px solid #DCE0E6;
+  padding: 0.6rem 1.25rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -29,160 +30,348 @@ body {
   gap: 0.65rem;
 }
 
-.logo-dot {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background-color: #FF7828;
+.header-logo {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
 }
 
-.editor-header h1 {
-  font-size: 1.05rem;
-  font-weight: 700;
+.project-badge {
+  background: #F0F2F5;
+  padding: 0.3rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #383E48;
 }
 
-.header-actions {
+.header-right {
   display: flex;
   gap: 0.6rem;
 }
 
-button {
-  padding: 0.5rem 1.1rem;
+.pill-btn-outline {
+  background: #FFFFFF;
+  border: 1.5px solid #1F2329;
+  color: #1F2329;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pill-btn-outline:hover {
+  background: #F0F2F5;
+}
+
+.pill-btn-dark {
+  background: #1F2329;
+  border: none;
+  color: #FFFFFF;
+  padding: 0.45rem 1.15rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pill-btn-dark:hover {
+  background: #383E48;
+}
+
+/* WORKSPACE GRID: Icon Rail | Drawer | Editor | Output */
+.workspace {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 54px 310px 1fr 1fr;
+  overflow: hidden;
+  transition: grid-template-columns 0.2s ease;
+}
+
+.workspace.collapsed {
+  grid-template-columns: 54px 0px 1fr 1fr;
+}
+
+/* FAR-LEFT ICON RAIL */
+.icon-rail {
+  background: #F0F2F5;
+  border-right: 1px solid #DCE0E6;
+  padding: 0.65rem 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rail-top {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.rail-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background: transparent;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.rail-btn:hover {
+  background: #E2E6EC;
+}
+
+.rail-btn.active {
+  background: #FFFFFF;
+  border-color: #2E8B57; /* Green active highlight like Raspberry Pi editor */
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+/* SWITCHABLE DRAWER */
+.drawer {
+  background: #FFFFFF;
+  border-right: 1px solid #DCE0E6;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer-pane {
+  display: none;
+  flex-direction: column;
+  height: 100%;
+}
+
+.drawer-pane.active {
+  display: flex;
+}
+
+.drawer-header {
+  padding: 0.85rem 1rem;
+  font-size: 1rem;
+  font-weight: 700;
+  border-bottom: 1px solid #ECEEF2;
+}
+
+.drawer-scroll {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+/* INSTRUCTIONS STYLING */
+.drawer-scroll h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.5rem;
+  color: #1F2329;
+}
+
+.drawer-scroll p {
+  margin-bottom: 0.75rem;
+  color: #3A404A;
+}
+
+.code-tag-pill {
+  background: #1F2329;
+  color: #FFFFFF;
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.8rem;
+}
+
+.tip-box {
+  background: #EEF8F1;
+  border-left: 4px solid #2E8B57;
+  padding: 0.75rem;
   border-radius: 6px;
+  margin: 0.85rem 0;
+  font-size: 0.82rem;
+}
+
+.tut-snippet {
+  background: #F4F5F8;
+  border: 1px solid #DCE0E6;
+  border-radius: 8px;
+  padding: 0.7rem;
+  font-family: 'Consolas', monospace;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  margin: 0.5rem 0 0.85rem;
+}
+
+/* BOTTOM STEP PAGER (1 of 5) */
+.step-pager {
+  border-top: 1px solid #ECEEF2;
+  padding: 0.65rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
   font-size: 0.85rem;
+  background: #FAFAFB;
+}
+
+.circle-nav {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: #1F2329;
+  color: #FFFFFF;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.circle-nav:disabled {
+  background: #CBD0D8;
+  cursor: not-allowed;
+}
+
+/* PROJECT FILES LIST */
+.file-list {
+  list-style: none;
+}
+
+.file-item {
+  padding: 0.65rem 0.8rem;
+  border-radius: 8px;
   font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 0.35rem;
+}
+
+.file-item:hover {
+  background: #F2F4F7;
+}
+
+.file-item.active {
+  background: #EEF8F1;
+  color: #2E8B57;
+}
+
+/* IMAGE GALLERY */
+.gallery-hint {
+  font-size: 0.8rem;
+  color: #5A606A;
+  margin-bottom: 0.8rem;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.gallery-card {
+  border: 1px solid #E2E5EC;
+  border-radius: 10px;
+  padding: 0.6rem;
+  text-align: center;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
-.btn-outline {
+.gallery-card:hover {
+  border-color: #2E8B57;
+  transform: translateY(-2px);
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 75px;
+  object-fit: contain;
+  margin-bottom: 0.4rem;
+}
+
+.gallery-card span {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  word-break: break-all;
+}
+
+/* SAVE & DOWNLOAD PANE */
+.save-desc {
+  margin-bottom: 1rem;
+}
+
+.full-pill-btn {
+  width: 100%;
+  padding: 0.7rem;
+  border-radius: 999px;
+  border: 1.5px solid #1F2329;
   background: #FFFFFF;
-  border: 1px solid #232A6E;
-  color: #232A6E;
+  font-weight: 700;
+  cursor: pointer;
 }
 
-.btn-outline:hover {
-  background: #EEF0FA;
-}
-
-.btn-primary {
-  background: #232A6E;
-  border: none;
+.full-pill-btn:hover {
+  background: #1F2329;
   color: #FFFFFF;
 }
 
-.btn-primary:hover {
-  background: #171C4D;
-}
-
-/* 3-COLUMN WORKSPACE */
-.workspace {
-  flex: 1;
-  display: grid;
-  grid-template-columns: 210px 1fr 1fr;
+/* CODE EDITOR WITH LINE NUMBERS */
+.editor-pane, .output-pane {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #DCE0E6;
+  background: #FFFFFF;
   overflow: hidden;
 }
 
-/* LEFT SIDEBAR */
-.sidebar {
-  background-color: #FFFFFF;
-  border-right: 1px solid #DCDFE4;
-  padding: 1rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.sidebar-title {
-  font-size: 0.85rem;
+.pane-tab {
+  background: #F8F9FA;
+  border-bottom: 1px solid #DCE0E6;
+  padding: 0.55rem 1rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  color: #555B66;
-  margin-bottom: 0.75rem;
-}
-
-.file-list {
-  list-style: none;
-  flex: 1;
-}
-
-.file-item {
-  padding: 0.6rem 0.85rem;
-  border-radius: 6px;
-  font-size: 0.9rem;
-  cursor: pointer;
-  margin-bottom: 0.35rem;
-  color: #333842;
-}
-
-.file-item:hover {
-  background-color: #F0F2F5;
-}
-
-.file-item.active {
-  background-color: #E7E9F8;
-  color: #232A6E;
-  font-weight: 700;
-}
-
-.teacher-tip {
-  background-color: #F8F9FA;
-  border: 1px solid #E2E5EC;
-  border-radius: 8px;
-  padding: 0.75rem;
-  font-size: 0.8rem;
-  line-height: 1.45;
   color: #4A505A;
 }
 
-/* MIDDLE CODE PANEL */
-.code-panel, .preview-panel {
+.code-wrap {
+  flex: 1;
   display: flex;
-  flex-direction: column;
-  border-right: 1px solid #DCDFE4;
-  background-color: #FFFFFF;
+  overflow: hidden;
 }
 
-.panel-tab {
-  background-color: #F8F9FA;
-  border-bottom: 1px solid #DCDFE4;
-  padding: 0.55rem 1rem;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: #555B66;
+.line-numbers {
+  background: #F8F9FA;
+  color: #9AA0AA;
+  padding: 1rem 0.6rem;
+  text-align: right;
+  font-family: 'Consolas', monospace;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  user-select: none;
+  border-right: 1px solid #ECEEF2;
 }
 
 #codeEditor {
   flex: 1;
-  width: 100%;
   border: none;
   outline: none;
   resize: none;
   padding: 1rem;
-  font-family: 'Consolas', 'Courier New', monospace;
-  font-size: 0.95rem;
+  font-family: 'Consolas', monospace;
+  font-size: 0.9rem;
   line-height: 1.55;
-  color: #1E2126;
+  color: #1F2329;
 }
 
-/* RIGHT LIVE PREVIEW PANEL */
 #livePreview {
   flex: 1;
   width: 100%;
   border: none;
-  background-color: #FFFFFF;
-}
-
-/* MOBILE RESPONSIVE */
-@media (max-width: 820px) {
-  .workspace {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr 1fr;
-  }
-  .sidebar {
-    border-right: none;
-    border-bottom: 1px solid #DCDFE4;
-  }
-  .teacher-tip {
-    display: none;
-  }
+  background: #FFFFFF;
 }
