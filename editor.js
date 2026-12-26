@@ -171,7 +171,6 @@ const customFonts = [
   { name: 'Acidrop Demo', path: 'fonts/Acidrop Demo.ttf', family: 'StudioAcidrop' },
   { name: 'Super Bubble', path: 'fonts/Super Bubble.ttf', family: 'StudioSuperBubble' }
 ];
-
 const fontGrid = document.getElementById('fontGrid');
 if (fontGrid) {
   customFonts.forEach(f => {
