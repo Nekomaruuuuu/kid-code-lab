@@ -193,17 +193,17 @@ body {
   margin-bottom: 0.2rem;
 }
 
-/* FULL-BODY BUNNY STICKERS COVERING LEFT BORDER & BOTTOM CORNER */
+/* FULL-BODY BUNNY COVERING BOTH TOP-LEFT & BOTTOM-LEFT CORNERS OF GUIDE CARDS */
 .card-mascot-row {
   display: block;
 }
 
 .card-mascot-img {
   position: absolute;
-  left: -26px;
-  bottom: -24px;
-  width: 132px;
-  height: 132px;
+  left: -46px;
+  bottom: -28px;
+  width: 146px;
+  height: 146px;
   object-fit: contain;
   background: transparent;
   border: none;
@@ -220,9 +220,9 @@ body {
   background: #FDF4F0;
   border: 1.5px solid #E8B8A8;
   border-left: 5px solid var(--studio-terracotta);
-  padding: 0.85rem 0.85rem 0.85rem 98px;
+  padding: 0.85rem 0.85rem 0.85rem 92px;
   border-radius: 12px;
-  margin: 2rem 0 1.4rem 14px;
+  margin: 2.1rem 0 1.45rem 26px;
   font-size: 0.82rem;
   line-height: 1.5;
   min-height: 92px;
@@ -238,9 +238,9 @@ body {
   overflow: visible;
   background: #F4F7F3;
   border-left: 4px solid var(--studio-sage);
-  padding: 0.85rem 0.85rem 0.85rem 98px;
+  padding: 0.85rem 0.85rem 0.85rem 92px;
   border-radius: 12px;
-  margin: 2rem 0 1.35rem 14px;
+  margin: 2.1rem 0 1.45rem 26px;
   font-size: 0.82rem;
   min-height: 92px;
 }
@@ -253,8 +253,8 @@ body {
   border-left: 5px solid #F59E0B;
   color: #78350F;
   border-radius: 12px;
-  padding: 0.85rem 0.85rem 0.85rem 98px;
-  margin: 2rem 0 1rem 14px;
+  padding: 0.85rem 0.85rem 0.85rem 92px;
+  margin: 2.1rem 0 1.1rem 26px;
   font-size: 0.82rem;
   line-height: 1.5;
   min-height: 94px;
@@ -342,7 +342,7 @@ body {
   background: #FFF4E5;
   border-bottom: 2px solid #F59E0B;
   color: #78350F;
-  padding: 0.8rem 1rem 0.8rem 108px;
+  padding: 0.8rem 1rem 0.8rem 102px;
   font-size: 0.82rem;
   line-height: 1.45;
   display: none;
@@ -353,10 +353,10 @@ body {
 .coach-alert.show { display: flex; }
 .coach-mascot {
   position: absolute;
-  left: -4px;
-  bottom: -24px;
-  width: 106px;
-  height: 106px;
+  left: -18px;
+  bottom: -28px;
+  width: 118px;
+  height: 118px;
   object-fit: contain;
   background: transparent;
   border: none;
@@ -499,17 +499,17 @@ opacity: 0.22;
 filter: grayscale(35%);
 pointer-events: none;
 }
-/* FULL-BODY BUNNY STICKER HIDING LEFT BORDER & CORNER OF BUDDY POP-UP */
+/* FULL-BODY BUNNY COVERING BOTH TOP-LEFT & BOTTOM-LEFT CORNERS OF BUDDY POP-UP */
 .buddy-popup {
 position: absolute;
 top: 26%;
-left: 56%;
+left: 58%;
 transform: translate(-50%, 10px) scale(0.95);
-width: min(82%, 375px);
+width: min(80%, 365px);
 background: #FFF;
 border: 1.5px solid var(--studio-border);
 border-radius: 18px;
-padding: 1.15rem 1.25rem 1.15rem 154px;
+padding: 1.15rem 1.25rem 1.15rem 146px;
 box-shadow: 0 18px 38px rgba(37, 40, 37, 0.18);
 overflow: visible;
 z-index: 20;
@@ -524,10 +524,10 @@ transform: translate(-50%, 0) scale(1);
 }
 .buddy-avatar {
 position: absolute;
-left: -62px;
-bottom: -42px;
-width: 224px;
-height: 224px;
+left: -82px;
+bottom: -48px;
+width: 242px;
+height: 242px;
 background: transparent;
 border: none;
 border-radius: 0;
@@ -622,14 +622,14 @@ cursor: pointer;
 .font-sample { font-size: 1.3rem; color: var(--studio-ink); margin-bottom: 0.2rem; }
 .font-path { font-family: 'Consolas', 'Courier New', monospace; font-size: 0.73rem; color: #686E68; }
 .full-pill-btn { width: 100%; padding: 0.7rem; border-radius: 999px; border: none; background: var(--studio-terracotta); color: #FFF; font-weight: 700; cursor: pointer; margin-top: 1rem; }
-/* FULL-BODY BUNNY STICKER HIDING LEFT BORDER & CORNER OF CELEBRATION TOAST */
+/* FULL-BODY BUNNY COVERING BOTH TOP-LEFT & BOTTOM-LEFT CORNERS OF CELEBRATION TOAST */
 .celebrate-toast {
 position: fixed;
 bottom: 34px;
 right: 28px;
 background: var(--studio-ink);
 color: #FFF;
-padding: 0.9rem 1.4rem 0.9rem 122px;
+padding: 0.9rem 1.4rem 0.9rem 116px;
 border-radius: 16px;
 font-size: 0.88rem;
 font-weight: 700;
@@ -644,10 +644,10 @@ transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 .celebrate-toast.show { opacity: 1; transform: translateY(0) scale(1); }
 .toast-mascot {
 position: absolute;
-left: -46px;
-bottom: -32px;
-width: 168px;
-height: 168px;
+left: -62px;
+bottom: -36px;
+width: 184px;
+height: 184px;
 border-radius: 0;
 background: transparent;
 padding: 0;
