@@ -193,6 +193,23 @@ body {
   margin-bottom: 0.2rem;
 }
 
+.card-mascot-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.card-mascot-img {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #FFF;
+  padding: 2px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
 .challenge-box {
   background: #FDF4F0;
   border: 1.5px solid #E8B8A8;
@@ -206,7 +223,7 @@ body {
 .challenge-title {
   font-weight: 800;
   color: var(--studio-terracotta-dark);
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.2rem;
 }
 
 .tip-box {
@@ -231,7 +248,7 @@ body {
   display: none;
 }
 .step-hint-alert.show { display: block; }
-.step-hint-title { font-weight: 800; color: #B45309; margin-bottom: 0.3rem; }
+.step-hint-title { font-weight: 800; color: #B45309; margin-bottom: 0.25rem; }
 .step-hint-line {
   display: block;
   margin-top: 0.4rem;
@@ -313,10 +330,16 @@ body {
   font-size: 0.82rem;
   line-height: 1.45;
   display: none;
-  align-items: flex-start;
-  gap: 0.55rem;
+  align-items: center;
+  gap: 0.6rem;
 }
 .coach-alert.show { display: flex; }
+.coach-mascot {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
 .coach-badge {
   background: #F59E0B;
   color: #FFF;
@@ -325,18 +348,17 @@ body {
   padding: 0.15rem 0.45rem;
   border-radius: 5px;
   white-space: nowrap;
-  margin-top: 1px;
 }
 
 .code-wrap { position: relative; flex: 1; display: flex; overflow: hidden; }
 .line-numbers {
   background: #FAF9F5;
   color: #A0A59E;
-  padding: 1rem 0.65rem;
+  padding: 16px 10px;
   text-align: right;
   font-family: 'Consolas', 'Courier New', monospace;
-  font-size: 0.9rem;
-  line-height: 1.55;
+  font-size: 14.5px;
+  line-height: 22px;
   user-select: none;
   overflow: hidden;
   border-right: 1px solid var(--studio-border);
@@ -344,14 +366,16 @@ body {
 
 .line-num-row {
   display: block;
+  height: 22px;
+  line-height: 22px;
 }
 
 .line-num-row.active-err-num {
-  background: #D1D5DB;
+  background: rgba(107, 114, 128, 0.22);
   color: #111827;
   font-weight: 800;
-  margin: 0 -0.65rem;
-  padding: 0 0.65rem;
+  margin: 0 -10px;
+  padding: 0 10px;
 }
 
 .editor-stack {
@@ -362,13 +386,35 @@ body {
   background: #FFF;
 }
 
+.highlight-layer {
+  position: absolute;
+  inset: 0;
+  padding: 16px 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.highlight-row {
+  height: 22px;
+  width: 100%;
+}
+
+.highlight-row.is-error {
+  background: rgba(107, 114, 128, 0.16);
+  border-left: 4px solid #6B7280;
+}
+
 .error-backdrop {
   position: absolute;
   inset: 0;
-  padding: 1rem;
+  padding: 16px;
   font-family: 'Consolas', 'Courier New', monospace;
-  font-size: 0.9rem;
-  line-height: 1.55;
+  font-size: 14.5px;
+  line-height: 22px;
+  letter-spacing: 0px;
+  font-kerning: none;
+  font-variant-ligatures: none;
   white-space: pre;
   color: var(--studio-ink);
   pointer-events: none;
@@ -378,17 +424,8 @@ body {
 
 .error-backdrop div {
   display: block;
-}
-
-.error-line-mark {
-  display: block;
-  min-width: 100%;
-  background: #E5E7EB;
-  border-left: 4px solid #6B7280;
-  border-radius: 3px;
-  margin-left: -1rem;
-  padding-left: calc(1rem - 4px);
-  padding-right: 1rem;
+  height: 22px;
+  line-height: 22px;
 }
 
 #codeEditor {
@@ -398,21 +435,23 @@ body {
   border: none;
   outline: none;
   resize: none;
-  padding: 1rem;
-  font-family: 'Consolas', 'Courier New', monospace;
-  font-size: 0.9rem;
-  line-height: 1.55;
-  white-space: pre;
-  overflow: auto;
-  background: transparent;
-  color: transparent;
-  caret-color: #252825;
+  padding: 16px;
+  margin: 0;
+font-family: 'Consolas', 'Courier New', monospace;
+font-size: 14.5px;
+line-height: 22px;
+letter-spacing: 0px;
+font-kerning: none;
+font-variant-ligatures: none;
+white-space: pre;
+overflow: auto;
+background: transparent;
+color: transparent;
+caret-color: #252825;
 }
-
 #codeEditor::selection {
-  background: rgba(200, 109, 81, 0.24);
+background: rgba(200, 109, 81, 0.24);
 }
-
 .tok-tag { color: #C84B31; font-weight: 600; }
 .tok-attr { color: #7C3AED; }
 .tok-str { color: #2E7D32; }
@@ -421,7 +460,6 @@ body {
 .tok-num { color: #D97706; font-weight: 600; }
 .tok-fn { color: #0369A1; font-weight: 600; }
 .tok-com { color: #6B8267; font-style: italic; }
-
 .preview-stage {
 position: relative;
 flex: 1;
@@ -443,13 +481,13 @@ pointer-events: none;
 }
 .buddy-popup {
 position: absolute;
-top: 22%;
+top: 20%;
 left: 50%;
 transform: translate(-50%, 10px) scale(0.95);
-width: min(88%, 360px);
+width: min(90%, 380px);
 background: #FFF;
 border: 1.5px solid var(--studio-border);
-border-radius: 16px;
+border-radius: 18px;
 padding: 1rem 1.15rem;
 box-shadow: 0 18px 38px rgba(37, 40, 37, 0.18);
 display: flex;
@@ -466,22 +504,22 @@ pointer-events: auto;
 transform: translate(-50%, 0) scale(1);
 }
 .buddy-avatar {
-width: 52px;
-height: 52px;
-min-width: 52px;
+width: 64px;
+height: 64px;
+min-width: 64px;
 border-radius: 50%;
 background: #FDF1ED;
 border: 2px solid var(--studio-terracotta);
 display: flex;
 align-items: center;
 justify-content: center;
-font-size: 1.65rem;
 overflow: hidden;
+padding: 3px;
 }
 .buddy-avatar img {
 width: 100%;
 height: 100%;
-object-fit: cover;
+object-fit: contain;
 }
 .buddy-content {
 flex: 1;
@@ -569,14 +607,14 @@ bottom: 22px;
 right: 22px;
 background: var(--studio-ink);
 color: #FFF;
-padding: 0.65rem 1.15rem;
+padding: 0.55rem 1.15rem 0.55rem 0.65rem;
 border-radius: 999px;
 font-size: 0.85rem;
 font-weight: 700;
 box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
 display: flex;
 align-items: center;
-gap: 0.5rem;
+gap: 0.6rem;
 z-index: 9999;
 opacity: 0;
 transform: translateY(16px) scale(0.95);
@@ -584,6 +622,14 @@ pointer-events: none;
 transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .celebrate-toast.show { opacity: 1; transform: translateY(0) scale(1); }
+.toast-mascot {
+width: 38px;
+height: 38px;
+border-radius: 50%;
+background: #FFF;
+padding: 2px;
+object-fit: contain;
+}
 .confetti-piece {
 position: fixed;
 width: 9px;
