@@ -15,6 +15,12 @@ const editor = document.getElementById('codeEditor');
 const lineNumbers = document.getElementById('lineNumbers');
 let errorBackdrop = document.getElementById('errorBackdrop');
 const preview = document.getElementById('livePreview');
+const previewStage = document.getElementById('previewStage');
+const buddyPopup = document.getElementById('buddyPopup');
+const buddyTitle = document.getElementById('buddyTitle');
+const buddyMsg = document.getElementById('buddyMsg');
+const showWhereBtn = document.getElementById('showWhereBtn');
+const buddyCloseBtn = document.getElementById('buddyCloseBtn');
 const workspace = document.getElementById('workspace');
 const editorTabsContainer = document.getElementById('editorTabs');
 const fileItems = document.querySelectorAll('.file-item');
@@ -31,6 +37,7 @@ if (!errorBackdrop && editor && editor.parentElement) {
 }
 
 let highlightedLine = -1;
+let pendingErrorTarget = { fileKey: 'html', lineIndex: -1 };
 
 document.querySelectorAll('.rail-btn[data-panel]').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -59,22 +66,58 @@ function renderErrorBackdrop() {
   errorBackdrop.scrollTop = editor.scrollTop;
 }
 
+function updateLineNumbers() {
+  const count = editor.value.split('\n').length;
+  lineNumbers.innerHTML = '';
+  for (let i = 1; i <= count; i++) {
+    const numSpan = document.createElement('span');
+    numSpan.className = 'line-num-row' + (i - 1 === highlightedLine ? ' active-err-num' : '');
+    numSpan.textContent = i;
+    lineNumbers.appendChild(numSpan);
+  }
+  renderErrorBackdrop();
+}
+
 function highlightErrorLine(zeroBasedIndex) {
   highlightedLine = zeroBasedIndex;
-  renderErrorBackdrop();
+  updateLineNumbers();
   if (zeroBasedIndex >= 0) {
     const lineHeight = 22.3;
     editor.scrollTop = Math.max(0, (zeroBasedIndex - 3) * lineHeight);
+    lineNumbers.scrollTop = editor.scrollTop;
     if (errorBackdrop) errorBackdrop.scrollTop = editor.scrollTop;
   }
 }
 
-function updateLineNumbers() {
-  const count = editor.value.split('\n').length;
-  let text = '';
-  for (let i = 1; i <= count; i++) text += i + '\n';
-  lineNumbers.textContent = text;
-  renderErrorBackdrop();
+function hideBuddyPopup() {
+  if (previewStage) previewStage.classList.remove('dimmed');
+  if (buddyPopup) buddyPopup.classList.remove('show');
+}
+
+function showBuddyPopup(titleText, messageText, targetFileKey, targetLineIndex) {
+  pendingErrorTarget = { fileKey: targetFileKey, lineIndex: targetLineIndex };
+  if (buddyTitle) buddyTitle.textContent = titleText;
+  if (buddyMsg) buddyMsg.textContent = messageText;
+  if (previewStage) previewStage.classList.add('dimmed');
+  if (buddyPopup) buddyPopup.classList.add('show');
+}
+
+if (showWhereBtn) {
+  showWhereBtn.addEventListener('click', () => {
+    playSwitchClick('click');
+    if (currentFile !== pendingErrorTarget.fileKey) {
+      switchFile(pendingErrorTarget.fileKey);
+    }
+    highlightErrorLine(pendingErrorTarget.lineIndex);
+    editor.focus();
+  });
+}
+
+if (buddyCloseBtn) {
+  buddyCloseBtn.addEventListener('click', () => {
+    playSwitchClick('click');
+    hideBuddyPopup();
+  });
 }
 
 function renderTabs() {
@@ -114,6 +157,7 @@ switchFile('html');
 editor.addEventListener('input', () => {
   files[currentFile] = editor.value;
   highlightedLine = -1;
+  hideBuddyPopup();
   updateLineNumbers();
 });
 editor.addEventListener('scroll', () => {
@@ -134,6 +178,28 @@ function stripCommentsForCopy(codeStr) {
     .split('\n')
     .map(line => line.replace(/(^|\s)\/\/.*$/, '').replace(/\s+$/, ''))
     .join('\n');
+}
+
+function appendHighlightedCode(container, codeStr) {
+  const tokenRegex = /(\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->|(?:^|\s)\/\/.*$)/gm;
+  let lastIndex = 0;
+  let match;
+
+  while ((match = tokenRegex.exec(codeStr)) !== null) {
+    if (match.index > lastIndex) {
+      container.appendChild(document.createTextNode(codeStr.slice(lastIndex, match.index)));
+    }
+    const commentText = match[0];
+    const span = document.createElement('span');
+    span.className = commentText.includes('TRY CHANGING') ? 'tut-comment-edit' : 'tut-comment';
+    span.textContent = commentText;
+    container.appendChild(span);
+    lastIndex = tokenRegex.lastIndex;
+  }
+
+  if (lastIndex < codeStr.length) {
+    container.appendChild(document.createTextNode(codeStr.slice(lastIndex)));
+  }
 }
 
 function renderStep() {
@@ -172,7 +238,7 @@ function renderStep() {
 
   const pre = document.createElement('pre');
   pre.className = 'tut-snippet';
-  pre.textContent = s.code;
+  appendHighlightedCode(pre, s.code);
 
   wrap.appendChild(badge);
   wrap.appendChild(copyBtn);
@@ -221,7 +287,6 @@ function renderStep() {
   prevStepBtn.disabled = currentStep === 0;
   nextStepBtn.disabled = currentStep === steps.length - 1;
 }
-
 function playSwitchClick(mode = 'click') {
   try {
     const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -287,21 +352,23 @@ function triggerStepCelebration(completedStepNum, totalSteps) {
     dot.style.setProperty('--dy', (Math.sin(angle) * dist + 40) + 'px');
     document.body.appendChild(dot);
     setTimeout(() => dot.remove(), 1000);
+  }
+
+  let toast = document.getElementById('celebrateToast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'celebrateToast';
+    toast.className = 'celebrate-toast';
+    document.body.appendChild(toast);
+  }
+  toast.textContent = completedStepNum === totalSteps
+    ? '🎉 Amazing! All ' + totalSteps + ' steps complete!'
+    : '✨ Step ' + completedStepNum + ' complete! Keep going!';
+  toast.classList.add('show');
+  clearTimeout(toast._timer);
+  toast._timer = setTimeout(() => toast.classList.remove('show'), 2200);
 }
-let toast = document.getElementById('celebrateToast');
-if (!toast) {
-toast = document.createElement('div');
-toast.id = 'celebrateToast';
-toast.className = 'celebrate-toast';
-document.body.appendChild(toast);
-}
-toast.textContent = completedStepNum === totalSteps
-? '🎉 Amazing! All ' + totalSteps + ' steps complete!'
-: '✨ Step ' + completedStepNum + ' complete! Keep going!';
-toast.classList.add('show');
-clearTimeout(toast._timer);
-toast._timer = setTimeout(() => toast.classList.remove('show'), 2200);
-}
+
 function normalizeLine(str) {
   return stripCommentsForCopy(str).replace(/\s+/g, ' ').replace(/'/g, '"').trim();
 }
@@ -334,13 +401,13 @@ function showStepHint(titleText, reasonText, codeLineText) {
   }
 
   box.classList.add('show');
-  box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
 function clearStepHint() {
   const box = document.getElementById('stepHintBox');
   if (box) box.classList.remove('show');
   highlightErrorLine(-1);
+  hideBuddyPopup();
 }
 
 function lineMatchesCreatively(studentLines, normReq) {
@@ -378,18 +445,13 @@ function validateCurrentStep() {
       if (otherFileWithCode) {
         const wrongLines = (files[otherFileWithCode] || '').split('\n');
         const misplacedIdx = wrongLines.findIndex(wl => normalizeLine(wl) === normalizeLine(requiredLines.at(0)));
-        if (misplacedIdx > -1) highlightErrorLine(misplacedIdx);
-        showStepHint(
-          'Wrong File Tab!',
-          'You typed Step ' + (stepIdx + 1) + ' inside ' + fileNames[otherFileWithCode] + ' (highlighted in red!), but it belongs in ' + targetName + '. Cut it and open ' + targetName + ' first!',
-          ''
-        );
+        const msg = 'It looks like you typed Step ' + (stepIdx + 1) + ' inside ' + fileNames[otherFileWithCode] + ', but it belongs in ' + targetName + '!';
+        showStepHint('Wrong File Tab!', msg, '');
+        showBuddyPopup('Oh noes! Wrong File!', msg, otherFileWithCode, Math.max(0, misplacedIdx));
       } else {
-        showStepHint(
-          'Nothing Typed Yet in ' + targetName,
-          'Type the code from Step ' + (stepIdx + 1) + ' into ' + targetName + ' before moving forward.',
-          requiredLines.at(0)
-        );
+        const msg = 'Your ' + targetName + ' file is still blank! Type the code from Step ' + (stepIdx + 1) + ' first.';
+        showStepHint('Nothing Typed Yet in ' + targetName, msg, requiredLines.at(0));
+        showBuddyPopup('Oh noes! Empty File!', msg, targetKey, 0);
       }
       return false;
     }
@@ -401,22 +463,15 @@ function validateCurrentStep() {
         const firstWord = normReq.split(' ').at(0);
         const nearRawIndex = rawLines.findIndex(rl => normalizeLine(rl).startsWith(firstWord) && firstWord.length > 2);
 
-        if (currentFile !== targetKey) switchFile(targetKey);
-
         if (nearRawIndex > -1) {
-          highlightErrorLine(nearRawIndex);
-          showStepHint(
-            'Check Line ' + (nearRawIndex + 1) + ' in ' + targetName + ' (Highlighted Red)',
-            'Line ' + (nearRawIndex + 1) + ' in ' + targetName + ' has a typo or missing symbol compared to Step ' + (stepIdx + 1) + ':',
-            'Expected: ' + rawReq
-          );
+          const msg = 'Line ' + (nearRawIndex + 1) + ' in ' + targetName + ' has a typo or missing symbol!';
+          showStepHint('Check Line ' + (nearRawIndex + 1) + ' in ' + targetName, msg, 'Expected: ' + rawReq);
+          showBuddyPopup('Oh noes! Check Line ' + (nearRawIndex + 1), msg, targetKey, nearRawIndex);
         } else {
-          highlightErrorLine(Math.max(0, rawLines.length - 1));
-          showStepHint(
-            'Missing Code from Step ' + (stepIdx + 1) + ' in ' + targetName,
-            'You are missing part #' + (i + 1) + ' from Step ' + (stepIdx + 1) + ' inside ' + targetName + ':',
-            rawReq
-          );
+          const lastIdx = Math.max(0, rawLines.length - 1);
+          const msg = 'Part #' + (i + 1) + ' from Step ' + (stepIdx + 1) + ' is missing in ' + targetName + '!';
+          showStepHint('Missing Code in ' + targetName, msg, rawReq);
+          showBuddyPopup('Oh noes! Missing Code!', msg, targetKey, lastIdx);
         }
         return false;
       }
@@ -503,91 +558,87 @@ function renderGallery() {
     const card = document.createElement('div');
     card.className = 'gallery-card';
     const img = document.createElement('img');
-    img.src = 'images/' + imgName;
-    const span = document.createElement('span');
-    span.textContent = 'images/' + imgName;
-    card.appendChild(img);
-    card.appendChild(span);
-    galleryGrid.appendChild(card);
-  });
-  uploadedImages.forEach(item => {
-    const card = document.createElement('div');
-    card.className = 'gallery-card';
-    const img = document.createElement('img');
-    img.src = item.dataUrl;
-    const span = document.createElement('span');
-    span.textContent = 'images/' + item.name;
-    card.appendChild(img);
-    card.appendChild(span);
-    galleryGrid.appendChild(card);
-  });
+img.src = 'images/' + imgName;
+const span = document.createElement('span');
+span.textContent = 'images/' + imgName;
+card.appendChild(img);
+card.appendChild(span);
+galleryGrid.appendChild(card);
+});
+uploadedImages.forEach(item => {
+const card = document.createElement('div');
+card.className = 'gallery-card';
+const img = document.createElement('img');
+img.src = item.dataUrl;
+const span = document.createElement('span');
+span.textContent = 'images/' + item.name;
+card.appendChild(img);
+card.appendChild(span);
+galleryGrid.appendChild(card);
+});
 }
 renderGallery();
-
 const customFonts = new Array(
-  { name: 'Acidrop Demo', path: 'fonts/Acidrop Demo.ttf', family: 'StudioAcidrop' },
-  { name: 'Super Bubble', path: 'fonts/Super Bubble.ttf', family: 'StudioSuperBubble' }
+{ name: 'Acidrop Demo', path: 'fonts/Acidrop Demo.ttf', family: 'StudioAcidrop' },
+{ name: 'Super Bubble', path: 'fonts/Super Bubble.ttf', family: 'StudioSuperBubble' }
 );
 const fontGrid = document.getElementById('fontGrid');
-
 function renderFonts() {
-  if (!fontGrid) return;
-  fontGrid.innerHTML = '';
-  customFonts.forEach(f => {
-    const card = document.createElement('div');
-    card.className = 'font-card';
-    const sample = document.createElement('div');
-    sample.className = 'font-sample';
-    sample.style.fontFamily = f.family;
-    sample.textContent = f.name + ' (AaBbCc)';
-    const path = document.createElement('div');
-    path.className = 'font-path';
-    path.textContent = f.path;
-    card.appendChild(sample);
-    card.appendChild(path);
-    fontGrid.appendChild(card);
-  });
-  uploadedFonts.forEach(f => {
-    const card = document.createElement('div');
-    card.className = 'font-card';
-    const sample = document.createElement('div');
-    sample.className = 'font-sample';
-    sample.style.fontFamily = f.family;
-    sample.textContent = f.name + ' (AaBbCc)';
-    const path = document.createElement('div');
-    path.className = 'font-path';
-    path.textContent = 'fonts/' + f.name;
-    card.appendChild(sample);
-    card.appendChild(path);
-    fontGrid.appendChild(card);
-  });
+if (!fontGrid) return;
+fontGrid.innerHTML = '';
+customFonts.forEach(f => {
+const card = document.createElement('div');
+card.className = 'font-card';
+const sample = document.createElement('div');
+sample.className = 'font-sample';
+sample.style.fontFamily = f.family;
+sample.textContent = f.name + ' (AaBbCc)';
+const path = document.createElement('div');
+path.className = 'font-path';
+path.textContent = f.path;
+card.appendChild(sample);
+card.appendChild(path);
+fontGrid.appendChild(card);
+});
+uploadedFonts.forEach(f => {
+const card = document.createElement('div');
+card.className = 'font-card';
+const sample = document.createElement('div');
+sample.className = 'font-sample';
+sample.style.fontFamily = f.family;
+sample.textContent = f.name + ' (AaBbCc)';
+const path = document.createElement('div');
+path.className = 'font-path';
+path.textContent = 'fonts/' + f.name;
+card.appendChild(sample);
+card.appendChild(path);
+fontGrid.appendChild(card);
+});
 }
 renderFonts();
-
 const uploadImageInput = document.getElementById('uploadImageInput');
 if (uploadImageInput) {
-  uploadImageInput.addEventListener('change', e => {
-    const file = e.target.files.at(0);
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = ev => {
-      uploadedImages.push({ name: file.name, dataUrl: ev.target.result, fileObj: file });
-      renderGallery();
-      playSwitchClick('celebrate');
-    };
-    reader.readAsDataURL(file);
-  });
+uploadImageInput.addEventListener('change', e => {
+const file = e.target.files.at(0);
+if (!file) return;
+const reader = new FileReader();
+reader.onload = ev => {
+uploadedImages.push({ name: file.name, dataUrl: ev.target.result, fileObj: file });
+renderGallery();
+playSwitchClick('celebrate');
+};
+reader.readAsDataURL(file);
+});
 }
-
 const uploadFontInput = document.getElementById('uploadFontInput');
 if (uploadFontInput) {
-  uploadFontInput.addEventListener('change', e => {
-    const file = e.target.files.at(0);
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = async ev => {
-      const family = 'CustomFont_' + uploadedFonts.length;
-      const face = new FontFace(family, 'url(' + ev.target.result + ')');
+uploadFontInput.addEventListener('change', e => {
+const file = e.target.files.at(0);
+if (!file) return;
+const reader = new FileReader();
+reader.onload = async ev => {
+const family = 'CustomFont_' + uploadedFonts.length;
+const face = new FontFace(family, 'url(' + ev.target.result + ')');
 await face.load();
 document.fonts.add(face);
 uploadedFonts.push({ name: file.name, dataUrl: ev.target.result, family: family, fileObj: file });
