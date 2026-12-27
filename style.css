@@ -193,30 +193,36 @@ body {
   margin-bottom: 0.2rem;
 }
 
+/* FREE-FLOATING BUNNY STICKER POP-OUT ON CHALLENGE, TIP & HINT CARDS */
 .card-mascot-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.6rem;
+  display: block;
 }
 
 .card-mascot-img {
-  width: 38px;
-  height: 38px;
-  min-width: 38px;
+  position: absolute;
+  left: -14px;
+  bottom: -4px;
+  width: 68px;
+  height: 68px;
   object-fit: contain;
-  border-radius: 8px;
-  background: #FFF;
-  padding: 2px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.14));
+  pointer-events: none;
+  z-index: 3;
 }
 
 .challenge-box {
+  position: relative;
+  overflow: visible;
   background: #FDF4F0;
   border: 1.5px solid #E8B8A8;
   border-left: 5px solid var(--studio-terracotta);
-  padding: 0.75rem;
-  border-radius: 8px;
-  margin: 0.85rem 0;
+  padding: 0.75rem 0.8rem 0.75rem 54px;
+  border-radius: 10px;
+  margin: 1.15rem 0 0.85rem 8px;
   font-size: 0.82rem;
   line-height: 1.5;
 }
@@ -227,22 +233,26 @@ body {
 }
 
 .tip-box {
+  position: relative;
+  overflow: visible;
   background: #F4F7F3;
   border-left: 4px solid var(--studio-sage);
-  padding: 0.7rem;
-  border-radius: 6px;
-  margin: 0.75rem 0;
+  padding: 0.75rem 0.8rem 0.75rem 54px;
+  border-radius: 10px;
+  margin: 1.15rem 0 0.75rem 8px;
   font-size: 0.82rem;
 }
 
 .step-hint-alert {
+  position: relative;
+  overflow: visible;
   background: #FFF4E5;
   border: 1.5px solid #F59E0B;
   border-left: 5px solid #F59E0B;
   color: #78350F;
-  border-radius: 8px;
-  padding: 0.75rem 0.85rem;
-  margin-top: 0.85rem;
+  border-radius: 10px;
+  padding: 0.75rem 0.85rem 0.75rem 54px;
+  margin: 1.2rem 0 0.25rem 8px;
   font-size: 0.82rem;
   line-height: 1.5;
   display: none;
@@ -322,23 +332,33 @@ body {
   min-height: 38px;
 }
 
+/* FREE-FLOATING BUNNY ON CODE COACH WARNING BANNER */
 .coach-alert {
+  position: relative;
+  overflow: visible;
   background: #FFF4E5;
   border-bottom: 2px solid #F59E0B;
   color: #78350F;
-  padding: 0.65rem 1rem;
+  padding: 0.65rem 1rem 0.65rem 64px;
   font-size: 0.82rem;
   line-height: 1.45;
   display: none;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.5rem;
+  z-index: 15;
 }
 .coach-alert.show { display: flex; }
 .coach-mascot {
-  width: 34px;
-  height: 34px;
+  position: absolute;
+  left: 6px;
+  bottom: -6px;
+  width: 54px;
+  height: 54px;
   object-fit: contain;
-  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.15));
+  pointer-events: none;
 }
 .coach-badge {
   background: #F59E0B;
@@ -402,41 +422,38 @@ body {
 
 .highlight-row.is-error {
   background: rgba(107, 114, 128, 0.16);
-  border-left: 4px solid #6B7280;
+border-left: 4px solid #6B7280;
 }
-
 .error-backdrop {
-  position: absolute;
-  inset: 0;
-  padding: 16px;
-  font-family: 'Consolas', 'Courier New', monospace;
-  font-size: 14.5px;
-  line-height: 22px;
-  letter-spacing: 0px;
-  font-kerning: none;
-  font-variant-ligatures: none;
-  white-space: pre;
-  color: var(--studio-ink);
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 1;
+position: absolute;
+inset: 0;
+padding: 16px;
+font-family: 'Consolas', 'Courier New', monospace;
+font-size: 14.5px;
+line-height: 22px;
+letter-spacing: 0px;
+font-kerning: none;
+font-variant-ligatures: none;
+white-space: pre;
+color: var(--studio-ink);
+pointer-events: none;
+overflow: hidden;
+z-index: 1;
 }
-
 .error-backdrop div {
-  display: block;
-  height: 22px;
-  line-height: 22px;
+display: block;
+height: 22px;
+line-height: 22px;
 }
-
 #codeEditor {
-  position: relative;
-  z-index: 2;
-  flex: 1;
-  border: none;
-  outline: none;
-  resize: none;
-  padding: 16px;
-  margin: 0;
+position: relative;
+z-index: 2;
+flex: 1;
+border: none;
+outline: none;
+resize: none;
+padding: 16px;
+margin: 0;
 font-family: 'Consolas', 'Courier New', monospace;
 font-size: 14.5px;
 line-height: 22px;
@@ -479,20 +496,19 @@ opacity: 0.22;
 filter: grayscale(35%);
 pointer-events: none;
 }
+/* FREE-FLOATING BUNNY STICKER POP-OUT ON BUDDY POP-UP */
 .buddy-popup {
 position: absolute;
-top: 20%;
-left: 50%;
+top: 24%;
+left: 52%;
 transform: translate(-50%, 10px) scale(0.95);
-width: min(90%, 380px);
+width: min(86%, 370px);
 background: #FFF;
 border: 1.5px solid var(--studio-border);
 border-radius: 18px;
-padding: 1rem 1.15rem;
+padding: 1rem 1.15rem 1rem 92px;
 box-shadow: 0 18px 38px rgba(37, 40, 37, 0.18);
-display: flex;
-align-items: flex-start;
-gap: 0.85rem;
+overflow: visible;
 z-index: 20;
 opacity: 0;
 pointer-events: none;
@@ -504,22 +520,24 @@ pointer-events: auto;
 transform: translate(-50%, 0) scale(1);
 }
 .buddy-avatar {
-width: 64px;
-height: 64px;
-min-width: 64px;
-border-radius: 50%;
-background: #FDF1ED;
-border: 2px solid var(--studio-terracotta);
-display: flex;
-align-items: center;
-justify-content: center;
-overflow: hidden;
-padding: 3px;
+position: absolute;
+left: -34px;
+bottom: -6px;
+width: 118px;
+height: 118px;
+background: transparent;
+border: none;
+border-radius: 0;
+padding: 0;
+overflow: visible;
+pointer-events: none;
+z-index: 21;
 }
 .buddy-avatar img {
 width: 100%;
 height: 100%;
 object-fit: contain;
+filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.16));
 }
 .buddy-content {
 flex: 1;
@@ -533,7 +551,7 @@ color: var(--studio-terracotta);
 margin-bottom: 0.2rem;
 }
 .buddy-msg {
-color: var(--ink-dark);
+color: var(--studio-ink);
 margin-bottom: 0.65rem;
 }
 .buddy-actions {
@@ -601,20 +619,19 @@ cursor: pointer;
 .font-sample { font-size: 1.3rem; color: var(--studio-ink); margin-bottom: 0.2rem; }
 .font-path { font-family: 'Consolas', 'Courier New', monospace; font-size: 0.73rem; color: #686E68; }
 .full-pill-btn { width: 100%; padding: 0.7rem; border-radius: 999px; border: none; background: var(--studio-terracotta); color: #FFF; font-weight: 700; cursor: pointer; margin-top: 1rem; }
+/* FREE-FLOATING BUNNY STICKER POP-OUT ON CELEBRATION TOAST */
 .celebrate-toast {
 position: fixed;
 bottom: 22px;
 right: 22px;
 background: var(--studio-ink);
 color: #FFF;
-padding: 0.55rem 1.15rem 0.55rem 0.65rem;
-border-radius: 999px;
-font-size: 0.85rem;
+padding: 0.72rem 1.25rem 0.72rem 68px;
+border-radius: 16px;
+font-size: 0.86rem;
 font-weight: 700;
-box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
-display: flex;
-align-items: center;
-gap: 0.6rem;
+box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+overflow: visible;
 z-index: 9999;
 opacity: 0;
 transform: translateY(16px) scale(0.95);
@@ -623,12 +640,17 @@ transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .celebrate-toast.show { opacity: 1; transform: translateY(0) scale(1); }
 .toast-mascot {
-width: 38px;
-height: 38px;
-border-radius: 50%;
-background: #FFF;
-padding: 2px;
+position: absolute;
+left: -20px;
+bottom: -4px;
+width: 82px;
+height: 82px;
+border-radius: 0;
+background: transparent;
+padding: 0;
 object-fit: contain;
+filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.24));
+pointer-events: none;
 }
 .confetti-piece {
 position: fixed;
