@@ -193,25 +193,25 @@ body {
   margin-bottom: 0.2rem;
 }
 
-/* FREE-FLOATING BUNNY STICKER POP-OUT ON CHALLENGE, TIP & HINT CARDS */
+/* OVERSIZED BUNNY STICKER HIDING LEFT EDGE OF CHALLENGE, TIP & HINT CARDS */
 .card-mascot-row {
   display: block;
 }
 
 .card-mascot-img {
   position: absolute;
-  left: -14px;
-  bottom: -4px;
-  width: 68px;
-  height: 68px;
+  left: -24px;
+  bottom: -6px;
+  width: 98px;
+  height: 98px;
   object-fit: contain;
   background: transparent;
   border: none;
   border-radius: 0;
   padding: 0;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.14));
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.15));
   pointer-events: none;
-  z-index: 3;
+  z-index: 4;
 }
 
 .challenge-box {
@@ -220,11 +220,12 @@ body {
   background: #FDF4F0;
   border: 1.5px solid #E8B8A8;
   border-left: 5px solid var(--studio-terracotta);
-  padding: 0.75rem 0.8rem 0.75rem 54px;
-  border-radius: 10px;
-  margin: 1.15rem 0 0.85rem 8px;
+  padding: 0.8rem 0.85rem 0.8rem 74px;
+  border-radius: 12px;
+  margin: 1.65rem 0 1rem 12px;
   font-size: 0.82rem;
   line-height: 1.5;
+  min-height: 76px;
 }
 .challenge-title {
   font-weight: 800;
@@ -237,10 +238,11 @@ body {
   overflow: visible;
   background: #F4F7F3;
   border-left: 4px solid var(--studio-sage);
-  padding: 0.75rem 0.8rem 0.75rem 54px;
-  border-radius: 10px;
-  margin: 1.15rem 0 0.75rem 8px;
+  padding: 0.8rem 0.85rem 0.8rem 74px;
+  border-radius: 12px;
+  margin: 1.65rem 0 0.85rem 12px;
   font-size: 0.82rem;
+  min-height: 76px;
 }
 
 .step-hint-alert {
@@ -250,11 +252,12 @@ body {
   border: 1.5px solid #F59E0B;
   border-left: 5px solid #F59E0B;
   color: #78350F;
-  border-radius: 10px;
-  padding: 0.75rem 0.85rem 0.75rem 54px;
-  margin: 1.2rem 0 0.25rem 8px;
+  border-radius: 12px;
+  padding: 0.8rem 0.85rem 0.8rem 74px;
+  margin: 1.7rem 0 0.35rem 12px;
   font-size: 0.82rem;
   line-height: 1.5;
+  min-height: 78px;
   display: none;
 }
 .step-hint-alert.show { display: block; }
@@ -332,14 +335,14 @@ body {
   min-height: 38px;
 }
 
-/* FREE-FLOATING BUNNY ON CODE COACH WARNING BANNER */
+/* OVERSIZED BUNNY ON CODE COACH WARNING BANNER */
 .coach-alert {
   position: relative;
   overflow: visible;
   background: #FFF4E5;
   border-bottom: 2px solid #F59E0B;
   color: #78350F;
-  padding: 0.65rem 1rem 0.65rem 64px;
+  padding: 0.7rem 1rem 0.7rem 84px;
   font-size: 0.82rem;
   line-height: 1.45;
   display: none;
@@ -350,14 +353,14 @@ body {
 .coach-alert.show { display: flex; }
 .coach-mascot {
   position: absolute;
-  left: 6px;
-  bottom: -6px;
-  width: 54px;
-  height: 54px;
+  left: 4px;
+  bottom: -10px;
+  width: 76px;
+  height: 76px;
   object-fit: contain;
   background: transparent;
   border: none;
-  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.15));
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.16));
   pointer-events: none;
 }
 .coach-badge {
@@ -421,7 +424,7 @@ body {
 }
 
 .highlight-row.is-error {
-  background: rgba(107, 114, 128, 0.16);
+background: rgba(107, 114, 128, 0.16);
 border-left: 4px solid #6B7280;
 }
 .error-backdrop {
@@ -496,17 +499,17 @@ opacity: 0.22;
 filter: grayscale(35%);
 pointer-events: none;
 }
-/* FREE-FLOATING BUNNY STICKER POP-OUT ON BUDDY POP-UP */
+/* OVERSIZED BUNNY STICKER HIDING THE ENTIRE LEFT SIDE OF BUDDY POP-UP */
 .buddy-popup {
 position: absolute;
-top: 24%;
-left: 52%;
+top: 26%;
+left: 54%;
 transform: translate(-50%, 10px) scale(0.95);
-width: min(86%, 370px);
+width: min(84%, 365px);
 background: #FFF;
 border: 1.5px solid var(--studio-border);
 border-radius: 18px;
-padding: 1rem 1.15rem 1rem 92px;
+padding: 1.05rem 1.2rem 1.05rem 114px;
 box-shadow: 0 18px 38px rgba(37, 40, 37, 0.18);
 overflow: visible;
 z-index: 20;
@@ -521,10 +524,10 @@ transform: translate(-50%, 0) scale(1);
 }
 .buddy-avatar {
 position: absolute;
-left: -34px;
-bottom: -6px;
-width: 118px;
-height: 118px;
+left: -48px;
+bottom: -8px;
+width: 158px;
+height: 158px;
 background: transparent;
 border: none;
 border-radius: 0;
@@ -537,7 +540,7 @@ z-index: 21;
 width: 100%;
 height: 100%;
 object-fit: contain;
-filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.16));
+filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.18));
 }
 .buddy-content {
 flex: 1;
@@ -546,9 +549,9 @@ line-height: 1.48;
 }
 .buddy-title {
 font-weight: 800;
-font-size: 0.95rem;
+font-size: 0.96rem;
 color: var(--studio-terracotta);
-margin-bottom: 0.2rem;
+margin-bottom: 0.22rem;
 }
 .buddy-msg {
 color: var(--studio-ink);
@@ -619,16 +622,16 @@ cursor: pointer;
 .font-sample { font-size: 1.3rem; color: var(--studio-ink); margin-bottom: 0.2rem; }
 .font-path { font-family: 'Consolas', 'Courier New', monospace; font-size: 0.73rem; color: #686E68; }
 .full-pill-btn { width: 100%; padding: 0.7rem; border-radius: 999px; border: none; background: var(--studio-terracotta); color: #FFF; font-weight: 700; cursor: pointer; margin-top: 1rem; }
-/* FREE-FLOATING BUNNY STICKER POP-OUT ON CELEBRATION TOAST */
+/* OVERSIZED BUNNY STICKER HIDING LEFT SIDE OF CELEBRATION TOAST */
 .celebrate-toast {
 position: fixed;
-bottom: 22px;
-right: 22px;
+bottom: 24px;
+right: 24px;
 background: var(--studio-ink);
 color: #FFF;
-padding: 0.72rem 1.25rem 0.72rem 68px;
+padding: 0.78rem 1.3rem 0.78rem 88px;
 border-radius: 16px;
-font-size: 0.86rem;
+font-size: 0.88rem;
 font-weight: 700;
 box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
 overflow: visible;
@@ -641,15 +644,15 @@ transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 .celebrate-toast.show { opacity: 1; transform: translateY(0) scale(1); }
 .toast-mascot {
 position: absolute;
-left: -20px;
-bottom: -4px;
-width: 82px;
-height: 82px;
+left: -34px;
+bottom: -6px;
+width: 118px;
+height: 118px;
 border-radius: 0;
 background: transparent;
 padding: 0;
 object-fit: contain;
-filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.24));
+filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.25));
 pointer-events: none;
 }
 .confetti-piece {
