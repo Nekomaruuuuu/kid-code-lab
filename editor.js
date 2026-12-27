@@ -189,7 +189,7 @@ function appendHighlightedCode(container, codeStr) {
     if (match.index > lastIndex) {
       container.appendChild(document.createTextNode(codeStr.slice(lastIndex, match.index)));
     }
-    const commentText = match[0];
+    const commentText = match.at(0);
     const span = document.createElement('span');
     span.className = commentText.includes('TRY CHANGING') ? 'tut-comment-edit' : 'tut-comment';
     span.textContent = commentText;
