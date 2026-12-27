@@ -72,7 +72,6 @@ switchFile('html');
 editor.addEventListener('input', () => { files[currentFile] = editor.value; updateLineNumbers(); });
 editor.addEventListener('scroll', () => { lineNumbers.scrollTop = editor.scrollTop; });
 fileItems.forEach(item => item.addEventListener('click', () => switchFile(item.dataset.file)));
-
 const instructionBody = document.getElementById('instructionBody');
 const stepCounter = document.getElementById('stepCounter');
 const prevStepBtn = document.getElementById('prevStepBtn');
@@ -501,8 +500,8 @@ function buildFullHTML() {
   const baseTag = L + 'base href="' + folderUrl + '"' + R;
 
   let fixedCss = files.css || '';
-  fixedCss = fixedCss.split('Acidrop Demo.ttf').join(folderUrl + 'fonts/Acidrop%20Demo.ttf').split('fonts/' + folderUrl).join(folderUrl);
-fixedCss = fixedCss.split('Super Bubble.ttf').join(folderUrl + 'fonts/Super%20Bubble.ttf').split('fonts/' + folderUrl).join(folderUrl);
+  fixedCss = fixedCss.replace(/url\(['"]?fonts\/Acidrop Demo\.ttf['"]?\)/g, 'url("' + folderUrl + 'fonts/Acidrop%20Demo.ttf")');
+fixedCss = fixedCss.replace(/url['"]?fonts\/Super Bubble\.ttf['"]?/g, 'url("' + folderUrl + 'fonts/Super%20Bubble.ttf")');
 const styleTag = L + 'style' + R + '\n' + fixedCss + '\n' + L + '/style' + R;
 const scriptTag = L + 'script' + R + '\n' + files.js + '\n' + L + '/script' + R;
 if (doc.includes(L + 'head' + R)) {
