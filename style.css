@@ -35,35 +35,36 @@ body {
 .top-header {
   background: var(--bg-main);
   border-bottom: 2px dashed var(--border-dashed);
-  padding: 0.65rem 1.25rem;
+  padding: 0.5rem 1.25rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.header-left { display: flex; align-items: center; gap: 0.65rem; }
+.header-left { display: flex; align-items: center; gap: 0.75rem; }
 .header-logo {
-  width: 36px;
-  height: 36px;
+  width: 54px;
+  height: 54px;
   object-fit: contain;
+  transform: scale(1.15);
   transition: transform 0.25s ease, filter 0.25s ease;
 }
 .header-logo:hover {
-  transform: scale(1.08);
+  transform: scale(1.24);
   filter: drop-shadow(0 0 10px rgba(255, 130, 200, 0.85));
 }
 .studio-title {
   font-weight: 800;
-  font-size: 1rem;
+  font-size: 1.02rem;
   letter-spacing: 0.08em;
   color: var(--accent-pink-dark);
 }
 .studio-title span {
   background: var(--accent-pillows);
   color: #FFF;
-  padding: 0.18rem 0.55rem;
+  padding: 0.2rem 0.6rem;
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   margin-left: 0.3rem;
   letter-spacing: 0.1em;
 }
