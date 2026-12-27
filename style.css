@@ -316,7 +316,7 @@ body {
   margin-top: 1px;
 }
 
-.code-wrap { flex: 1; display: flex; overflow: hidden; }
+.code-wrap { position: relative; flex: 1; display: flex; overflow: hidden; }
 .line-numbers {
   background: #FAF9F5;
   color: #A0A59E;
@@ -330,7 +330,44 @@ body {
   overflow: hidden;
   border-right: 1px solid var(--studio-border);
 }
+
+.editor-stack {
+  position: relative;
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  background: #FFF;
+}
+
+.error-backdrop {
+  position: absolute;
+  inset: 0;
+  padding: 1rem;
+  font-family: Consolas, monospace;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  color: transparent;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.error-line-mark {
+  display: block;
+  background: rgba(239, 68, 68, 0.2);
+  border-left: 4px solid #EF4444;
+  margin-left: -1rem;
+  padding-left: calc(1rem - 4px);
+  margin-right: -1rem;
+  padding-right: 1rem;
+}
+
 #codeEditor {
+  position: relative;
+  z-index: 2;
   flex: 1;
   border: none;
   outline: none;
@@ -339,8 +376,13 @@ body {
   font-family: Consolas, monospace;
   font-size: 0.9rem;
   line-height: 1.55;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  background: transparent;
   color: var(--studio-ink);
 }
+
 #livePreview { flex: 1; width: 100%; border: none; background: #FFF; }
 .file-list { list-style: none; }
 .file-item { padding: 0.65rem 0.8rem; border-radius: 8px; font-weight: 600; cursor: pointer; margin-bottom: 0.35rem; }
@@ -369,13 +411,11 @@ body {
   cursor: pointer;
 }
 .upload-mini-btn:hover { background: var(--studio-terracotta-dark); }
-
 .gallery-hint { font-size: 0.78rem; color: #686E68; margin-bottom: 0.7rem; }
 .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
 .gallery-card { border: 1px solid var(--studio-border); border-radius: 10px; padding: 0.55rem; text-align: center; background: #FAF9F5; }
 .gallery-card img { width: 100%; height: 64px; object-fit: contain; margin-bottom: 0.35rem; }
 .gallery-card span { display: block; font-size: 0.7rem; font-weight: 600; word-break: break-all; }
-
 .font-list { display: flex; flex-direction: column; gap: 0.55rem; }
 .font-card { border: 1px solid var(--studio-border); border-radius: 10px; padding: 0.6rem 0.75rem; background: #FAF9F5; }
 .font-sample { font-size: 1.3rem; color: var(--studio-ink); margin-bottom: 0.2rem; }
