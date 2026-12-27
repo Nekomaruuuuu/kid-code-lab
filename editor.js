@@ -162,10 +162,18 @@ if (showWhereBtn) {
     if (currentFile !== pendingErrorTarget.fileKey) {
       switchFile(pendingErrorTarget.fileKey);
     }
-    highlightErrorLine(pendingErrorTarget.lineIndex);
+    const targetIdx = pendingErrorTarget.lineIndex;
+    const lines = editor.value.split('\n');
+    let charPos = 0;
+    for (let i = 0; i < targetIdx && i < lines.length; i++) {
+      charPos += lines.at(i).length + 1;
+    }
     editor.focus();
+    editor.setSelectionRange(charPos, charPos);
+    highlightErrorLine(targetIdx);
   });
 }
+
 
 if (buddyCloseBtn) {
   buddyCloseBtn.addEventListener('click', () => {
@@ -455,6 +463,27 @@ if (tagPrefix.length > 1 && studentLines.some(sl => sl.startsWith(tagPrefix))) r
 }
 return false;
 }
+function findBestMatchingLine(rawLines, normReq) {
+  const words = normReq.replace(/[<>{}();:="']/g, ' ').split(/\s+/).filter(w => w.length > 2);
+  let bestIdx = -1;
+  let bestScore = 0;
+
+  rawLines.forEach((rl, idx) => {
+    const normStudent = normalizeLine(rl);
+    if (!normStudent) return;
+    let score = 0;
+    words.forEach(w => {
+      if (normStudent.includes(w)) score++;
+    });
+    if (score > bestScore) {
+      bestScore = score;
+      bestIdx = idx;
+    }
+  });
+
+  return bestScore > 0 ? bestIdx : -1;
+}
+
 function validateCurrentStep() {
 if (!steps.length) return true;
 for (let stepIdx = 0; stepIdx <= currentStep; stepIdx++) {
@@ -485,8 +514,7 @@ for (let i = 0; i < requiredLines.length; i++) {
 const rawReq = requiredLines.at(i);
 const normReq = normalizeLine(rawReq);
 if (!lineMatchesCreatively(studentLines, normReq)) {
-const firstWord = normReq.split(' ').at(0);
-const nearRawIndex = rawLines.findIndex(rl => normalizeLine(rl).startsWith(firstWord) && firstWord.length > 2);
+const nearRawIndex = findBestMatchingLine(rawLines, normReq);
 if (nearRawIndex > -1) {
 const msg = 'Line ' + (nearRawIndex + 1) + ' in ' + targetName + ' has a typo or missing symbol!';
 showStepHint('Check Line ' + (nearRawIndex + 1) + ' in ' + targetName, msg, 'Expected: ' + rawReq);
