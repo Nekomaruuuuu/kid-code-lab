@@ -104,7 +104,20 @@
 
     <section class="output-pane">
       <div class="pane-tab">Live Preview</div>
-      <iframe id="livePreview" title="Live Output"></iframe>
+      <div class="preview-stage" id="previewStage">
+        <iframe id="livePreview" title="Live Output"></iframe>
+        <div class="buddy-popup" id="buddyPopup">
+          <div class="buddy-avatar" id="buddyAvatar">👾</div>
+          <div class="buddy-content">
+            <div class="buddy-title" id="buddyTitle">Oops! Let's check your code</div>
+            <div class="buddy-msg" id="buddyMsg">Something looks slightly off.</div>
+            <div class="buddy-actions">
+              <button type="button" class="show-where-btn" id="showWhereBtn">Show me where</button>
+              <button type="button" class="buddy-dismiss-btn" id="buddyCloseBtn">Got it</button>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
