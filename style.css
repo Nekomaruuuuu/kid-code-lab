@@ -362,22 +362,12 @@ body {
   background: #FFF;
 }
 
-.error-backdrop {
-  position: absolute;
-  inset: 0;
-  padding: 1rem;
-  font-family: Consolas, 'Courier New', monospace;
-  font-size: 0.9rem;
-  line-height: 1.55;
-  white-space: pre;
-  color: var(--studio-ink);
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 1;
+.error-backdrop div {
+  display: block;
 }
 
 .error-line-mark {
-  display: inline-block;
+  display: block;
   min-width: 100%;
   background: #E5E7EB;
   border-left: 4px solid #6B7280;
