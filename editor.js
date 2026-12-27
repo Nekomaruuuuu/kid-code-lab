@@ -53,6 +53,59 @@ document.getElementById('collapseBtn').addEventListener('click', () => {
   workspace.classList.toggle('collapsed');
 });
 
+function appendColoredLine(container, lineText, lang) {
+  if (!lineText.length) {
+    container.appendChild(document.createTextNode(' '));
+    return;
+  }
+
+  let regex;
+  if (lang === 'html') {
+    regex = /(<!--[\s\S]*?-->|<\/?[a-zA-Z0-9!-]+|\/?>|\s[a-zA-Z-]+(?==)|"[^"]*"|'[^']*')/g;
+  } else if (lang === 'css') {
+    regex = /(\/\*[\s\S]*?\*\/|@[a-zA-Z-]+|[.#]?[a-zA-Z0-9_-]+(?=\s*\{)|[a-zA-Z-]+(?=\s*:)|"[^"]*"|'[^']*'|#[0-9a-fA-F]{3,8}\b|\b\d+(?:\.\d+)?(?:px|rem|em|vw|vh|%|s|ms|deg)?\b)/g;
+  } else {
+    regex = /(\/\/.*$|\/\*[\s\S]*?\*\/|"[^"]*"|'[^']*'|`[^`]*`|\b(?:const|let|var|function|return|if|else|for|while|new|true|false|null|undefined)\b|\b[a-zA-Z_$][a-zA-Z0-9_$]*(?=\s*\()|\b\d+(?:\.\d+)?\b)/g;
+  }
+
+  let last = 0;
+  let m;
+  while ((m = regex.exec(lineText)) !== null) {
+    if (m.index > last) {
+      container.appendChild(document.createTextNode(lineText.slice(last, m.index)));
+    }
+    const tok = m.at(0);
+    const span = document.createElement('span');
+
+    if (tok.startsWith('<!--') || tok.startsWith('/*') || tok.startsWith('//')) {
+      span.className = 'tok-com';
+    } else if (tok.startsWith('"') || tok.startsWith("'") || tok.startsWith('`')) {
+      span.className = 'tok-str';
+    } else if (lang === 'html') {
+      if (tok.startsWith(L) || tok === R || tok === '/' + R) span.className = 'tok-tag';
+      else span.className = 'tok-attr';
+    } else if (lang === 'css') {
+      if (tok.startsWith('@')) span.className = 'tok-kw';
+      else if (tok.startsWith('#') && /^#[0-9a-fA-F]{3,8}$/.test(tok)) span.className = 'tok-num';
+      else if (/^\d/.test(tok)) span.className = 'tok-num';
+      else if (lineText.slice(m.index + tok.length).trimStart().startsWith(':')) span.className = 'tok-prop';
+      else span.className = 'tok-tag';
+    } else {
+      if (/^(const|let|var|function|return|if|else|for|while|new|true|false|null|undefined)$/.test(tok)) span.className = 'tok-kw';
+      else if (/^\d/.test(tok)) span.className = 'tok-num';
+      else span.className = 'tok-fn';
+    }
+
+    span.textContent = tok;
+    container.appendChild(span);
+    last = regex.lastIndex;
+  }
+
+  if (last < lineText.length) {
+    container.appendChild(document.createTextNode(lineText.slice(last)));
+  }
+}
+
 function renderErrorBackdrop() {
   if (!errorBackdrop) return;
   const lines = editor.value.split('\n');
@@ -60,10 +113,11 @@ function renderErrorBackdrop() {
   lines.forEach((lineText, idx) => {
     const row = document.createElement('div');
     if (idx === highlightedLine) row.className = 'error-line-mark';
-    row.textContent = lineText.length ? lineText : ' ';
+    appendColoredLine(row, lineText, currentFile);
     errorBackdrop.appendChild(row);
   });
   errorBackdrop.scrollTop = editor.scrollTop;
+  errorBackdrop.scrollLeft = editor.scrollLeft;
 }
 
 function updateLineNumbers() {
@@ -162,7 +216,10 @@ editor.addEventListener('input', () => {
 });
 editor.addEventListener('scroll', () => {
   lineNumbers.scrollTop = editor.scrollTop;
-  if (errorBackdrop) errorBackdrop.scrollTop = editor.scrollTop;
+  if (errorBackdrop) {
+    errorBackdrop.scrollTop = editor.scrollTop;
+    errorBackdrop.scrollLeft = editor.scrollLeft;
+  }
 });
 fileItems.forEach(item => item.addEventListener('click', () => switchFile(item.dataset.file)));
 
@@ -217,347 +274,302 @@ function renderStep() {
 
   const wrap = document.createElement('div');
   wrap.className = 'snippet-wrap';
-
   const badge = document.createElement('span');
-  badge.className = 'snippet-badge';
-  badge.textContent = 'Comments auto-clean on Copy';
-
-  const copyBtn = document.createElement('button');
-  copyBtn.className = 'copy-code-btn';
-  copyBtn.textContent = 'Copy';
-  copyBtn.addEventListener('click', () => {
-    navigator.clipboard.writeText(stripCommentsForCopy(s.code));
-    playSwitchClick('click');
-    copyBtn.textContent = 'Copied!';
-    copyBtn.classList.add('copied');
-    setTimeout(() => {
-      copyBtn.textContent = 'Copy';
-      copyBtn.classList.remove('copied');
-    }, 1500);
-  });
-
-  const pre = document.createElement('pre');
-  pre.className = 'tut-snippet';
-  appendHighlightedCode(pre, s.code);
-
-  wrap.appendChild(badge);
-  wrap.appendChild(copyBtn);
-  wrap.appendChild(pre);
-  instructionBody.appendChild(wrap);
-
-  const ul = document.createElement('ul');
-  ul.className = 'kid-explain-list';
-  s.explain.forEach(item => {
-    const li = document.createElement('li');
-    const b = document.createElement('div');
-    b.className = 'kid-code-word';
-    b.textContent = item.word;
-    const d = document.createElement('div');
-    d.textContent = item.text;
-    li.appendChild(b);
-    li.appendChild(d);
-    ul.appendChild(li);
-  });
-  instructionBody.appendChild(ul);
-
-  if (s.challenge) {
-    const ch = document.createElement('div');
-    ch.className = 'challenge-box';
-    const chTitle = document.createElement('div');
-    chTitle.className = 'challenge-title';
-    chTitle.textContent = '🎨 Creative Challenge (Try Changing It!)';
-    const chBody = document.createElement('div');
-    chBody.textContent = s.challenge;
-    ch.appendChild(chTitle);
-    ch.appendChild(chBody);
-    instructionBody.appendChild(ch);
-  }
-
-  const tip = document.createElement('div');
-  tip.className = 'tip-box';
-  tip.textContent = 'Tip: ' + s.tip;
-  instructionBody.appendChild(tip);
-
-  const stepHint = document.createElement('div');
-  stepHint.id = 'stepHintBox';
-  stepHint.className = 'step-hint-alert';
-  instructionBody.appendChild(stepHint);
-
-  stepCounter.textContent = (currentStep + 1) + ' of ' + steps.length;
-  prevStepBtn.disabled = currentStep === 0;
-  nextStepBtn.disabled = currentStep === steps.length - 1;
+badge.className = 'snippet-badge';
+badge.textContent = 'Comments auto-clean on Copy';
+const copyBtn = document.createElement('button');
+copyBtn.className = 'copy-code-btn';
+copyBtn.textContent = 'Copy';
+copyBtn.addEventListener('click', () => {
+navigator.clipboard.writeText(stripCommentsForCopy(s.code));
+playSwitchClick('click');
+copyBtn.textContent = 'Copied!';
+copyBtn.classList.add('copied');
+setTimeout(() => {
+copyBtn.textContent = 'Copy';
+copyBtn.classList.remove('copied');
+}, 1500);
+});
+const pre = document.createElement('pre');
+pre.className = 'tut-snippet';
+appendHighlightedCode(pre, s.code);
+wrap.appendChild(badge);
+wrap.appendChild(copyBtn);
+wrap.appendChild(pre);
+instructionBody.appendChild(wrap);
+const ul = document.createElement('ul');
+ul.className = 'kid-explain-list';
+s.explain.forEach(item => {
+const li = document.createElement('li');
+const b = document.createElement('div');
+b.className = 'kid-code-word';
+b.textContent = item.word;
+const d = document.createElement('div');
+d.textContent = item.text;
+li.appendChild(b);
+li.appendChild(d);
+ul.appendChild(li);
+});
+instructionBody.appendChild(ul);
+if (s.challenge) {
+const ch = document.createElement('div');
+ch.className = 'challenge-box';
+const chTitle = document.createElement('div');
+chTitle.className = 'challenge-title';
+chTitle.textContent = '🎨 Creative Challenge (Try Changing It!)';
+const chBody = document.createElement('div');
+chBody.textContent = s.challenge;
+ch.appendChild(chTitle);
+ch.appendChild(chBody);
+instructionBody.appendChild(ch);
+}
+const tip = document.createElement('div');
+tip.className = 'tip-box';
+tip.textContent = 'Tip: ' + s.tip;
+instructionBody.appendChild(tip);
+const stepHint = document.createElement('div');
+stepHint.id = 'stepHintBox';
+stepHint.className = 'step-hint-alert';
+instructionBody.appendChild(stepHint);
+stepCounter.textContent = (currentStep + 1) + ' of ' + steps.length;
+prevStepBtn.disabled = currentStep === 0;
+nextStepBtn.disabled = currentStep === steps.length - 1;
 }
 function playSwitchClick(mode = 'click') {
-  try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const now = ctx.currentTime;
-
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(mode === 'celebrate' ? 620 : 420, now);
-    osc.frequency.exponentialRampToValueAtTime(140, now + 0.045);
-    gain.gain.setValueAtTime(0.25, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(now);
-    osc.stop(now + 0.05);
-
-    if (mode === 'celebrate') {
-      const chime = ctx.createOscillator();
-      const chimeGain = ctx.createGain();
-      chime.type = 'sine';
-      chime.frequency.setValueAtTime(587.33, now + 0.06);
-      chime.frequency.setValueAtTime(880, now + 0.14);
-      chimeGain.gain.setValueAtTime(0.18, now + 0.06);
-      chimeGain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
-      chime.connect(chimeGain);
-      chimeGain.connect(ctx.destination);
-      chime.start(now + 0.06);
-      chime.stop(now + 0.4);
-    } else if (mode === 'warn') {
-      const boop = ctx.createOscillator();
-      const boopGain = ctx.createGain();
-      boop.type = 'sine';
-      boop.frequency.setValueAtTime(320, now + 0.05);
-      boop.frequency.setValueAtTime(240, now + 0.14);
-      boopGain.gain.setValueAtTime(0.2, now + 0.05);
-      boopGain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
-      boop.connect(boopGain);
-      boopGain.connect(ctx.destination);
-      boop.start(now + 0.05);
-      boop.stop(now + 0.3);
-    }
-  } catch (e) {}
+try {
+const ctx = new (window.AudioContext || window.webkitAudioContext)();
+const now = ctx.currentTime;
+const osc = ctx.createOscillator();
+const gain = ctx.createGain();
+osc.type = 'triangle';
+osc.frequency.setValueAtTime(mode === 'celebrate' ? 620 : 420, now);
+osc.frequency.exponentialRampToValueAtTime(140, now + 0.045);
+gain.gain.setValueAtTime(0.25, now);
+gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+osc.connect(gain);
+gain.connect(ctx.destination);
+osc.start(now);
+osc.stop(now + 0.05);
+if (mode === 'celebrate') {
+const chime = ctx.createOscillator();
+const chimeGain = ctx.createGain();
+chime.type = 'sine';
+chime.frequency.setValueAtTime(587.33, now + 0.06);
+chime.frequency.setValueAtTime(880, now + 0.14);
+chimeGain.gain.setValueAtTime(0.18, now + 0.06);
+chimeGain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+chime.connect(chimeGain);
+chimeGain.connect(ctx.destination);
+chime.start(now + 0.06);
+chime.stop(now + 0.4);
+} else if (mode === 'warn') {
+const boop = ctx.createOscillator();
+const boopGain = ctx.createGain();
+boop.type = 'sine';
+boop.frequency.setValueAtTime(320, now + 0.05);
+boop.frequency.setValueAtTime(240, now + 0.14);
+boopGain.gain.setValueAtTime(0.2, now + 0.05);
+boopGain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+boop.connect(boopGain);
+boopGain.connect(ctx.destination);
+boop.start(now + 0.05);
+boop.stop(now + 0.3);
 }
-
+} catch (e) {}
+}
 function triggerStepCelebration(completedStepNum, totalSteps) {
-  playSwitchClick('celebrate');
-
-  const colors = ['#C86D51', '#9EB09A', '#FF7828', '#E85432', '#6E8C69'];
-  const rect = nextStepBtn.getBoundingClientRect();
-  const originX = rect.left + rect.width / 2;
-  const originY = rect.top;
-
-  for (let i = 0; i < 22; i++) {
-    const dot = document.createElement('div');
-    dot.className = 'confetti-piece';
-    dot.style.left = originX + 'px';
-    dot.style.top = originY + 'px';
-    dot.style.backgroundColor = colors.at(i % colors.length);
-    const angle = (Math.random() * Math.PI) + Math.PI;
-    const dist = 60 + Math.random() * 110;
-    dot.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
-    dot.style.setProperty('--dy', (Math.sin(angle) * dist + 40) + 'px');
-    document.body.appendChild(dot);
-    setTimeout(() => dot.remove(), 1000);
-  }
-
-  let toast = document.getElementById('celebrateToast');
-  if (!toast) {
-    toast = document.createElement('div');
-    toast.id = 'celebrateToast';
-    toast.className = 'celebrate-toast';
-    document.body.appendChild(toast);
-  }
-  toast.textContent = completedStepNum === totalSteps
-    ? '🎉 Amazing! All ' + totalSteps + ' steps complete!'
-    : '✨ Step ' + completedStepNum + ' complete! Keep going!';
-  toast.classList.add('show');
-  clearTimeout(toast._timer);
-  toast._timer = setTimeout(() => toast.classList.remove('show'), 2200);
+playSwitchClick('celebrate');
+const colors = ['#C86D51', '#9EB09A', '#FF7828', '#E85432', '#6E8C69'];
+const rect = nextStepBtn.getBoundingClientRect();
+const originX = rect.left + rect.width / 2;
+const originY = rect.top;
+for (let i = 0; i < 22; i++) {
+const dot = document.createElement('div');
+dot.className = 'confetti-piece';
+dot.style.left = originX + 'px';
+dot.style.top = originY + 'px';
+dot.style.backgroundColor = colors.at(i % colors.length);
+const angle = (Math.random() * Math.PI) + Math.PI;
+const dist = 60 + Math.random() * 110;
+dot.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+dot.style.setProperty('--dy', (Math.sin(angle) * dist + 40) + 'px');
+document.body.appendChild(dot);
+setTimeout(() => dot.remove(), 1000);
 }
-
+let toast = document.getElementById('celebrateToast');
+if (!toast) {
+toast = document.createElement('div');
+toast.id = 'celebrateToast';
+toast.className = 'celebrate-toast';
+document.body.appendChild(toast);
+}
+toast.textContent = completedStepNum === totalSteps
+? '🎉 Amazing! All ' + totalSteps + ' steps complete!'
+: '✨ Step ' + completedStepNum + ' complete! Keep going!';
+toast.classList.add('show');
+clearTimeout(toast._timer);
+toast._timer = setTimeout(() => toast.classList.remove('show'), 2200);
+}
 function normalizeLine(str) {
-  return stripCommentsForCopy(str).replace(/\s+/g, ' ').replace(/'/g, '"').trim();
+return stripCommentsForCopy(str).replace(/\s+/g, ' ').replace(/'/g, '"').trim();
 }
-
 function getTargetFileForStep(s) {
-  if (s.title.includes('(style.css)')) return 'css';
-  if (s.title.includes('(script.js)')) return 'js';
-  return 'html';
+if (s.title.includes('(style.css)')) return 'css';
+if (s.title.includes('(script.js)')) return 'js';
+return 'html';
 }
-
 function showStepHint(titleText, reasonText, codeLineText) {
-  const box = document.getElementById('stepHintBox');
-  if (!box) return;
-  box.innerHTML = '';
-
-  const t = document.createElement('div');
-  t.className = 'step-hint-title';
-  t.textContent = '⚠️ ' + titleText;
-  box.appendChild(t);
-
-  const r = document.createElement('div');
-  r.textContent = reasonText;
-  box.appendChild(r);
-
-  if (codeLineText) {
-    const c = document.createElement('code');
-    c.className = 'step-hint-line';
-    c.textContent = codeLineText;
-    box.appendChild(c);
-  }
-
-  box.classList.add('show');
+const box = document.getElementById('stepHintBox');
+if (!box) return;
+box.innerHTML = '';
+const t = document.createElement('div');
+t.className = 'step-hint-title';
+t.textContent = '⚠️ ' + titleText;
+box.appendChild(t);
+const r = document.createElement('div');
+r.textContent = reasonText;
+box.appendChild(r);
+if (codeLineText) {
+const c = document.createElement('code');
+c.className = 'step-hint-line';
+c.textContent = codeLineText;
+box.appendChild(c);
 }
-
+box.classList.add('show');
+}
 function clearStepHint() {
-  const box = document.getElementById('stepHintBox');
-  if (box) box.classList.remove('show');
-  highlightErrorLine(-1);
-  hideBuddyPopup();
+const box = document.getElementById('stepHintBox');
+if (box) box.classList.remove('show');
+highlightErrorLine(-1);
+hideBuddyPopup();
 }
-
 function lineMatchesCreatively(studentLines, normReq) {
-  if (studentLines.includes(normReq)) return true;
-
-  if (normReq.includes(':') && normReq.endsWith(';')) {
-    const propName = normReq.split(':').at(0).trim() + ':';
-    if (studentLines.some(sl => sl.startsWith(propName) && sl.endsWith(';'))) return true;
-  }
-
-  if (normReq.startsWith(L) && normReq.endsWith(R)) {
-    const tagPrefix = normReq.split('>').at(0).split(' ').at(0);
-    if (tagPrefix.length > 1 && studentLines.some(sl => sl.startsWith(tagPrefix))) return true;
-  }
-
-  return false;
+if (studentLines.includes(normReq)) return true;
+if (normReq.includes(':') && normReq.endsWith(';')) {
+const propName = normReq.split(':').at(0).trim() + ':';
+if (studentLines.some(sl => sl.startsWith(propName) && sl.endsWith(';'))) return true;
 }
-
+if (normReq.startsWith(L) && normReq.endsWith(R)) {
+const tagPrefix = normReq.split('>').at(0).split(' ').at(0);
+if (tagPrefix.length > 1 && studentLines.some(sl => sl.startsWith(tagPrefix))) return true;
+}
+return false;
+}
 function validateCurrentStep() {
-  if (!steps.length) return true;
-
-  for (let stepIdx = 0; stepIdx <= currentStep; stepIdx++) {
-    const s = steps.at(stepIdx);
-    const targetKey = getTargetFileForStep(s);
-    const targetName = fileNames[targetKey];
-    const studentCode = files[targetKey] || '';
-
-    const rawLines = studentCode.split('\n');
-    const studentLines = rawLines.map(normalizeLine).filter(Boolean);
-    const cleanStepCode = stripCommentsForCopy(s.code);
-    const requiredLines = cleanStepCode.split('\n').map(l => l.trim()).filter(Boolean);
-
-    if (studentLines.length === 0) {
-      const otherFileWithCode = Object.keys(files).find(k => k !== targetKey && (files[k] || '').trim().length > 0 && currentFile === k);
-      if (otherFileWithCode) {
-        const wrongLines = (files[otherFileWithCode] || '').split('\n');
-        const misplacedIdx = wrongLines.findIndex(wl => normalizeLine(wl) === normalizeLine(requiredLines.at(0)));
-        const msg = 'It looks like you typed Step ' + (stepIdx + 1) + ' inside ' + fileNames[otherFileWithCode] + ', but it belongs in ' + targetName + '!';
-        showStepHint('Wrong File Tab!', msg, '');
-        showBuddyPopup('Oh noes! Wrong File!', msg, otherFileWithCode, Math.max(0, misplacedIdx));
-      } else {
-        const msg = 'Your ' + targetName + ' file is still blank! Type the code from Step ' + (stepIdx + 1) + ' first.';
-        showStepHint('Nothing Typed Yet in ' + targetName, msg, requiredLines.at(0));
-        showBuddyPopup('Oh noes! Empty File!', msg, targetKey, 0);
-      }
-      return false;
-    }
-
-    for (let i = 0; i < requiredLines.length; i++) {
-      const rawReq = requiredLines.at(i);
-      const normReq = normalizeLine(rawReq);
-      if (!lineMatchesCreatively(studentLines, normReq)) {
-        const firstWord = normReq.split(' ').at(0);
-        const nearRawIndex = rawLines.findIndex(rl => normalizeLine(rl).startsWith(firstWord) && firstWord.length > 2);
-
-        if (nearRawIndex > -1) {
-          const msg = 'Line ' + (nearRawIndex + 1) + ' in ' + targetName + ' has a typo or missing symbol!';
-          showStepHint('Check Line ' + (nearRawIndex + 1) + ' in ' + targetName, msg, 'Expected: ' + rawReq);
-          showBuddyPopup('Oh noes! Check Line ' + (nearRawIndex + 1), msg, targetKey, nearRawIndex);
-        } else {
-          const lastIdx = Math.max(0, rawLines.length - 1);
-          const msg = 'Part #' + (i + 1) + ' from Step ' + (stepIdx + 1) + ' is missing in ' + targetName + '!';
-          showStepHint('Missing Code in ' + targetName, msg, rawReq);
-          showBuddyPopup('Oh noes! Missing Code!', msg, targetKey, lastIdx);
-        }
-        return false;
-      }
-    }
-  }
-
-  clearStepHint();
-  return true;
+if (!steps.length) return true;
+for (let stepIdx = 0; stepIdx <= currentStep; stepIdx++) {
+const s = steps.at(stepIdx);
+const targetKey = getTargetFileForStep(s);
+const targetName = fileNames[targetKey];
+const studentCode = files[targetKey] || '';
+const rawLines = studentCode.split('\n');
+const studentLines = rawLines.map(normalizeLine).filter(Boolean);
+const cleanStepCode = stripCommentsForCopy(s.code);
+const requiredLines = cleanStepCode.split('\n').map(l => l.trim()).filter(Boolean);
+if (studentLines.length === 0) {
+const otherFileWithCode = Object.keys(files).find(k => k !== targetKey && (files[k] || '').trim().length > 0 && currentFile === k);
+if (otherFileWithCode) {
+const wrongLines = (files[otherFileWithCode] || '').split('\n');
+const misplacedIdx = wrongLines.findIndex(wl => normalizeLine(wl) === normalizeLine(requiredLines.at(0)));
+const msg = 'It looks like you typed Step ' + (stepIdx + 1) + ' inside ' + fileNames[otherFileWithCode] + ', but it belongs in ' + targetName + '!';
+showStepHint('Wrong File Tab!', msg, '');
+showBuddyPopup('Oh noes! Wrong File!', msg, otherFileWithCode, Math.max(0, misplacedIdx));
+} else {
+const msg = 'Your ' + targetName + ' file is still blank! Type the code from Step ' + (stepIdx + 1) + ' first.';
+showStepHint('Nothing Typed Yet in ' + targetName, msg, requiredLines.at(0));
+showBuddyPopup('Oh noes! Empty File!', msg, targetKey, 0);
 }
-
+return false;
+}
+for (let i = 0; i < requiredLines.length; i++) {
+const rawReq = requiredLines.at(i);
+const normReq = normalizeLine(rawReq);
+if (!lineMatchesCreatively(studentLines, normReq)) {
+const firstWord = normReq.split(' ').at(0);
+const nearRawIndex = rawLines.findIndex(rl => normalizeLine(rl).startsWith(firstWord) && firstWord.length > 2);
+if (nearRawIndex > -1) {
+const msg = 'Line ' + (nearRawIndex + 1) + ' in ' + targetName + ' has a typo or missing symbol!';
+showStepHint('Check Line ' + (nearRawIndex + 1) + ' in ' + targetName, msg, 'Expected: ' + rawReq);
+showBuddyPopup('Oh noes! Check Line ' + (nearRawIndex + 1), msg, targetKey, nearRawIndex);
+} else {
+const lastIdx = Math.max(0, rawLines.length - 1);
+const msg = 'Part #' + (i + 1) + ' from Step ' + (stepIdx + 1) + ' is missing in ' + targetName + '!';
+showStepHint('Missing Code in ' + targetName, msg, rawReq);
+showBuddyPopup('Oh noes! Missing Code!', msg, targetKey, lastIdx);
+}
+return false;
+}
+}
+}
+clearStepHint();
+return true;
+}
 prevStepBtn.addEventListener('click', () => {
-  if (currentStep > 0) {
-    playSwitchClick('click');
-    currentStep--;
-    renderStep();
-  }
-});
-
-nextStepBtn.addEventListener('click', () => {
-  if (currentStep < steps.length - 1) {
-    const stepPassed = validateCurrentStep();
-    checkStudentCode();
-    if (!stepPassed) {
-      playSwitchClick('warn');
-      return;
-    }
-    const finishedStep = currentStep + 1;
-    currentStep++;
-    renderStep();
-    triggerStepCelebration(finishedStep, steps.length);
-  }
-});
-
-function parseStepsText(raw) {
-  return raw.split('===STEP===').map(block => block.trim()).filter(Boolean).map(block => {
-    const lines = block.split('\n');
-    const title = (lines.find(l => l.startsWith('TITLE:')) || '').replace('TITLE:', '').trim();
-    const desc = (lines.find(l => l.startsWith('DESC:')) || '').replace('DESC:', '').trim();
-    const challenge = (lines.find(l => l.startsWith('CHALLENGE:')) || '').replace('CHALLENGE:', '').trim();
-    const tip = (lines.find(l => l.startsWith('TIP:')) || '').replace('TIP:', '').trim();
-
-    const codeStart = block.indexOf('CODE:\n');
-    const explainStart = block.indexOf('\nEXPLAIN:\n');
-    const challengeStart = block.indexOf('\nCHALLENGE:');
-    const tipStart = block.indexOf('\nTIP:');
-
-    const code = (codeStart > -1 && explainStart > -1)
-      ? block.slice(codeStart + 6, explainStart)
-      : '';
-
-    const explainEnd = challengeStart > -1 ? challengeStart : tipStart;
-    const explainRaw = (explainStart > -1 && explainEnd > -1)
-      ? block.slice(explainStart + 10, explainEnd)
-      : '';
-
-    const explain = explainRaw.split('\n').filter(Boolean).map(line => {
-      const idx = line.indexOf('::');
-      return idx > -1
-        ? { word: line.slice(0, idx).trim(), text: line.slice(idx + 2).trim() }
-        : { word: 'Note', text: line.trim() };
-    });
-
-    return { title, desc, code, explain, challenge, tip };
-  });
+if (currentStep > 0) {
+playSwitchClick('click');
+currentStep--;
+renderStep();
 }
-
+});
+nextStepBtn.addEventListener('click', () => {
+if (currentStep < steps.length - 1) {
+const stepPassed = validateCurrentStep();
+checkStudentCode();
+if (!stepPassed) {
+playSwitchClick('warn');
+return;
+}
+const finishedStep = currentStep + 1;
+currentStep++;
+renderStep();
+triggerStepCelebration(finishedStep, steps.length);
+}
+});
+function parseStepsText(raw) {
+return raw.split('===STEP===').map(block => block.trim()).filter(Boolean).map(block => {
+const lines = block.split('\n');
+const title = (lines.find(l => l.startsWith('TITLE:')) || '').replace('TITLE:', '').trim();
+const desc = (lines.find(l => l.startsWith('DESC:')) || '').replace('DESC:', '').trim();
+const challenge = (lines.find(l => l.startsWith('CHALLENGE:')) || '').replace('CHALLENGE:', '').trim();
+const tip = (lines.find(l => l.startsWith('TIP:')) || '').replace('TIP:', '').trim();
+const codeStart = block.indexOf('CODE:\n');
+const explainStart = block.indexOf('\nEXPLAIN:\n');
+const challengeStart = block.indexOf('\nCHALLENGE:');
+const tipStart = block.indexOf('\nTIP:');
+const code = (codeStart > -1 && explainStart > -1)
+? block.slice(codeStart + 6, explainStart)
+: '';
+const explainEnd = challengeStart > -1 ? challengeStart : tipStart;
+const explainRaw = (explainStart > -1 && explainEnd > -1)
+? block.slice(explainStart + 10, explainEnd)
+: '';
+const explain = explainRaw.split('\n').filter(Boolean).map(line => {
+const idx = line.indexOf('::');
+return idx > -1
+? { word: line.slice(0, idx).trim(), text: line.slice(idx + 2).trim() }
+: { word: 'Note', text: line.trim() };
+});
+return { title, desc, code, explain, challenge, tip };
+});
+}
 fetch('steps.txt')
-  .then(res => res.text())
-  .then(txt => {
-    steps = parseStepsText(txt);
-    renderStep();
-  });
-
+.then(res => res.text())
+.then(txt => {
+steps = parseStepsText(txt);
+renderStep();
+});
 const galleryImages = new Array(
-  'logo.png', 'hero-floating-1.png', 'hero-floating-2.png',
-  'hero-floating-3.png', 'hero-floating-4.png', 'plain-clicker.png',
-  'cat-paw-clicker.png', 'name-clicker.png', 'detail-1.png', 'detail-2.png'
+'logo.png', 'hero-floating-1.png', 'hero-floating-2.png',
+'hero-floating-3.png', 'hero-floating-4.png', 'plain-clicker.png',
+'cat-paw-clicker.png', 'name-clicker.png', 'detail-1.png', 'detail-2.png'
 );
 const galleryGrid = document.getElementById('galleryGrid');
-
 function renderGallery() {
-  galleryGrid.innerHTML = '';
-  galleryImages.forEach(imgName => {
-    const card = document.createElement('div');
-    card.className = 'gallery-card';
-    const img = document.createElement('img');
+galleryGrid.innerHTML = '';
+galleryImages.forEach(imgName => {
+const card = document.createElement('div');
+card.className = 'gallery-card';
+const img = document.createElement('img');
 img.src = 'images/' + imgName;
 const span = document.createElement('span');
 span.textContent = 'images/' + imgName;
