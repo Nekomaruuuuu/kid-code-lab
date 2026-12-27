@@ -17,6 +17,16 @@ const BUNNY_ICONS = {
   wrongCode: 'images/Wrong code.png'
 };
 
+const BUNNY_OPENERS = new Array(
+  'Nu uh!',
+  'Hold up, bunny!',
+  'Whoopsie-daisy!'
+);
+
+function pickRandomOpener() {
+  return BUNNY_OPENERS.at(Math.floor(Math.random() * BUNNY_OPENERS.length));
+}
+
 const RE_BLOCK_COMMENT = new RegExp('/\\*[\\s\\S]*?\\*/', 'g');
 const RE_HTML_COMMENT = new RegExp(L + '!--[\\s\\S]*?--' + R, 'g');
 const RE_LINE_COMMENT = new RegExp('(^|\\s)//.*$');
@@ -52,7 +62,7 @@ if (!buddyImg && buddyAvatar) {
   buddyAvatar.innerHTML = '';
   buddyImg = document.createElement('img');
   buddyImg.id = 'buddyImg';
-  buddyImg.alt = 'Code Buddy';
+  buddyImg.alt = 'TechBunny Mascot';
   buddyImg.src = encodeURI(BUNNY_ICONS.ohNoes);
   buddyAvatar.appendChild(buddyImg);
 }
@@ -208,7 +218,7 @@ function showBuddyPopup(titleText, messageText, targetFileKey, targetLineIndex, 
 
   if (errorClickStreak >= 3) {
     finalIcon = BUNNY_ICONS.stopSpam;
-    finalTitle = 'Whoa, slow down! Fix the code first!';
+    finalTitle = 'Whoa, slow down! Fix it first!';
     finalMsg = 'Click "Show me where" to highlight the line in your editor, fix it, and then try again!';
   }
 
@@ -252,12 +262,12 @@ function renderTabs() {
     tab.className = 'tab-btn' + (fileKey === currentFile ? ' active' : '');
     tab.textContent = fileNames[fileKey];
     if (fileKey !== 'html') {
-      const x = document.createElement('span');
-      x.textContent = ' ×';
-      x.style.marginLeft = '6px';
-      x.addEventListener('click', e => {
-        e.stopPropagation();
-        openTabs = openTabs.filter(t => t !== fileKey);
+const x = document.createElement('span');
+x.textContent = ' ×';
+x.style.marginLeft = '6px';
+x.addEventListener('click', e => {
+e.stopPropagation();
+openTabs = openTabs.filter(t => t !== fileKey);
 if (currentFile === fileKey) switchFile(openTabs.at(-1));
 else renderTabs();
 });
@@ -462,7 +472,7 @@ boop.stop(now + 0.3);
 }
 function triggerStepCelebration(completedStepNum, totalSteps) {
 playSwitchClick('celebrate');
-const colors = ['#C86D51', '#9EB09A', '#FF7828', '#E85432', '#6E8C69'];
+const colors = ['#E8A0A7', '#FFC831', '#FF82C8', '#C24D78', '#8B0000'];
 const rect = nextStepBtn.getBoundingClientRect();
 const originX = rect.left + rect.width / 2;
 const originY = rect.top;
@@ -573,8 +583,7 @@ function findBestMatchingLine(rawLines, normReq) {
 const words = normReq.replace(/[<>{}();:="']/g, ' ').split(/\s+/).filter(w => w.length > 2);
 let bestIdx = -1;
 let bestScore = 0;
-rawLines.
-forEach((rl, idx) => {
+rawLines.forEach((rl, idx) => {
 const normStudent = normalizeLine(rl);
 if (!normStudent) return;
 let score = 0;
@@ -599,6 +608,7 @@ const rawLines = studentCode.split('\n');
 const studentLines = rawLines.map(normalizeLine).filter(Boolean);
 const cleanStepCode = stripCommentsForCopy(s.code);
 const requiredLines = cleanStepCode.split('\n').map(l => l.trim()).filter(Boolean);
+const opener = pickRandomOpener();
 if (studentLines.length === 0) {
 const otherFileWithCode = Object.keys(files).find(k => k !== targetKey && (files[k] || '').trim().length > 0 && currentFile === k);
 if (otherFileWithCode) {
@@ -606,11 +616,11 @@ const wrongLines = (files[otherFileWithCode] || '').split('\n');
 const misplacedIdx = wrongLines.findIndex(wl => normalizeLine(wl) === normalizeLine(requiredLines.at(0)));
 const msg = 'It looks like you typed Step ' + (stepIdx + 1) + ' inside ' + fileNames[otherFileWithCode] + ', but it belongs in ' + targetName + '!';
 showStepHint('Wrong File Tab!', msg, '');
-showBuddyPopup('Oh noes! Wrong File!', msg, otherFileWithCode, Math.max(0, misplacedIdx), BUNNY_ICONS.ohNoes);
+showBuddyPopup(opener + ' Wrong File!', msg, otherFileWithCode, Math.max(0, misplacedIdx), BUNNY_ICONS.ohNoes);
 } else {
 const msg = 'Your ' + targetName + ' file is still blank! Type the code from Step ' + (stepIdx + 1) + ' first.';
 showStepHint('Nothing Typed Yet in ' + targetName, msg, requiredLines.at(0));
-showBuddyPopup('Forgot to type code?', msg, targetKey, 0, BUNNY_ICONS.forgotCode);
+showBuddyPopup(opener + ' Empty File!', msg, targetKey, 0, BUNNY_ICONS.forgotCode);
 }
 return false;
 }
@@ -622,12 +632,12 @@ const nearRawIndex = findBestMatchingLine(rawLines, normReq);
 if (nearRawIndex > -1) {
 const msg = 'Line ' + (nearRawIndex + 1) + ' in ' + targetName + ' has a typo or missing symbol!';
 showStepHint('Check Line ' + (nearRawIndex + 1) + ' in ' + targetName, msg, 'Expected: ' + rawReq);
-showBuddyPopup('Oh noes! Check Line ' + (nearRawIndex + 1), msg, targetKey, nearRawIndex, BUNNY_ICONS.wrongCode);
+showBuddyPopup(opener + ' Check Line ' + (nearRawIndex + 1), msg, targetKey, nearRawIndex, BUNNY_ICONS.wrongCode);
 } else {
 const lastIdx = Math.max(0, rawLines.length - 1);
 const msg = 'Part #' + (i + 1) + ' from Step ' + (stepIdx + 1) + ' is missing in ' + targetName + '!';
 showStepHint('Missing Code in ' + targetName, msg, rawReq);
-showBuddyPopup('Oh noes! Missing Code!', msg, targetKey, lastIdx, BUNNY_ICONS.forgotCode);
+showBuddyPopup(opener + ' Missing Code!', msg, targetKey, lastIdx, BUNNY_ICONS.forgotCode);
 }
 return false;
 }
