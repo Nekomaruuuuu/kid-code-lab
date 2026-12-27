@@ -7,7 +7,7 @@ CODE:
 <head> <!-- Invisible brain of the page (settings only) -->
   <meta charset="UTF-8"> <!-- Makes emojis & symbols display cleanly -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Fits page neatly on phones -->
-  <title>POCKET CLICK | 3D Printed Fidget Keychains</title> <!-- ✏️ TRY CHANGING: Browser tab title -->
+  <title>POCKET CLICK | 3D Printed Fidget Keychains</title> <!--  TRY CHANGING: Browser tab title -->
 </head> <!-- Closes the invisible brain section -->
 <body> <!-- Visible stage! Everything on screen goes inside body -->
 
@@ -23,7 +23,7 @@ TIP: Every line has a comment explaining what it does—and clicking Copy remove
 TITLE: Step 2: Tab Icon & Connect style.css (index.html)
 DESC: Put these 2 <link> tags INSIDE <head> right after </title> and before </head>:
 CODE:
-  <link rel="icon" type="image/png" href="images/logo.png"> <!-- 🎨 TRY CHANGING: Browser tab icon image -->
+  <link rel="icon" type="image/png" href="images/logo.png"> <!--  TRY CHANGING: Browser tab icon image -->
   <link rel="stylesheet" href="style.css"> <!-- Connects LEGO bricks (HTML) to paint (CSS) -->
 EXPLAIN:
 rel="icon" :: Places your logo PNG onto the browser tab next to the title.
@@ -38,8 +38,8 @@ CODE:
 <header class="top-bar"> <!-- Top bar container with class nametag top-bar -->
   <div class="menu-tag">&#9776; MENU</div> <!-- Left menu label with 3-bar icon -->
   <div class="brand-lockup"> <!-- Center group holding logo + brand name -->
-    <img src="images/logo.png" alt="Pocket Click Logo" class="brand-logo"> <!-- 🎨 TRY CHANGING: Logo picture -->
-    <span class="brand-name">POCKET CLICK</span> <!-- ✏️ TRY CHANGING: Your brand name -->
+    <img src="images/logo.png" alt="Pocket Click Logo" class="brand-logo"> <!--  TRY CHANGING: Logo picture -->
+    <span class="brand-name">POCKET CLICK</span> <!--  TRY CHANGING: Your brand name -->
   </div> <!-- Closes center brand-lockup box -->
   <a href="https://wa.me" class="cart-tag">ORDER &rarr;</a> <!-- Clickable right order link -->
 </header> <!-- Closes the top navigation bar -->
@@ -56,13 +56,13 @@ CODE:
 <section class="hero-editorial"> <!-- Main Hero showcase section -->
   <div class="hero-stage-wrapper"> <!-- Stage fence so keychains pin to its 4 corners -->
     <div class="hero-typography"> <!-- Center text stack -->
-      <span class="line-top">CLICK</span> <!-- ✏️ TRY CHANGING: Big top headline word -->
-      <span class="line-bottom">your vibe</span> <!-- ✏️ TRY CHANGING: Bubbly bottom phrase -->
+      <span class="line-top">CLICK</span> <!--  TRY CHANGING: Big top headline word -->
+      <span class="line-bottom">your vibe</span> <!--  TRY CHANGING: Bubbly bottom phrase -->
     </div> <!-- Closes center text stack -->
-    <img src="images/hero-floating-1.png" alt="Keychain 1" class="orbit-item pos-tl"> <!-- 🎨 TRY CHANGING: Top-left pic -->
-    <img src="images/hero-floating-2.png" alt="Keychain 2" class="orbit-item pos-tr"> <!-- 🎨 TRY CHANGING: Top-right pic -->
-    <img src="images/hero-floating-3.png" alt="Keychain 3" class="orbit-item pos-bl"> <!-- 🎨 TRY CHANGING: Bottom-left pic -->
-    <img src="images/hero-floating-4.png" alt="Keychain 4" class="orbit-item pos-br"> <!-- 🎨 TRY CHANGING: Bottom-right pic -->
+    <img src="images/hero-floating-1.png" alt="Keychain 1" class="orbit-item pos-tl"> <!--  TRY CHANGING: Top-left pic -->
+    <img src="images/hero-floating-2.png" alt="Keychain 2" class="orbit-item pos-tr"> <!--  TRY CHANGING: Top-right pic -->
+    <img src="images/hero-floating-3.png" alt="Keychain 3" class="orbit-item pos-bl"> <!--  TRY CHANGING: Bottom-left pic -->
+    <img src="images/hero-floating-4.png" alt="Keychain 4" class="orbit-item pos-br"> <!--  TRY CHANGING: Bottom-right pic -->
   </div> <!-- Closes hero-stage-wrapper -->
 </section> <!-- Closes Hero section -->
 EXPLAIN:
@@ -78,10 +78,10 @@ CODE:
   <div class="hero-footer-row reveal-text delay-2"> <!-- 2-sided bottom row that fades in -->
     <div class="hero-left-note"> <!-- Left tagline column -->
       <strong>Our mission</strong><br> <!-- Bold heading + line break -->
-      Tactile joy in every pocket. <!-- ✏️ TRY CHANGING: Short tagline -->
+      Tactile joy in every pocket. <!--  TRY CHANGING: Short tagline -->
     </div> <!-- Closes left tagline column -->
     <div class="hero-right-note"> <!-- Right description + buttons column -->
-      <p>Pocket Click creates 3D-printed mechanical switch keychains that blend satisfying tactile clicks with custom everyday style.</p> <!-- ✏️ TRY CHANGING: Shop story -->
+      <p>Pocket Click creates 3D-printed mechanical switch keychains that blend satisfying tactile clicks with custom everyday style.</p> <!--  TRY CHANGING: Shop story -->
       <div class="hero-pills"> <!-- Row holding the 2 rounded buttons -->
         <a href="#arrivals" class="pill-btn pill-accent">Explore</a> <!-- Scrolls down to #arrivals -->
         <a href="#about" class="pill-btn pill-outline">Custom Order</a> <!-- Scrolls down to #about -->
@@ -100,7 +100,7 @@ CODE:
 <section id="arrivals" class="arrivals-band"> <!-- Sage green showcase band -->
   <div class="arrivals-top"> <!-- Top header row inside New Arrivals -->
     <span>Tactile 3D prints</span> <!-- Left subtitle -->
-    <h2>NEW ARRIVALS</h2> <!-- ✏️ TRY CHANGING: Center section title -->
+    <h2>NEW ARRIVALS</h2> <!--  TRY CHANGING: Center section title -->
     <div class="carousel-controls"> <!-- Right box holding the 2 arrow buttons -->
       <button id="prevBtn" aria-label="Previous">&#8592;</button> <!-- Left arrow button -->
       <button id="nextBtn" aria-label="Next">&#8594;</button> <!-- Right arrow button -->
@@ -121,20 +121,20 @@ DESC: Type all 3 product cards INSIDE <div class="carousel-stage"> and </div>:
 CODE:
     <div class="arrival-card pos-left" data-index="0"> <!-- Card 0 (starts on left) -->
       <div class="arrival-img-wrap"><img src="images/plain-clicker.png" alt="Plain Keyboard Clicker"></div> <!-- Card 0 photo -->
-      <h3>Plain Keyboard Clicker</h3> <!-- ✏️ TRY CHANGING: Product 1 name -->
-      <p class="price">RM 10.00</p> <!-- ✏️ TRY CHANGING: Product 1 price -->
+      <h3>Plain Keyboard Clicker</h3> <!--  TRY CHANGING: Product 1 name -->
+      <p class="price">RM 10.00</p> <!--  TRY CHANGING: Product 1 price -->
       <a href="https://wa.me" class="card-pill">Order Now</a> <!-- Order button -->
     </div> <!-- Closes Card 0 -->
     <div class="arrival-card pos-center" data-index="1"> <!-- Card 1 (starts in center spotlight) -->
       <div class="arrival-img-wrap"><img src="images/cat-paw-clicker.png" alt="Cat Paw Clicker"></div> <!-- Card 1 photo -->
-      <h3>Cat Paw Clicker</h3> <!-- ✏️ TRY CHANGING: Product 2 name -->
-      <p class="price">RM 14.00</p> <!-- ✏️ TRY CHANGING: Product 2 price -->
+      <h3>Cat Paw Clicker</h3> <!--  TRY CHANGING: Product 2 name -->
+      <p class="price">RM 14.00</p> <!--  TRY CHANGING: Product 2 price -->
       <a href="https://wa.me" class="card-pill">Order Now</a> <!-- Order button -->
     </div> <!-- Closes Card 1 -->
     <div class="arrival-card pos-right" data-index="2"> <!-- Card 2 (starts on right) -->
       <div class="arrival-img-wrap"><img src="images/name-clicker.png" alt="Fidget Name Keyboard Clicker"></div> <!-- Card 2 photo -->
-      <h3>Fidget Name Keyboard Clicker</h3> <!-- ✏️ TRY CHANGING: Product 3 name -->
-      <p class="price">RM 16.00</p> <!-- ✏️ TRY CHANGING: Product 3 price -->
+      <h3>Fidget Name Keyboard Clicker</h3> <!--  TRY CHANGING: Product 3 name -->
+      <p class="price">RM 16.00</p> <!--  TRY CHANGING: Product 3 price -->
       <a href="https://wa.me" class="card-pill">Customize</a> <!-- Customize button -->
     </div> <!-- Closes Card 2 -->
 EXPLAIN:
@@ -178,17 +178,17 @@ DESC: In style.css, load your 2 custom fonts and create a :root color palette at
 CODE:
 @font-face { /* Registers your first custom font /
 font-family: 'Acidrop'; / Name we will use in CSS /
-src: url('fonts/Acidrop Demo.ttf') format('truetype'); / 🎨 TRY CHANGING: Or upload your own .ttf font! */
+src: url('fonts/Acidrop Demo.ttf') format('truetype'); /  TRY CHANGING: Or upload your own .ttf font! */
 }
 @font-face { /* Registers your second custom font /
 font-family: 'SuperBubble'; / Bubbly font name for CSS /
 src: url('fonts/Super Bubble.ttf') format('truetype'); / Path to font file */
 }
 :root { /* Global color palette variables /
---bg-light: #F7F5F0; / 🎨 TRY CHANGING: Main cream background (#FFF8F0, #F0F4F8) /
---band-sage: #9EB09A; / 🎨 TRY CHANGING: New Arrivals band color (#8DA9C4, #B59EB0) /
---accent-terracotta: #C86D51; / 🎨 TRY CHANGING: Primary button color (#E85432, #3B82F6) /
---accent-hover: #AD573D; / 🎨 TRY CHANGING: Darker button hover color /
+--bg-light: #F7F5F0; /  TRY CHANGING: Main cream background (#FFF8F0, #F0F4F8) /
+--band-sage: #9EB09A; /  TRY CHANGING: New Arrivals band color (#8DA9C4, #B59EB0) /
+--accent-terracotta: #C86D51; /  TRY CHANGING: Primary button color (#E85432, #3B82F6) /
+--accent-hover: #AD573D; /  TRY CHANGING: Darker button hover color /
 --ink-dark: #252825; / Main dark charcoal text color /
 --ink-muted: #686E68; / Soft gray subtitle text color /
 --watermark-tint: #D5DDD2; / Faint sage tint for giant CLICKS word */
@@ -226,7 +226,7 @@ CODE:
 .top-bar { /* Styles the top navigation strip /
 max-width: 1100px; / Keeps bar centered on wide screens /
 margin: 0 auto; / Centers left and right margins equally /
-padding: 1.5rem 2rem; / 🎨 TRY CHANGING: Top/bottom & side spacing /
+padding: 1.5rem 2rem; /  TRY CHANGING: Top/bottom & side spacing /
 display: flex; / Places MENU, logo, and ORDER in 1 horizontal row /
 justify-content: space-between; / Spreads items evenly across the row /
 align-items: center; / Vertically centers all 3 items /
@@ -241,19 +241,19 @@ align-items: center; / Centers logo and text horizontally /
 gap: 0.35rem; / Small gap between logo and text */
 }
 .brand-logo { /* Styles the top logo image /
-width: 72px; / 🎨 TRY CHANGING: Logo width (try 60px to 95px) /
+width: 72px; /  TRY CHANGING: Logo width (try 60px to 95px) /
 height: 72px; / Keeps logo square /
 object-fit: contain; / Prevents image stretching /
 transition: transform 0.3s ease; / Smooth 0.3s hover animation */
 }
 .brand-lockup:hover .brand-logo { /* Triggers when mouse hovers over logo /
-transform: rotate(-10deg) scale(1.08); / 🎨 TRY CHANGING: Tilt angle (-15deg or 12deg) */
+transform: rotate(-10deg) scale(1.08); /  TRY CHANGING: Tilt angle (-15deg or 12deg) */
 }
 .brand-name { /* Styles POCKET CLICK text /
 font-family: 'Acidrop', sans-serif; / Uses our custom Acidrop font /
 font-size: 0.95rem; / Brand title size /
 letter-spacing: 0.12em; / Wide letter spacing /
-color: #FF7828; / 🎨 TRY CHANGING: Bright orange brand color */
+color: #FF7828; /  TRY CHANGING: Bright orange brand color */
 }
 .cart-tag { /* Styles the ORDER -> link /
 text-decoration: none; / Removes default blue link underline /
@@ -271,7 +271,7 @@ DESC: Add these 4 @keyframes animation recipes for the floating keychains and wi
 CODE:
 @keyframes floatA { /* Floating timeline A for top-left & bottom-right keychains /
 0%, 100% { transform: translateY(0px) rotate(-8deg); } / Start & end position /
-50% { transform: translateY(-14px) rotate(-4deg); } / 🎨 TRY CHANGING: Float height (-22px = higher!) */
+50% { transform: translateY(-14px) rotate(-4deg); } /  TRY CHANGING: Float height (-22px = higher!) */
 }
 @keyframes floatB { /* Floating timeline B for top-right & bottom-left keychains /
 0%, 100% { transform: translateY(0px) rotate(10deg); } / Opposite tilt from floatA /
@@ -332,7 +332,7 @@ text-align: center; / Centers headline text */
 position: relative; / Anchor fence for absolute corner keychains /
 max-width: 960px; / Stage width /
 margin: 1rem auto 3rem; / Spacing above & below stage /
-padding: 5rem 1rem; / 🎨 TRY CHANGING: Stage height padding /
+padding: 5rem 1rem; /  TRY CHANGING: Stage height padding /
 display: flex; / Centers typography box /
 justify-content: center; / Horizontal center /
 align-items: center; / Vertical center */
@@ -350,7 +350,7 @@ align-items: center; / Centers both words */
 display: block; / Full block box /
 padding: 0.15em 0.35em; / Prevents clipping of curvy letters /
 font-family: 'Acidrop', sans-serif; / Custom Acidrop display font /
-font-size: clamp(4.2rem, 12vw, 8.2rem); / 🎨 TRY CHANGING: Responsive big font size /
+font-size: clamp(4.2rem, 12vw, 8.2rem); /  TRY CHANGING: Responsive big font size /
 font-weight: normal; / Uses natural font weight /
 letter-spacing: 0.04em; / Slight letter spacing /
 cursor: pointer; / Shows hand pointer on hover /
@@ -410,7 +410,7 @@ DESC: Add the rules to float the 4 keychains around the corners and squish them 
 CODE:
 .orbit-item { /* Shared styles for all 4 corner keychains /
 position: absolute; / Pins freely inside hero-stage-wrapper /
-width: clamp(135px, 21vw, 225px); / 🎨 TRY CHANGING: Keychain size (225px) /
+width: clamp(135px, 21vw, 225px); /  TRY CHANGING: Keychain size (225px) /
 height: auto; / Keeps natural image proportions /
 object-fit: contain; / Prevents cropping /
 z-index: 3; / Floats in front of hero text /
@@ -419,7 +419,7 @@ cursor: pointer; / Shows clickable hand icon /
 transition: transform 0.2s ease; / Snappy press-down transition */
 }
 .orbit-item:active { /* Triggers while mouse clicks down on a keychain /
-transform: scale(0.88) !important; / 🎨 TRY CHANGING: Click squish (0.80 = deeper press!) /
+transform: scale(0.88) !important; /  TRY CHANGING: Click squish (0.80 = deeper press!) /
 animation: none !important; / Pauses float briefly so squish feels crisp */
 }
 .pos-tl { top: -15px; left: 0%; animation: floatA 4.2s ease-in-out infinite; } /* Top-left corner /
@@ -447,8 +447,8 @@ margin-top: 1rem; / Space above mission row */
 .hero-pills { margin-top: 1rem; display: flex; gap: 0.75rem; } / Row for Explore & Custom Order buttons */
 .pill-btn { /* Shared pill button shape /
 display: inline-block; / Allows padding & vertical lift /
-padding: 0.55rem 1.35rem; / 🎨 TRY CHANGING: Button inner padding /
-border-radius: 999px; / 🎨 TRY CHANGING: 999px = round pill, 8px = boxy button /
+padding: 0.55rem 1.35rem; /  TRY CHANGING: Button inner padding /
+border-radius: 999px; /  TRY CHANGING: 999px = round pill, 8px = boxy button /
 font-size: 0.82rem; / Clean button label size /
 font-weight: 600; / Semi-bold button text /
 text-decoration: none; / Removes link underline /
@@ -469,7 +469,7 @@ CODE:
 .arrivals-band { /* Full-width sage green showcase band */
   background-color: var(--band-sage); /* Uses sage green variable from :root */
   color: #FFFFFF; /* Crisp white text inside band */
-  padding: 4rem 2rem 5rem; /* 🎨 TRY CHANGING: Top/bottom band spacing */
+  padding: 4rem 2rem 5rem; /*  TRY CHANGING: Top/bottom band spacing */
   overflow: hidden; /* Keeps side cards neatly inside band */
 }
 
@@ -520,9 +520,9 @@ CODE:
 .arrival-card { /* Shared styling for each product card */
   position: absolute; /* Allows smooth X-axis sliding */
   width: 280px; /* Card width */
-  background-color: #B4C3B0; /* 🎨 TRY CHANGING: Side card background color */
+  background-color: #B4C3B0; /*  TRY CHANGING: Side card background color */
   border: 1px solid rgba(255, 255, 255, 0.45); /* Delicate white glass border */
-  border-radius: 20px; /* 🎨 TRY CHANGING: Card corner roundness */
+  border-radius: 20px; /*  TRY CHANGING: Card corner roundness */
   padding: 1.5rem; /* Inner card padding */
   text-align: center; /* Centers product title & price */
   cursor: pointer; /* Clickable card */
@@ -643,7 +643,7 @@ CODE:
   font-size: clamp(4.5rem, 15vw, 11rem); /* Huge responsive display size */
   font-weight: normal; /* Natural font weight */
   letter-spacing: 0.06em; /* Wide display spacing */
-  color: var(--watermark-tint); /* 🎨 TRY CHANGING: Watermark tint color */
+  color: var(--watermark-tint); /*  TRY CHANGING: Watermark tint color */
   line-height: 1; /* Tight line height */
   padding: 0.1em 0; /* Prevents letter clipping */
   margin-top: -1.2rem; /* Tucks slightly behind collage */
@@ -705,7 +705,7 @@ const cards = document.querySelectorAll('.arrival-card'); // Grab all 3 product 
 const prevBtn = document.getElementById('prevBtn'); // Grab the left arrow button
 const nextBtn = document.getElementById('nextBtn'); // Grab the right arrow button
 const stage = document.querySelector('.carousel-stage'); // Grab the carousel stage box
-let activeIndex = 1; // 🎨 TRY CHANGING: 0 = Plain, 1 = Cat Paw, 2 = Name Clicker
+let activeIndex = 1; //  TRY CHANGING: 0 = Plain, 1 = Cat Paw, 2 = Name Clicker
 EXPLAIN:
 document.addEventListener('DOMContentLoaded', ...) :: Waits until every HTML brick finishes building before running JavaScript.
 let activeIndex = 1; :: Sets Cat Paw Clicker (index 1) as the starting center card.
@@ -775,7 +775,7 @@ CODE:
 let autoSlide = setInterval(() => { // Start repeating automatic timer
 activeIndex = (activeIndex + 1) % 3; // Advance to next card
 updateCarousel(); // Slide cards smoothly
-}, 3500); // 🎨 TRY CHANGING: Slide speed in ms (2000 = 2s, 5000 = 5s)
+}, 3500); //  TRY CHANGING: Slide speed in ms (2000 = 2s, 5000 = 5s)
 EXPLAIN:
 setInterval(..., 3500) :: Runs the slide function every 3500 milliseconds (3.5 seconds).
 CHALLENGE: Try changing 3500 to 2000 for faster auto-sliding, or 5000 for slower!
@@ -808,7 +808,7 @@ if (entry.isIntersecting) { // If element scrolled into view
 entry.target.classList.add('is-visible'); // Add is-visible class to fade it in!
 } // Closes if check
 }); // Closes forEach loop
-}, { threshold: 0.2 }); // 🎨 TRY CHANGING: 0.1 = trigger earlier, 0.5 = trigger halfway
+}, { threshold: 0.2 }); //  TRY CHANGING: 0.1 = trigger earlier, 0.5 = trigger halfway
 EXPLAIN:
 new IntersectionObserver(...) :: Smart scroll watcher that adds .is-visible when an element enters the screen.
 CHALLENGE: Try changing threshold: 0.2 to 0.1 so the collage reveals even sooner!
@@ -839,7 +839,7 @@ TITLE: Step 34: Parallax CLICKS Drift & Export .ZIP! (script.js)
 DESC: Calculate the sideways pixel shift as you scroll and close all brackets, then click Export .ZIP!
 CODE:
 if (rect.top < window.innerHeight && rect.bottom > 0) { // Only animate while CLICKS is on screen
-const shift = (window.innerHeight - rect.top) * 0.06; // 🎨 TRY CHANGING: 0.12 = faster slide!
+const shift = (window.innerHeight - rect.top) * 0.06; //  TRY CHANGING: 0.12 = faster slide!
 watermark.style.transform = 'translateX(' + (shift - 25) + 'px)'; // Slide CLICKS sideways!
 } // Closes visibility check
 }); // Closes scroll listener
