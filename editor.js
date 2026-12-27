@@ -8,6 +8,9 @@ let currentFile = 'html';
 let currentStep = 0;
 let steps = new Array();
 
+const uploadedImages = new Array();
+const uploadedFonts = new Array();
+
 const editor = document.getElementById('codeEditor');
 const lineNumbers = document.getElementById('lineNumbers');
 const preview = document.getElementById('livePreview');
@@ -72,10 +75,20 @@ switchFile('html');
 editor.addEventListener('input', () => { files[currentFile] = editor.value; updateLineNumbers(); });
 editor.addEventListener('scroll', () => { lineNumbers.scrollTop = editor.scrollTop; });
 fileItems.forEach(item => item.addEventListener('click', () => switchFile(item.dataset.file)));
+
 const instructionBody = document.getElementById('instructionBody');
 const stepCounter = document.getElementById('stepCounter');
 const prevStepBtn = document.getElementById('prevStepBtn');
 const nextStepBtn = document.getElementById('nextStepBtn');
+
+function stripCommentsForCopy(codeStr) {
+  return codeStr
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .split('\n')
+    .map(line => line.replace(/\s+$/, ''))
+    .join('\n');
+}
 
 function renderStep() {
   if (!steps.length) return;
@@ -93,11 +106,15 @@ function renderStep() {
   const wrap = document.createElement('div');
   wrap.className = 'snippet-wrap';
 
+  const badge = document.createElement('span');
+  badge.className = 'snippet-badge';
+  badge.textContent = 'Comments auto-clean on Copy';
+
   const copyBtn = document.createElement('button');
   copyBtn.className = 'copy-code-btn';
   copyBtn.textContent = 'Copy';
   copyBtn.addEventListener('click', () => {
-    navigator.clipboard.writeText(s.code);
+    navigator.clipboard.writeText(stripCommentsForCopy(s.code));
     playSwitchClick('click');
     copyBtn.textContent = 'Copied!';
     copyBtn.classList.add('copied');
@@ -111,6 +128,7 @@ function renderStep() {
   pre.className = 'tut-snippet';
   pre.textContent = s.code;
 
+  wrap.appendChild(badge);
   wrap.appendChild(copyBtn);
   wrap.appendChild(pre);
   instructionBody.appendChild(wrap);
@@ -129,6 +147,19 @@ function renderStep() {
     ul.appendChild(li);
   });
   instructionBody.appendChild(ul);
+
+  if (s.challenge) {
+    const ch = document.createElement('div');
+    ch.className = 'challenge-box';
+    const chTitle = document.createElement('div');
+    chTitle.className = 'challenge-title';
+    chTitle.textContent = '🎨 Creative Challenge (Try Changing It!)';
+    const chBody = document.createElement('div');
+    chBody.textContent = s.challenge;
+    ch.appendChild(chTitle);
+    ch.appendChild(chBody);
+    instructionBody.appendChild(ch);
+  }
 
   const tip = document.createElement('div');
   tip.className = 'tip-box';
@@ -227,7 +258,7 @@ function triggerStepCelebration(completedStepNum, totalSteps) {
   toast._timer = setTimeout(() => toast.classList.remove('show'), 2200);
 }
 function normalizeLine(str) {
-  return str.replace(/\s+/g, ' ').replace(/'/g, '"').trim();
+  return stripCommentsForCopy(str).replace(/\s+/g, ' ').replace(/'/g, '"').trim();
 }
 
 function getTargetFileForStep(s) {
@@ -266,6 +297,22 @@ function clearStepHint() {
   if (box) box.classList.remove('show');
 }
 
+function lineMatchesCreatively(studentLines, normReq) {
+  if (studentLines.includes(normReq)) return true;
+
+  if (normReq.includes(':') && normReq.endsWith(';')) {
+    const propName = normReq.split(':').at(0).trim() + ':';
+    if (studentLines.some(sl => sl.startsWith(propName) && sl.endsWith(';'))) return true;
+  }
+
+  if (normReq.startsWith(L) && normReq.endsWith(R)) {
+    const tagPrefix = normReq.split('>').at(0).split(' ').at(0);
+    if (tagPrefix.length > 1 && studentLines.some(sl => sl.startsWith(tagPrefix))) return true;
+  }
+
+  return false;
+}
+
 function validateCurrentStep() {
   if (!steps.length) return true;
 
@@ -276,7 +323,8 @@ function validateCurrentStep() {
     const studentCode = files[targetKey] || '';
 
     const studentLines = studentCode.split('\n').map(normalizeLine).filter(Boolean);
-    const requiredLines = s.code.split('\n').map(l => l.trim()).filter(Boolean);
+    const cleanStepCode = stripCommentsForCopy(s.code);
+    const requiredLines = cleanStepCode.split('\n').map(l => l.trim()).filter(Boolean);
 
     if (studentLines.length === 0) {
       const otherFileWithCode = Object.keys(files).find(k => k !== targetKey && (files[k] || '').trim().length > 0 && currentFile === k);
@@ -299,22 +347,12 @@ function validateCurrentStep() {
     for (let i = 0; i < requiredLines.length; i++) {
       const rawReq = requiredLines.at(i);
       const normReq = normalizeLine(rawReq);
-      if (!studentLines.includes(normReq)) {
-        const firstWord = normReq.split(' ').at(0);
-        const nearMatchIndex = studentLines.findIndex(sl => sl.startsWith(firstWord) && firstWord.length > 2);
-        if (nearMatchIndex > -1) {
-          showStepHint(
-            'Check Spelling on Line ' + (nearMatchIndex + 1) + ' of ' + targetName,
-            'Line ' + (nearMatchIndex + 1) + ' in your ' + targetName + ' file has a small typo or missing symbol compared to Step ' + (stepIdx + 1) + ':',
-            'Expected: ' + rawReq
-          );
-        } else {
-          showStepHint(
-            'Missing Code from Step ' + (stepIdx + 1) + ' in ' + targetName,
-            'You are missing part #' + (i + 1) + ' from Step ' + (stepIdx + 1) + ' inside ' + targetName + ':',
-            rawReq
-          );
-        }
+      if (!lineMatchesCreatively(studentLines, normReq)) {
+        showStepHint(
+          'Missing or Misspelled Code from Step ' + (stepIdx + 1) + ' in ' + targetName,
+          'Check part #' + (i + 1) + ' from Step ' + (stepIdx + 1) + ' inside ' + targetName + ':',
+          rawReq
+        );
         return false;
       }
     }
@@ -350,24 +388,23 @@ nextStepBtn.addEventListener('click', () => {
 function parseStepsText(raw) {
   return raw.split('===STEP===').map(block => block.trim()).filter(Boolean).map(block => {
     const lines = block.split('\n');
-    const titleLine = lines.find(l => l.startsWith('TITLE:')) || '';
-    const descLine = lines.find(l => l.startsWith('DESC:')) || '';
-    const tipLine = lines.find(l => l.startsWith('TIP:')) || '';
-
-    const title = titleLine.replace('TITLE:', '').trim();
-    const desc = descLine.replace('DESC:', '').trim();
-    const tip = tipLine.replace('TIP:', '').trim();
+    const title = (lines.find(l => l.startsWith('TITLE:')) || '').replace('TITLE:', '').trim();
+    const desc = (lines.find(l => l.startsWith('DESC:')) || '').replace('DESC:', '').trim();
+    const challenge = (lines.find(l => l.startsWith('CHALLENGE:')) || '').replace('CHALLENGE:', '').trim();
+    const tip = (lines.find(l => l.startsWith('TIP:')) || '').replace('TIP:', '').trim();
 
     const codeStart = block.indexOf('CODE:\n');
     const explainStart = block.indexOf('\nEXPLAIN:\n');
+    const challengeStart = block.indexOf('\nCHALLENGE:');
     const tipStart = block.indexOf('\nTIP:');
 
     const code = (codeStart > -1 && explainStart > -1)
       ? block.slice(codeStart + 6, explainStart)
       : '';
 
-    const explainRaw = (explainStart > -1 && tipStart > -1)
-      ? block.slice(explainStart + 10, tipStart)
+    const explainEnd = challengeStart > -1 ? challengeStart : tipStart;
+    const explainRaw = (explainStart > -1 && explainEnd > -1)
+      ? block.slice(explainStart + 10, explainEnd)
       : '';
 
     const explain = explainRaw.split('\n').filter(Boolean).map(line => {
@@ -377,7 +414,7 @@ function parseStepsText(raw) {
         : { word: 'Note', text: line.trim() };
     });
 
-    return { title, desc, code, explain, tip };
+    return { title, desc, code, explain, challenge, tip };
   });
 }
 
@@ -394,24 +431,43 @@ const galleryImages = new Array(
   'cat-paw-clicker.png', 'name-clicker.png', 'detail-1.png', 'detail-2.png'
 );
 const galleryGrid = document.getElementById('galleryGrid');
-galleryImages.forEach(imgName => {
-  const card = document.createElement('div');
-  card.className = 'gallery-card';
-  const img = document.createElement('img');
-  img.src = 'images/' + imgName;
-  const span = document.createElement('span');
-  span.textContent = 'images/' + imgName;
-  card.appendChild(img);
-  card.appendChild(span);
-  galleryGrid.appendChild(card);
-});
+
+function renderGallery() {
+  galleryGrid.innerHTML = '';
+  galleryImages.forEach(imgName => {
+    const card = document.createElement('div');
+    card.className = 'gallery-card';
+    const img = document.createElement('img');
+    img.src = 'images/' + imgName;
+    const span = document.createElement('span');
+    span.textContent = 'images/' + imgName;
+    card.appendChild(img);
+    card.appendChild(span);
+    galleryGrid.appendChild(card);
+  });
+  uploadedImages.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'gallery-card';
+    const img = document.createElement('img');
+    img.src = item.dataUrl;
+    const span = document.createElement('span');
+    span.textContent = 'images/' + item.name;
+    card.appendChild(img);
+    card.appendChild(span);
+    galleryGrid.appendChild(card);
+  });
+}
+renderGallery();
 
 const customFonts = new Array(
   { name: 'Acidrop Demo', path: 'fonts/Acidrop Demo.ttf', family: 'StudioAcidrop' },
   { name: 'Super Bubble', path: 'fonts/Super Bubble.ttf', family: 'StudioSuperBubble' }
 );
 const fontGrid = document.getElementById('fontGrid');
-if (fontGrid) {
+
+function renderFonts() {
+  if (!fontGrid) return;
+  fontGrid.innerHTML = '';
   customFonts.forEach(f => {
     const card = document.createElement('div');
     card.className = 'font-card';
@@ -425,6 +481,55 @@ if (fontGrid) {
     card.appendChild(sample);
     card.appendChild(path);
     fontGrid.appendChild(card);
+  });
+  uploadedFonts.forEach(f => {
+    const card = document.createElement('div');
+    card.className = 'font-card';
+    const sample = document.createElement('div');
+    sample.className = 'font-sample';
+    sample.style.fontFamily = f.family;
+    sample.textContent = f.name + ' (AaBbCc)';
+    const path = document.createElement('div');
+    path.className = 'font-path';
+    path.textContent = 'fonts/' + f.name;
+    card.appendChild(sample);
+    card.appendChild(path);
+    fontGrid.appendChild(card);
+  });
+}
+renderFonts();
+
+const uploadImageInput = document.getElementById('uploadImageInput');
+if (uploadImageInput) {
+  uploadImageInput.addEventListener('change', e => {
+    const file = e.target.files.at(0);
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      uploadedImages.push({ name: file.name, dataUrl: ev.target.result, fileObj: file });
+      renderGallery();
+      playSwitchClick('celebrate');
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+const uploadFontInput = document.getElementById('uploadFontInput');
+if (uploadFontInput) {
+  uploadFontInput.addEventListener('change', e => {
+    const file = e.target.files.at(0);
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async ev => {
+      const family = 'CustomFont_' + uploadedFonts.length;
+      const face = new FontFace(family, 'url(' + ev.target.result + ')');
+      await face.load();
+      document.fonts.add(face);
+      uploadedFonts.push({ name: file.name, dataUrl: ev.target.result, family: family, fileObj: file });
+      renderFonts();
+      playSwitchClick('celebrate');
+    };
+    reader.readAsDataURL(file);
   });
 }
 
@@ -446,62 +551,61 @@ function checkStudentCode() {
     const openCount = (html.split(L + tag + ' ').length - 1) + (html.split(L + tag + R).length - 1);
     const closeCount = html.split(L + '/' + tag + R).length - 1;
     if (openCount > closeCount) {
-      warnings.push('Missing closing tag: You opened ' + openCount + ' ' + L + tag + R + ' tag(s), but only closed ' + closeCount + ' with ' + L + '/' + tag + R + '.');
-    } else if (closeCount > openCount) {
-      warnings.push('Extra closing tag: You have ' + closeCount + ' ' + L + '/' + tag + R + ' tags, which is more than your opening tags!');
-    }
-  });
-
-  if (css.trim().length > 10 && !html.includes('style.css')) {
-    warnings.push('Your style.css will not paint anything yet because index.html is missing ' + L + 'link rel="stylesheet" href="style.css"' + R + ' inside ' + L + 'head' + R + '!');
-  }
-
-  const openBraces = css.split('{').length - 1;
-  const closeBraces = css.split('}').length - 1;
-  if (openBraces !== closeBraces) {
-    warnings.push('Check your curly braces in style.css: You have ' + openBraces + ' "{" and ' + closeBraces + ' "}". Every "{" needs a matching "}"!');
-  }
-
-  if (js.trim().length > 10 && !html.includes('script.js')) {
-    warnings.push('Your script.js will not run yet until you add ' + L + 'script src="script.js" defer' + R + L + '/script' + R + ' at the bottom of index.html!');
-  }
-
-  let banner = document.getElementById('coachAlert');
-  if (!banner) {
-    banner = document.createElement('div');
-    banner.id = 'coachAlert';
-    banner.className = 'coach-alert';
-    const outputPane = document.querySelector('.output-pane');
-    const paneTab = outputPane.querySelector('.pane-tab');
-    outputPane.insertBefore(banner, paneTab.nextSibling);
-  }
-
-  if (warnings.length > 0) {
-    banner.innerHTML = '';
-    const badge = document.createElement('span');
-    badge.className = 'coach-badge';
-    badge.textContent = 'CODE COACH';
-    const msg = document.createElement('div');
-    msg.textContent = warnings.at(0);
-    banner.appendChild(badge);
-    banner.appendChild(msg);
-    banner.classList.add('show');
-    return false;
-  } else {
-    banner.classList.remove('show');
-    return true;
-  }
+warnings.push('Missing closing tag: You opened ' + openCount + ' ' + L + tag + R + ' tag(s), but only closed ' + closeCount + ' with ' + L + '/' + tag + R + '.');
+} else if (closeCount > openCount) {
+warnings.push('Extra closing tag: You have ' + closeCount + ' ' + L + '/' + tag + R + ' tags, which is more than your opening tags!');
 }
-
+});
+if (css.trim().length > 10 && !html.includes('style.css')) {
+warnings.push('Your style.css will not paint anything yet because index.html is missing ' + L + 'link rel="stylesheet" href="style.css"' + R + ' inside ' + L + 'head' + R + '!');
+}
+const openBraces = css.split('{').length - 1;
+const closeBraces = css.split('}').length - 1;
+if (openBraces !== closeBraces) {
+warnings.push('Check your curly braces in style.css: You have ' + openBraces + ' "{" and ' + closeBraces + ' "}". Every "{" needs a matching "}"!');
+}
+if (js.trim().length > 10 && !html.includes('script.js')) {
+warnings.push('Your script.js will not run yet until you add ' + L + 'script src="script.js" defer' + R + L + '/script' + R + ' at the bottom of index.html!');
+}
+let banner = document.getElementById('coachAlert');
+if (!banner) {
+banner = document.createElement('div');
+banner.id = 'coachAlert';
+banner.className = 'coach-alert';
+const outputPane = document.querySelector('.output-pane');
+const paneTab = outputPane.querySelector('.pane-tab');
+outputPane.insertBefore(banner, paneTab.nextSibling);
+}
+if (warnings.length > 0) {
+banner.innerHTML = '';
+const badge = document.createElement('span');
+badge.className = 'coach-badge';
+badge.textContent = 'CODE COACH';
+const msg = document.createElement('div');
+msg.textContent = warnings.at(0);
+banner.appendChild(badge);
+banner.appendChild(msg);
+banner.classList.add('show');
+return false;
+} else {
+banner.classList.remove('show');
+return true;
+}
+}
 function buildFullHTML() {
-  let doc = files.html || '';
-  const baseUrl = window.location.href.split('#').at(0).split('?').at(0);
-  const folderUrl = baseUrl.endsWith('/') ? baseUrl : baseUrl.substring(0, baseUrl.lastIndexOf('/') + 1);
-  const baseTag = L + 'base href="' + folderUrl + '"' + R;
-
-  let fixedCss = files.css || '';
-  fixedCss = fixedCss.replace(/url\(['"]?fonts\/Acidrop Demo\.ttf['"]?\)/g, 'url("' + folderUrl + 'fonts/Acidrop%20Demo.ttf")');
-fixedCss = fixedCss.replace(/url['"]?fonts\/Super Bubble\.ttf['"]?/g, 'url("' + folderUrl + 'fonts/Super%20Bubble.ttf")');
+let doc = files.html || '';
+const baseUrl = window.location.href.split('#').at(0).split('?').at(0);
+const folderUrl = baseUrl.endsWith('/') ? baseUrl : baseUrl.substring(0, baseUrl.lastIndexOf('/') + 1);
+const baseTag = L + 'base href="' + folderUrl + '"' + R;
+let fixedCss = files.css || '';
+fixedCss = fixedCss.split('Acidrop Demo.ttf').join(folderUrl + 'fonts/Acidrop%20Demo.ttf').split('fonts/' + folderUrl).join(folderUrl);
+fixedCss = fixedCss.split('Super Bubble.ttf').join(folderUrl + 'fonts/Super%20Bubble.ttf').split('fonts/' + folderUrl).join(folderUrl);
+uploadedFonts.forEach(uf => {
+fixedCss = fixedCss.split('fonts/' + uf.name).join(uf.dataUrl);
+});
+uploadedImages.forEach(ui => {
+doc = doc.split('images/' + ui.name).join(ui.dataUrl);
+});
 const styleTag = L + 'style' + R + '\n' + fixedCss + '\n' + L + '/style' + R;
 const scriptTag = L + 'script' + R + '\n' + files.js + '\n' + L + '/script' + R;
 if (doc.includes(L + 'head' + R)) {
@@ -509,8 +613,11 @@ doc = doc.replace(L + 'head' + R, L + 'head' + R + '\n  ' + baseTag);
 } else {
 doc = baseTag + '\n' + doc;
 }
-doc = doc.replace(L + 'link rel="stylesheet" href="style.css"' + R, styleTag);
-doc = doc.replace(L + 'script src="script.js" defer' + R + L + '/script' + R, scriptTag);
+doc = doc.split('\n').map(line => {
+if (line.includes('style.css') && line.includes(L + 'link')) return styleTag;
+if (line.includes('script.js') && line.includes(L + 'script')) return scriptTag;
+return line;
+}).join('\n');
 return doc;
 }
 function runCode() {
@@ -544,23 +651,19 @@ const imgFolder = zip.folder('images');
 for (const imgName of galleryImages) {
 try {
 const res = await fetch('images/' + imgName);
-if (res.ok) {
-const blob = await res.blob();
-imgFolder.file(imgName, blob);
-}
+if (res.ok) imgFolder.file(imgName, await res.blob());
 } catch (e) {}
 }
+uploadedImages.forEach(ui => imgFolder.file(ui.name, ui.fileObj));
 const fontFolder = zip.folder('fonts');
 const fontFiles = new Array('Acidrop Demo.ttf', 'Super Bubble.ttf');
 for (const fontName of fontFiles) {
 try {
 const res = await fetch('fonts/' + encodeURIComponent(fontName));
-if (res.ok) {
-const blob = await res.blob();
-fontFolder.file(fontName, blob);
-}
+if (res.ok) fontFolder.file(fontName, await res.blob());
 } catch (e) {}
 }
+uploadedFonts.forEach(uf => fontFolder.file(uf.name, uf.fileObj));
 const zipBlob = await zip.generateAsync({ type: 'blob' });
 const link = document.createElement('a');
 link.href = URL.createObjectURL(zipBlob);
