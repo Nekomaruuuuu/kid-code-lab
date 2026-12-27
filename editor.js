@@ -17,30 +17,30 @@ const BUNNY_ICONS = {
   wrongCode: 'images/Wrong code.png'
 };
 
-const BUNNY_OPENERS = new Array(
+const BUNNY_OPENERS = [
   'Nu uh!',
   'Hold up, bunny!',
   'Whoopsie-daisy!'
-);
+];
 
 function pickRandomOpener() {
-  return BUNNY_OPENERS.at(Math.floor(Math.random() * BUNNY_OPENERS.length));
+  return BUNNY_OPENERS[Math.floor(Math.random() * BUNNY_OPENERS.length)];
 }
 
-const RE_BLOCK_COMMENT = new RegExp('/\\*[\\s\\S]*?\\*/', 'g');
+const RE_BLOCK_COMMENT = /\/\*[\s\S]*?\*\//g;
 const RE_HTML_COMMENT = new RegExp(L + '!--[\\s\\S]*?--' + R, 'g');
-const RE_LINE_COMMENT = new RegExp('(^|\\s)//.*$');
-const RE_ANY_COMMENT = new RegExp('(/\\*[\\s\\S]*?\\*/|' + L + '!--[\\s\\S]*?--' + R + '|(?:^|\\s)//.*$)', 'gm');
+const RE_LINE_COMMENT = /(^|\s)\/\/.*$/;
+const RE_ANY_COMMENT = new RegExp('(\\/\\*[\\s\\S]*?\\*\\/|' + L + '!--[\\s\\S]*?--' + R + '|(?:^|\\s)\\/\\/.*$)', 'gm');
 
 const files = { html: '', css: '', js: '' };
 const fileNames = { html: 'index.html', css: 'style.css', js: 'script.js' };
 let openTabs = ['html'];
 let currentFile = 'html';
 let currentStep = 0;
-let steps = new Array();
+let steps = [];
 
-const uploadedImages = new Array();
-const uploadedFonts = new Array();
+const uploadedImages = [];
+const uploadedFonts = [];
 
 const editor = document.getElementById('codeEditor');
 const lineNumbers = document.getElementById('lineNumbers');
@@ -112,11 +112,11 @@ function appendColoredLine(container, lineText, lang) {
 
   let regex;
   if (lang === 'html') {
-    regex = new RegExp('(' + L + '!--[\\s\\S]*?--' + R + '|' + L + '/?[a-zA-Z0-9!-]+|/?' + R + '|\\s[a-zA-Z-]+(?==)|"[^"]*"|\'[^\']*\')', 'g');
+    regex = new RegExp('(' + L + '!--[\\s\\S]*?--' + R + '|' + L + '\\/?[a-zA-Z0-9!-]+|\\/?' + R + '|\\s[a-zA-Z-]+(?==)|"[^"]*"|\'[^\']*\')', 'g');
   } else if (lang === 'css') {
-    regex = new RegExp('(/\\*[\\s\\S]*?\\*/|@[a-zA-Z-]+|[.#]?[a-zA-Z0-9_-]+(?=\\s*\\{)|[a-zA-Z-]+(?=\\s*:)|"[^"]*"|\'[^\']*\'|#[0-9a-fA-F]{3,8}\\b|\\b\\d+(?:\\.\\d+)?(?:px|rem|em|vw|vh|%|s|ms|deg)?\\b)', 'g');
+    regex = /(\/\*[\s\S]*?\*\/|@[a-zA-Z-]+|[.#]?[a-zA-Z0-9_-]+(?=\s*\{)|[a-zA-Z-]+(?=\s*:)|"[^"]*"|'[^']*'|#[0-9a-fA-F]{3,8}\b|\b\d+(?:\.\d+)?(?:px|rem|em|vw|vh|%|s|ms|deg)?\b)/g;
   } else {
-    regex = new RegExp('(//.*$|/\\*[\\s\\S]*?\\*/|"[^"]*"|\'[^\']*\'|`[^`]*`|\\b(?:const|let|var|function|return|if|else|for|while|new|true|false|null|undefined)\\b|\\b[a-zA-Z_$][a-zA-Z0-9_$]*(?=\\s*\\()|\\b\\d+(?:\\.\\d+)?\\b)', 'g');
+    regex = /(\/\/.*$|\/\*[\s\S]*?\*\/|"[^"]*"|'[^']*'|`[^`]*`|\b(?:const|let|var|function|return|if|else|for|while|new|true|false|null|undefined)\b|\b[a-zA-Z_$][a-zA-Z0-9_$]*(?=\s*\()|\b\d+(?:\.\d+)?\b)/g;
   }
 
   let last = 0;
@@ -125,7 +125,7 @@ function appendColoredLine(container, lineText, lang) {
     if (m.index > last) {
       container.appendChild(document.createTextNode(lineText.slice(last, m.index)));
     }
-    const tok = m.at(0);
+    const tok = m[0];
     const span = document.createElement('span');
 
     if (tok.startsWith(L + '!--') || tok.startsWith('/*') || tok.startsWith('//')) {
@@ -240,7 +240,7 @@ if (showWhereBtn) {
     const lines = editor.value.split('\n');
     let charPos = 0;
     for (let i = 0; i < targetIdx && i < lines.length; i++) {
-      charPos += lines.at(i).length + 1;
+      charPos += lines[i].length + 1;
     }
     editor.focus();
     editor.setSelectionRange(charPos, charPos);
@@ -262,13 +262,13 @@ function renderTabs() {
     tab.className = 'tab-btn' + (fileKey === currentFile ? ' active' : '');
     tab.textContent = fileNames[fileKey];
     if (fileKey !== 'html') {
-const x = document.createElement('span');
-x.textContent = ' ×';
-x.style.marginLeft = '6px';
-x.addEventListener('click', e => {
-e.stopPropagation();
+      const x = document.createElement('span');
+      x.textContent = ' ×';
+      x.style.marginLeft = '6px';
+      x.addEventListener('click', e => {
+        e.stopPropagation();
 openTabs = openTabs.filter(t => t !== fileKey);
-if (currentFile === fileKey) switchFile(openTabs.at(-1));
+if (currentFile === fileKey) switchFile(openTabs[openTabs.length - 1]);
 else renderTabs();
 });
 tab.appendChild(x);
@@ -323,7 +323,7 @@ while ((match = RE_ANY_COMMENT.exec(codeStr)) !== null) {
 if (match.index > lastIndex) {
 container.appendChild(document.createTextNode(codeStr.slice(lastIndex, match.index)));
 }
-const commentText = match.at(0);
+const commentText = match[0];
 const span = document.createElement('span');
 span.className = commentText.includes('TRY CHANGING') ? 'tut-comment-edit' : 'tut-comment';
 span.textContent = commentText;
@@ -336,7 +336,7 @@ container.appendChild(document.createTextNode(codeStr.slice(lastIndex)));
 }
 function renderStep() {
 if (!steps.length) return;
-const s = steps.at(currentStep);
+const s = steps[currentStep];
 instructionBody.innerHTML = '';
 const h3 = document.createElement('h3');
 h3.textContent = s.title;
@@ -481,7 +481,7 @@ const dot = document.createElement('div');
 dot.className = 'confetti-piece';
 dot.style.left = originX + 'px';
 dot.style.top = originY + 'px';
-dot.style.backgroundColor = colors.at(i % colors.length);
+dot.style.backgroundColor = colors[i % colors.length];
 const angle = (Math.random() * Math.PI) + Math.PI;
 const dist = 60 + Math.random() * 110;
 dot.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
@@ -568,12 +568,12 @@ hideBuddyPopup();
 function lineMatchesCreatively(studentLines, normReq) {
 if (studentLines.includes(normReq)) return true;
 if (normReq.includes(':') && normReq.endsWith(';')) {
-const propName = normReq.split(':').at(0).trim() + ':';
+const propName = normReq.split(':')[0].trim() + ':';
 if (studentLines.some(sl => sl.startsWith(propName) && sl.endsWith(';'))) return true;
 }
 if (normReq.startsWith(L) && normReq.endsWith(R)) {
-const openTagFull = normReq.split(R).at(0) + R;
-const tagPrefix = normReq.split(R).at(0).split(' ').at(0);
+const openTagFull = normReq.split(R)[0] + R;
+const tagPrefix = normReq.split(R)[0].split(' ')[0];
 if (openTagFull.length > 2 && studentLines.some(sl => sl.startsWith(openTagFull))) return true;
 if (tagPrefix.length > 1 && studentLines.some(sl => sl.startsWith(tagPrefix + ' ') || sl.startsWith(tagPrefix + R))) return true;
 }
@@ -600,7 +600,7 @@ return bestScore > 0 ? bestIdx : -1;
 function validateCurrentStep() {
 if (!steps.length) return true;
 for (let stepIdx = 0; stepIdx <= currentStep; stepIdx++) {
-const s = steps.at(stepIdx);
+const s = steps[stepIdx];
 const targetKey = getTargetFileForStep(s);
 const targetName = fileNames[targetKey];
 const studentCode = files[targetKey] || '';
@@ -613,19 +613,19 @@ if (studentLines.length === 0) {
 const otherFileWithCode = Object.keys(files).find(k => k !== targetKey && (files[k] || '').trim().length > 0 && currentFile === k);
 if (otherFileWithCode) {
 const wrongLines = (files[otherFileWithCode] || '').split('\n');
-const misplacedIdx = wrongLines.findIndex(wl => normalizeLine(wl) === normalizeLine(requiredLines.at(0)));
+const misplacedIdx = wrongLines.findIndex(wl => normalizeLine(wl) === normalizeLine(requiredLines[0]));
 const msg = 'It looks like you typed Step ' + (stepIdx + 1) + ' inside ' + fileNames[otherFileWithCode] + ', but it belongs in ' + targetName + '!';
 showStepHint('Wrong File Tab!', msg, '');
 showBuddyPopup(opener + ' Wrong File!', msg, otherFileWithCode, Math.max(0, misplacedIdx), BUNNY_ICONS.ohNoes);
 } else {
 const msg = 'Your ' + targetName + ' file is still blank! Type the code from Step ' + (stepIdx + 1) + ' first.';
-showStepHint('Nothing Typed Yet in ' + targetName, msg, requiredLines.at(0));
+showStepHint('Nothing Typed Yet in ' + targetName, msg, requiredLines[0]);
 showBuddyPopup(opener + ' Empty File!', msg, targetKey, 0, BUNNY_ICONS.forgotCode);
 }
 return false;
 }
 for (let i = 0; i < requiredLines.length; i++) {
-const rawReq = requiredLines.at(i);
+const rawReq = requiredLines[i];
 const normReq = normalizeLine(rawReq);
 if (!lineMatchesCreatively(studentLines, normReq)) {
 const nearRawIndex = findBestMatchingLine(rawLines, normReq);
@@ -700,11 +700,11 @@ fetch('steps.txt')
 steps = parseStepsText(txt);
 renderStep();
 });
-const galleryImages = new Array(
+const galleryImages = [
 'logo.png', 'hero-floating-1.png', 'hero-floating-2.png',
 'hero-floating-3.png', 'hero-floating-4.png', 'plain-clicker.png',
 'cat-paw-clicker.png', 'name-clicker.png', 'detail-1.png', 'detail-2.png'
-);
+];
 const galleryGrid = document.getElementById('galleryGrid');
 function renderGallery() {
 galleryGrid.innerHTML = '';
@@ -732,10 +732,10 @@ galleryGrid.appendChild(card);
 });
 }
 renderGallery();
-const customFonts = new Array(
+const customFonts = [
 { name: 'Acidrop Demo', path: 'fonts/Acidrop Demo.ttf', family: 'StudioAcidrop' },
 { name: 'Super Bubble', path: 'fonts/Super Bubble.ttf', family: 'StudioSuperBubble' }
-);
+];
 const fontGrid = document.getElementById('fontGrid');
 function renderFonts() {
 if (!fontGrid) return;
@@ -773,7 +773,7 @@ renderFonts();
 const uploadImageInput = document.getElementById('uploadImageInput');
 if (uploadImageInput) {
 uploadImageInput.addEventListener('change', e => {
-const file = e.target.files.at(0);
+const file = e.target.files[0];
 if (!file) return;
 const reader = new FileReader();
 reader.onload = ev => {
@@ -787,7 +787,7 @@ reader.readAsDataURL(file);
 const uploadFontInput = document.getElementById('uploadFontInput');
 if (uploadFontInput) {
 uploadFontInput.addEventListener('change', e => {
-const file = e.target.files.at(0);
+const file = e.target.files[0];
 if (!file) return;
 const reader = new FileReader();
 reader.onload = async ev => {
@@ -806,7 +806,7 @@ function checkStudentCode() {
 const html = files.html || '';
 const css = files.css || '';
 const js = files.js || '';
-const warnings = new Array();
+const warnings = [];
 if (css.includes(L + 'div') || css.includes(L + 'section') || css.includes(L + 'header')) {
 warnings.push('Oops! It looks like HTML tags (' + L + 'div' + R + ') were typed inside style.css. Move HTML tags into the index.html tab!');
 }
@@ -852,7 +852,7 @@ const badge = document.createElement('span');
 badge.className = 'coach-badge';
 badge.textContent = 'WARNING';
 const msg = document.createElement('div');
-msg.textContent = warnings.at(0);
+msg.textContent = warnings[0];
 banner.appendChild(mascot);
 banner.appendChild(badge);
 banner.appendChild(msg);
@@ -865,7 +865,7 @@ return true;
 }
 function buildFullHTML() {
 let doc = files.html || '';
-const baseUrl = window.location.href.split('#').at(0).split('?').at(0);
+const baseUrl = window.location.href.split('#')[0].split('?')[0];
 const folderUrl = baseUrl.endsWith('/') ? baseUrl : baseUrl.substring(0, baseUrl.lastIndexOf('/') + 1);
 const baseTag = L + 'base href="' + folderUrl + '"' + R;
 let fixedCss = files.css || '';
@@ -927,7 +927,7 @@ if (res.ok) imgFolder.file(imgName, await res.blob());
 }
 uploadedImages.forEach(ui => imgFolder.file(ui.name, ui.fileObj));
 const fontFolder = zip.folder('fonts');
-const fontFiles = new Array('Acidrop Demo.ttf', 'Super Bubble.ttf');
+const fontFiles = ['Acidrop Demo.ttf', 'Super Bubble.ttf'];
 for (const fontName of fontFiles) {
 try {
 const res = await fetch('fonts/' + encodeURIComponent(fontName));
