@@ -13,11 +13,22 @@ const uploadedFonts = new Array();
 
 const editor = document.getElementById('codeEditor');
 const lineNumbers = document.getElementById('lineNumbers');
-const errorBackdrop = document.getElementById('errorBackdrop');
+let errorBackdrop = document.getElementById('errorBackdrop');
 const preview = document.getElementById('livePreview');
 const workspace = document.getElementById('workspace');
 const editorTabsContainer = document.getElementById('editorTabs');
 const fileItems = document.querySelectorAll('.file-item');
+
+if (!errorBackdrop && editor && editor.parentElement) {
+  const stack = document.createElement('div');
+  stack.className = 'editor-stack';
+  editor.parentElement.insertBefore(stack, editor);
+  errorBackdrop = document.createElement('div');
+  errorBackdrop.id = 'errorBackdrop';
+  errorBackdrop.className = 'error-backdrop';
+  stack.appendChild(errorBackdrop);
+  stack.appendChild(editor);
+}
 
 let highlightedLine = -1;
 
@@ -276,23 +287,21 @@ function triggerStepCelebration(completedStepNum, totalSteps) {
     dot.style.setProperty('--dy', (Math.sin(angle) * dist + 40) + 'px');
     document.body.appendChild(dot);
     setTimeout(() => dot.remove(), 1000);
-  }
-
-  let toast = document.getElementById('celebrateToast');
-  if (!toast) {
-    toast = document.createElement('div');
-    toast.id = 'celebrateToast';
-    toast.className = 'celebrate-toast';
-    document.body.appendChild(toast);
-  }
-  toast.textContent = completedStepNum === totalSteps
-    ? '🎉 Amazing! All ' + totalSteps + ' steps complete!'
-    : '✨ Step ' + completedStepNum + ' complete! Keep going!';
-  toast.classList.add('show');
-  clearTimeout(toast._timer);
+}
+let toast = document.getElementById('celebrateToast');
+if (!toast) {
+toast = document.createElement('div');
+toast.id = 'celebrateToast';
+toast.className = 'celebrate-toast';
+document.body.appendChild(toast);
+}
+toast.textContent = completedStepNum === totalSteps
+? '🎉 Amazing! All ' + totalSteps + ' steps complete!'
+: '✨ Step ' + completedStepNum + ' complete! Keep going!';
+toast.classList.add('show');
+clearTimeout(toast._timer);
 toast._timer = setTimeout(() => toast.classList.remove('show'), 2200);
 }
-
 function normalizeLine(str) {
   return stripCommentsForCopy(str).replace(/\s+/g, ' ').replace(/'/g, '"').trim();
 }
