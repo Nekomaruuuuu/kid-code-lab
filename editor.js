@@ -1,6 +1,27 @@
 const L = String.fromCharCode(60);
 const R = String.fromCharCode(62);
 
+const BUNNY_ICONS = {
+  amazing: 'images/Amazing.png',
+  changeMedia: 'images/Change(for image, colour and ect).png',
+  editText: 'images/Edit me (for text) .png',
+  forgotCode: 'images/Forgot Code.png',
+  goodJob11to20: 'images/Good Job (after finish step 11 until 20).png',
+  goodJob1to10: 'images/Good Job after finish step ( 1 until 10).png',
+  ohNoes: 'images/Oh Noes.png',
+  popupHint: 'images/Popup Hint .png',
+  stepComplete: 'images/Step complete.png',
+  stopSpam: 'images/Stop spam Clicking.png',
+  tips: 'images/Tips.png',
+  warning: 'images/Warning.png',
+  wrongCode: 'images/Wrong code.png'
+};
+
+const RE_BLOCK_COMMENT = new RegExp('/\\*[\\s\\S]*?\\*/', 'g');
+const RE_HTML_COMMENT = new RegExp(L + '!--[\\s\\S]*?--' + R, 'g');
+const RE_LINE_COMMENT = new RegExp('(^|\\s)//.*$');
+const RE_ANY_COMMENT = new RegExp('(/\\*[\\s\\S]*?\\*/|' + L + '!--[\\s\\S]*?--' + R + '|(?:^|\\s)//.*$)', 'gm');
+
 const files = { html: '', css: '', js: '' };
 const fileNames = { html: 'index.html', css: 'style.css', js: 'script.js' };
 let openTabs = ['html'];
@@ -17,6 +38,8 @@ let errorBackdrop = document.getElementById('errorBackdrop');
 const preview = document.getElementById('livePreview');
 const previewStage = document.getElementById('previewStage');
 const buddyPopup = document.getElementById('buddyPopup');
+const buddyAvatar = document.getElementById('buddyAvatar');
+let buddyImg = document.getElementById('buddyImg');
 const buddyTitle = document.getElementById('buddyTitle');
 const buddyMsg = document.getElementById('buddyMsg');
 const showWhereBtn = document.getElementById('showWhereBtn');
@@ -24,6 +47,15 @@ const buddyCloseBtn = document.getElementById('buddyCloseBtn');
 const workspace = document.getElementById('workspace');
 const editorTabsContainer = document.getElementById('editorTabs');
 const fileItems = document.querySelectorAll('.file-item');
+
+if (!buddyImg && buddyAvatar) {
+  buddyAvatar.innerHTML = '';
+  buddyImg = document.createElement('img');
+  buddyImg.id = 'buddyImg';
+  buddyImg.alt = 'Code Buddy';
+  buddyImg.src = encodeURI(BUNNY_ICONS.ohNoes);
+  buddyAvatar.appendChild(buddyImg);
+}
 
 if (!errorBackdrop && editor && editor.parentElement) {
   const stack = document.createElement('div');
@@ -36,8 +68,17 @@ if (!errorBackdrop && editor && editor.parentElement) {
   stack.appendChild(editor);
 }
 
+let highlightLayer = document.getElementById('highlightLayer');
+if (!highlightLayer && editor && editor.parentElement) {
+  highlightLayer = document.createElement('div');
+  highlightLayer.id = 'highlightLayer';
+  highlightLayer.className = 'highlight-layer';
+  editor.parentElement.insertBefore(highlightLayer, editor.parentElement.firstChild);
+}
+
 let highlightedLine = -1;
 let pendingErrorTarget = { fileKey: 'html', lineIndex: -1 };
+let errorClickStreak = 0;
 
 document.querySelectorAll('.rail-btn[data-panel]').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -61,11 +102,11 @@ function appendColoredLine(container, lineText, lang) {
 
   let regex;
   if (lang === 'html') {
-    regex = /(<!--[\s\S]*?-->|<\/?[a-zA-Z0-9!-]+|\/?>|\s[a-zA-Z-]+(?==)|"[^"]*"|'[^']*')/g;
+    regex = new RegExp('(' + L + '!--[\\s\\S]*?--' + R + '|' + L + '/?[a-zA-Z0-9!-]+|/?' + R + '|\\s[a-zA-Z-]+(?==)|"[^"]*"|\'[^\']*\')', 'g');
   } else if (lang === 'css') {
-    regex = /(\/\*[\s\S]*?\*\/|@[a-zA-Z-]+|[.#]?[a-zA-Z0-9_-]+(?=\s*\{)|[a-zA-Z-]+(?=\s*:)|"[^"]*"|'[^']*'|#[0-9a-fA-F]{3,8}\b|\b\d+(?:\.\d+)?(?:px|rem|em|vw|vh|%|s|ms|deg)?\b)/g;
+    regex = new RegExp('(/\\*[\\s\\S]*?\\*/|@[a-zA-Z-]+|[.#]?[a-zA-Z0-9_-]+(?=\\s*\\{)|[a-zA-Z-]+(?=\\s*:)|"[^"]*"|\'[^\']*\'|#[0-9a-fA-F]{3,8}\\b|\\b\\d+(?:\\.\\d+)?(?:px|rem|em|vw|vh|%|s|ms|deg)?\\b)', 'g');
   } else {
-    regex = /(\/\/.*$|\/\*[\s\S]*?\*\/|"[^"]*"|'[^']*'|`[^`]*`|\b(?:const|let|var|function|return|if|else|for|while|new|true|false|null|undefined)\b|\b[a-zA-Z_$][a-zA-Z0-9_$]*(?=\s*\()|\b\d+(?:\.\d+)?\b)/g;
+    regex = new RegExp('(//.*$|/\\*[\\s\\S]*?\\*/|"[^"]*"|\'[^\']*\'|`[^`]*`|\\b(?:const|let|var|function|return|if|else|for|while|new|true|false|null|undefined)\\b|\\b[a-zA-Z_$][a-zA-Z0-9_$]*(?=\\s*\\()|\\b\\d+(?:\\.\\d+)?\\b)', 'g');
   }
 
   let last = 0;
@@ -77,7 +118,7 @@ function appendColoredLine(container, lineText, lang) {
     const tok = m.at(0);
     const span = document.createElement('span');
 
-    if (tok.startsWith('<!--') || tok.startsWith('/*') || tok.startsWith('//')) {
+    if (tok.startsWith(L + '!--') || tok.startsWith('/*') || tok.startsWith('//')) {
       span.className = 'tok-com';
     } else if (tok.startsWith('"') || tok.startsWith("'") || tok.startsWith('`')) {
       span.className = 'tok-str';
@@ -107,12 +148,22 @@ function appendColoredLine(container, lineText, lang) {
 }
 
 function renderErrorBackdrop() {
-  if (!errorBackdrop) return;
   const lines = editor.value.split('\n');
+
+  if (highlightLayer) {
+    highlightLayer.innerHTML = '';
+    lines.forEach((_, idx) => {
+      const bar = document.createElement('div');
+      bar.className = 'highlight-row' + (idx === highlightedLine ? ' is-error' : '');
+      highlightLayer.appendChild(bar);
+    });
+    highlightLayer.scrollTop = editor.scrollTop;
+  }
+
+  if (!errorBackdrop) return;
   errorBackdrop.innerHTML = '';
-  lines.forEach((lineText, idx) => {
+  lines.forEach(lineText => {
     const row = document.createElement('div');
-    if (idx === highlightedLine) row.className = 'error-line-mark';
     appendColoredLine(row, lineText, currentFile);
     errorBackdrop.appendChild(row);
   });
@@ -136,9 +187,10 @@ function highlightErrorLine(zeroBasedIndex) {
   highlightedLine = zeroBasedIndex;
   updateLineNumbers();
   if (zeroBasedIndex >= 0) {
-    const lineHeight = 22.3;
+    const lineHeight = 22;
     editor.scrollTop = Math.max(0, (zeroBasedIndex - 3) * lineHeight);
     lineNumbers.scrollTop = editor.scrollTop;
+    if (highlightLayer) highlightLayer.scrollTop = editor.scrollTop;
     if (errorBackdrop) errorBackdrop.scrollTop = editor.scrollTop;
   }
 }
@@ -148,10 +200,22 @@ function hideBuddyPopup() {
   if (buddyPopup) buddyPopup.classList.remove('show');
 }
 
-function showBuddyPopup(titleText, messageText, targetFileKey, targetLineIndex) {
+function showBuddyPopup(titleText, messageText, targetFileKey, targetLineIndex, bunnySrc) {
+  errorClickStreak++;
+  let finalIcon = bunnySrc || BUNNY_ICONS.ohNoes;
+  let finalTitle = titleText;
+  let finalMsg = messageText;
+
+  if (errorClickStreak >= 3) {
+    finalIcon = BUNNY_ICONS.stopSpam;
+    finalTitle = 'Whoa, slow down! Fix the code first!';
+    finalMsg = 'Click "Show me where" to highlight the line in your editor, fix it, and then try again!';
+  }
+
   pendingErrorTarget = { fileKey: targetFileKey, lineIndex: targetLineIndex };
-  if (buddyTitle) buddyTitle.textContent = titleText;
-  if (buddyMsg) buddyMsg.textContent = messageText;
+  if (buddyImg) buddyImg.src = encodeURI(finalIcon);
+  if (buddyTitle) buddyTitle.textContent = finalTitle;
+  if (buddyMsg) buddyMsg.textContent = finalMsg;
   if (previewStage) previewStage.classList.add('dimmed');
   if (buddyPopup) buddyPopup.classList.add('show');
 }
@@ -194,85 +258,78 @@ function renderTabs() {
       x.addEventListener('click', e => {
         e.stopPropagation();
         openTabs = openTabs.filter(t => t !== fileKey);
-        if (currentFile === fileKey) switchFile(openTabs.at(-1));
-        else renderTabs();
-      });
-      tab.appendChild(x);
-    }
-    tab.addEventListener('click', () => switchFile(fileKey));
-    editorTabsContainer.appendChild(tab);
-  });
+if (currentFile === fileKey) switchFile(openTabs.at(-1));
+else renderTabs();
+});
+tab.appendChild(x);
 }
-
+tab.addEventListener('click', () => switchFile(fileKey));
+editorTabsContainer.appendChild(tab);
+});
+}
 function switchFile(fileKey) {
-  if (!openTabs.includes(fileKey)) openTabs.push(fileKey);
-  currentFile = fileKey;
-  highlightedLine = -1;
-  fileItems.forEach(el => el.classList.toggle('active', el.dataset.file === fileKey));
-  editor.value = files[currentFile];
-  updateLineNumbers();
-  renderTabs();
+if (!openTabs.includes(fileKey)) openTabs.push(fileKey);
+currentFile = fileKey;
+highlightedLine = -1;
+fileItems.forEach(el => el.classList.toggle('active', el.dataset.file === fileKey));
+editor.value = files[currentFile];
+updateLineNumbers();
+renderTabs();
 }
-
 switchFile('html');
 editor.addEventListener('input', () => {
-  files[currentFile] = editor.value;
-  highlightedLine = -1;
-  hideBuddyPopup();
-  updateLineNumbers();
+files[currentFile] = editor.value;
+highlightedLine = -1;
+errorClickStreak = 0;
+hideBuddyPopup();
+updateLineNumbers();
 });
 editor.addEventListener('scroll', () => {
-  lineNumbers.scrollTop = editor.scrollTop;
-  if (errorBackdrop) {
-    errorBackdrop.scrollTop = editor.scrollTop;
-    errorBackdrop.scrollLeft = editor.scrollLeft;
-  }
+lineNumbers.scrollTop = editor.scrollTop;
+if (highlightLayer) highlightLayer.scrollTop = editor.scrollTop;
+if (errorBackdrop) {
+errorBackdrop.scrollTop = editor.scrollTop;
+errorBackdrop.scrollLeft = editor.scrollLeft;
+}
 });
 fileItems.forEach(item => item.addEventListener('click', () => switchFile(item.dataset.file)));
-
 const instructionBody = document.getElementById('instructionBody');
 const stepCounter = document.getElementById('stepCounter');
 const prevStepBtn = document.getElementById('prevStepBtn');
 const nextStepBtn = document.getElementById('nextStepBtn');
-
 function stripCommentsForCopy(codeStr) {
-  return codeStr
-    .replace(/\/\*[\s\S]*?\*\//g, '')
-    .replace(/<!--[\s\S]*?-->/g, '')
-    .split('\n')
-    .map(line => line.replace(/(^|\s)\/\/.*$/, '').replace(/\s+$/, ''))
-    .join('\n');
+return codeStr
+.replace(RE_BLOCK_COMMENT, '')
+.replace(RE_HTML_COMMENT, '')
+.split('\n')
+.map(line => line.replace(RE_LINE_COMMENT, '').replace(/\s+$/, ''))
+.join('\n');
 }
-
 function appendHighlightedCode(container, codeStr) {
-  const tokenRegex = /(\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->|(?:^|\s)\/\/.*$)/gm;
-  let lastIndex = 0;
-  let match;
-
-  while ((match = tokenRegex.exec(codeStr)) !== null) {
-    if (match.index > lastIndex) {
-      container.appendChild(document.createTextNode(codeStr.slice(lastIndex, match.index)));
-    }
-    const commentText = match.at(0);
-    const span = document.createElement('span');
-    span.className = commentText.includes('TRY CHANGING') ? 'tut-comment-edit' : 'tut-comment';
-    span.textContent = commentText;
-    container.appendChild(span);
-    lastIndex = tokenRegex.lastIndex;
-  }
-
-  if (lastIndex < codeStr.length) {
-    container.appendChild(document.createTextNode(codeStr.slice(lastIndex)));
-  }
+RE_ANY_COMMENT.lastIndex = 0;
+let lastIndex = 0;
+let match;
+while ((match = RE_ANY_COMMENT.exec(codeStr)) !== null) {
+if (match.index > lastIndex) {
+container.appendChild(document.createTextNode(codeStr.slice(lastIndex, match.index)));
 }
-
+const commentText = match.at(0);
+const span = document.createElement('span');
+span.className = commentText.includes('TRY CHANGING') ? 'tut-comment-edit' : 'tut-comment';
+span.textContent = commentText;
+container.appendChild(span);
+lastIndex = RE_ANY_COMMENT.lastIndex;
+}
+if (lastIndex < codeStr.length) {
+container.appendChild(document.createTextNode(codeStr.slice(lastIndex)));
+}
+}
 function renderStep() {
-  if (!steps.length) return;
-  const s = steps.at(currentStep);
-  instructionBody.innerHTML = '';
-
-  const h3 = document.createElement('h3');
-  h3.textContent = s.title;
+if (!steps.length) return;
+const s = steps.at(currentStep);
+instructionBody.innerHTML = '';
+const h3 = document.createElement('h3');
+h3.textContent = s.title;
 instructionBody.appendChild(h3);
 const p = document.createElement('p');
 p.textContent = s.desc;
@@ -319,18 +376,39 @@ instructionBody.appendChild(ul);
 if (s.challenge) {
 const ch = document.createElement('div');
 ch.className = 'challenge-box';
+const row = document.createElement('div');
+row.className = 'card-mascot-row';
+const icon = document.createElement('img');
+icon.className = 'card-mascot-img';
+const isMediaOrColor = /color|colour|hex|image|logo|font|pic|gradient|background/i.test(s.challenge);
+icon.src = encodeURI(isMediaOrColor ? BUNNY_ICONS.changeMedia : BUNNY_ICONS.editText);
+icon.alt = 'Creative Challenge Bunny';
+const textCol = document.createElement('div');
 const chTitle = document.createElement('div');
 chTitle.className = 'challenge-title';
-chTitle.textContent = '🎨 Creative Challenge (Try Changing It!)';
+chTitle.textContent = 'Creative Challenge (Try Changing It!)';
 const chBody = document.createElement('div');
 chBody.textContent = s.challenge;
-ch.appendChild(chTitle);
-ch.appendChild(chBody);
+textCol.appendChild(chTitle);
+textCol.appendChild(chBody);
+row.appendChild(icon);
+row.appendChild(textCol);
+ch.appendChild(row);
 instructionBody.appendChild(ch);
 }
 const tip = document.createElement('div');
 tip.className = 'tip-box';
-tip.textContent = 'Tip: ' + s.tip;
+const tipRow = document.createElement('div');
+tipRow.className = 'card-mascot-row';
+const tipIcon = document.createElement('img');
+tipIcon.className = 'card-mascot-img';
+tipIcon.src = encodeURI(BUNNY_ICONS.tips);
+tipIcon.alt = 'Tip Bunny';
+const tipText = document.createElement('div');
+tipText.textContent = 'Tip: ' + s.tip;
+tipRow.appendChild(tipIcon);
+tipRow.appendChild(tipText);
+tip.appendChild(tipRow);
 instructionBody.appendChild(tip);
 const stepHint = document.createElement('div');
 stepHint.id = 'stepHintBox';
@@ -408,12 +486,30 @@ toast.id = 'celebrateToast';
 toast.className = 'celebrate-toast';
 document.body.appendChild(toast);
 }
-toast.textContent = completedStepNum === totalSteps
-? '🎉 Amazing! All ' + totalSteps + ' steps complete!'
-: '✨ Step ' + completedStepNum + ' complete! Keep going!';
+let bunnySrc = BUNNY_ICONS.stepComplete;
+let toastText = 'Step ' + completedStepNum + ' complete! Keep going!';
+if (completedStepNum === totalSteps) {
+bunnySrc = BUNNY_ICONS.amazing;
+toastText = 'Amazing! All ' + totalSteps + ' steps complete!';
+} else if (completedStepNum <= 10) {
+bunnySrc = BUNNY_ICONS.goodJob1to10;
+toastText = 'Good job! Step ' + completedStepNum + ' complete!';
+} else if (completedStepNum <= 20) {
+bunnySrc = BUNNY_ICONS.goodJob11to20;
+toastText = 'Awesome work! Step ' + completedStepNum + ' complete!';
+}
+toast.innerHTML = '';
+const img = document.createElement('img');
+img.className = 'toast-mascot';
+img.src = encodeURI(bunnySrc);
+img.alt = 'Celebration Bunny';
+const span = document.createElement('span');
+span.textContent = toastText;
+toast.appendChild(img);
+toast.appendChild(span);
 toast.classList.add('show');
 clearTimeout(toast._timer);
-toast._timer = setTimeout(() => toast.classList.remove('show'), 2200);
+toast._timer = setTimeout(() => toast.classList.remove('show'), 2400);
 }
 function normalizeLine(str) {
 return stripCommentsForCopy(str).replace(/\s+/g, ' ').replace(/'/g, '"').trim();
@@ -427,24 +523,35 @@ function showStepHint(titleText, reasonText, codeLineText) {
 const box = document.getElementById('stepHintBox');
 if (!box) return;
 box.innerHTML = '';
+const row = document.createElement('div');
+row.className = 'card-mascot-row';
+const icon = document.createElement('img');
+icon.className = 'card-mascot-img';
+icon.src = encodeURI(BUNNY_ICONS.popupHint);
+icon.alt = 'Hint Bunny';
+const textCol = document.createElement('div');
 const t = document.createElement('div');
 t.className = 'step-hint-title';
-t.textContent = '⚠️ ' + titleText;
-box.appendChild(t);
+t.textContent = titleText;
+textCol.appendChild(t);
 const r = document.createElement('div');
 r.textContent = reasonText;
-box.appendChild(r);
+textCol.appendChild(r);
 if (codeLineText) {
 const c = document.createElement('code');
 c.className = 'step-hint-line';
 c.textContent = codeLineText;
-box.appendChild(c);
+textCol.appendChild(c);
 }
+row.appendChild(icon);
+row.appendChild(textCol);
+box.appendChild(row);
 box.classList.add('show');
 }
 function clearStepHint() {
 const box = document.getElementById('stepHintBox');
 if (box) box.classList.remove('show');
+errorClickStreak = 0;
 highlightErrorLine(-1);
 hideBuddyPopup();
 }
@@ -455,8 +562,10 @@ const propName = normReq.split(':').at(0).trim() + ':';
 if (studentLines.some(sl => sl.startsWith(propName) && sl.endsWith(';'))) return true;
 }
 if (normReq.startsWith(L) && normReq.endsWith(R)) {
-const tagPrefix = normReq.split('>').at(0).split(' ').at(0);
-if (tagPrefix.length > 1 && studentLines.some(sl => sl.startsWith(tagPrefix))) return true;
+const openTagFull = normReq.split(R).at(0) + R;
+const tagPrefix = normReq.split(R).at(0).split(' ').at(0);
+if (openTagFull.length > 2 && studentLines.some(sl => sl.startsWith(openTagFull))) return true;
+if (tagPrefix.length > 1 && studentLines.some(sl => sl.startsWith(tagPrefix + ' ') || sl.startsWith(tagPrefix + R))) return true;
 }
 return false;
 }
@@ -464,7 +573,8 @@ function findBestMatchingLine(rawLines, normReq) {
 const words = normReq.replace(/[<>{}();:="']/g, ' ').split(/\s+/).filter(w => w.length > 2);
 let bestIdx = -1;
 let bestScore = 0;
-rawLines.forEach((rl, idx) => {
+rawLines.
+forEach((rl, idx) => {
 const normStudent = normalizeLine(rl);
 if (!normStudent) return;
 let score = 0;
@@ -496,11 +606,11 @@ const wrongLines = (files[otherFileWithCode] || '').split('\n');
 const misplacedIdx = wrongLines.findIndex(wl => normalizeLine(wl) === normalizeLine(requiredLines.at(0)));
 const msg = 'It looks like you typed Step ' + (stepIdx + 1) + ' inside ' + fileNames[otherFileWithCode] + ', but it belongs in ' + targetName + '!';
 showStepHint('Wrong File Tab!', msg, '');
-showBuddyPopup('Oh noes! Wrong File!', msg, otherFileWithCode, Math.max(0, misplacedIdx));
+showBuddyPopup('Oh noes! Wrong File!', msg, otherFileWithCode, Math.max(0, misplacedIdx), BUNNY_ICONS.ohNoes);
 } else {
 const msg = 'Your ' + targetName + ' file is still blank! Type the code from Step ' + (stepIdx + 1) + ' first.';
 showStepHint('Nothing Typed Yet in ' + targetName, msg, requiredLines.at(0));
-showBuddyPopup('Oh noes! Empty File!', msg, targetKey, 0);
+showBuddyPopup('Forgot to type code?', msg, targetKey, 0, BUNNY_ICONS.forgotCode);
 }
 return false;
 }
@@ -512,12 +622,12 @@ const nearRawIndex = findBestMatchingLine(rawLines, normReq);
 if (nearRawIndex > -1) {
 const msg = 'Line ' + (nearRawIndex + 1) + ' in ' + targetName + ' has a typo or missing symbol!';
 showStepHint('Check Line ' + (nearRawIndex + 1) + ' in ' + targetName, msg, 'Expected: ' + rawReq);
-showBuddyPopup('Oh noes! Check Line ' + (nearRawIndex + 1), msg, targetKey, nearRawIndex);
+showBuddyPopup('Oh noes! Check Line ' + (nearRawIndex + 1), msg, targetKey, nearRawIndex, BUNNY_ICONS.wrongCode);
 } else {
 const lastIdx = Math.max(0, rawLines.length - 1);
 const msg = 'Part #' + (i + 1) + ' from Step ' + (stepIdx + 1) + ' is missing in ' + targetName + '!';
 showStepHint('Missing Code in ' + targetName, msg, rawReq);
-showBuddyPopup('Oh noes! Missing Code!', msg, targetKey, lastIdx);
+showBuddyPopup('Oh noes! Missing Code!', msg, targetKey, lastIdx, BUNNY_ICONS.forgotCode);
 }
 return false;
 }
@@ -724,11 +834,16 @@ outputPane.insertBefore(banner, paneTab.nextSibling);
 }
 if (warnings.length > 0) {
 banner.innerHTML = '';
+const mascot = document.createElement('img');
+mascot.className = 'coach-mascot';
+mascot.src = encodeURI(BUNNY_ICONS.warning);
+mascot.alt = 'Warning Bunny';
 const badge = document.createElement('span');
 badge.className = 'coach-badge';
-badge.textContent = 'CODE COACH';
+badge.textContent = 'WARNING';
 const msg = document.createElement('div');
 msg.textContent = warnings.at(0);
+banner.appendChild(mascot);
 banner.appendChild(badge);
 banner.appendChild(msg);
 banner.classList.add('show');
