@@ -96,6 +96,7 @@
       <div class="code-wrap">
         <div class="line-numbers" id="lineNumbers">1</div>
         <div class="editor-stack">
+          <div class="highlight-layer" id="highlightLayer"></div>
           <div class="error-backdrop" id="errorBackdrop"></div>
           <textarea id="codeEditor" spellcheck="false"></textarea>
         </div>
@@ -107,9 +108,9 @@
       <div class="preview-stage" id="previewStage">
         <iframe id="livePreview" title="Live Output"></iframe>
         <div class="buddy-popup" id="buddyPopup">
-          <div class="buddy-avatar" id="buddyAvatar">👾</div>
+          <div class="buddy-avatar" id="buddyAvatar"><img id="buddyImg" src="images/Oh%20Noes.png" alt="Code Buddy"></div>
           <div class="buddy-content">
-            <div class="buddy-title" id="buddyTitle">Oops! Let's check your code</div>
+            <div class="buddy-title" id="buddyTitle">Oh noes! Let's check your code</div>
             <div class="buddy-msg" id="buddyMsg">Something looks slightly off.</div>
             <div class="buddy-actions">
               <button type="button" class="show-where-btn" id="showWhereBtn">Show me where</button>
