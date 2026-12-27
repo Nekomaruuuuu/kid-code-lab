@@ -13,10 +13,13 @@ const uploadedFonts = new Array();
 
 const editor = document.getElementById('codeEditor');
 const lineNumbers = document.getElementById('lineNumbers');
+const errorBackdrop = document.getElementById('errorBackdrop');
 const preview = document.getElementById('livePreview');
 const workspace = document.getElementById('workspace');
 const editorTabsContainer = document.getElementById('editorTabs');
 const fileItems = document.querySelectorAll('.file-item');
+
+let highlightedLine = -1;
 
 document.querySelectorAll('.rail-btn[data-panel]').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -32,11 +35,35 @@ document.getElementById('collapseBtn').addEventListener('click', () => {
   workspace.classList.toggle('collapsed');
 });
 
+function renderErrorBackdrop() {
+  if (!errorBackdrop) return;
+  const lines = editor.value.split('\n');
+  errorBackdrop.innerHTML = '';
+  lines.forEach((lineText, idx) => {
+    const row = document.createElement('div');
+    if (idx === highlightedLine) row.className = 'error-line-mark';
+    row.textContent = lineText.length ? lineText : ' ';
+    errorBackdrop.appendChild(row);
+  });
+  errorBackdrop.scrollTop = editor.scrollTop;
+}
+
+function highlightErrorLine(zeroBasedIndex) {
+  highlightedLine = zeroBasedIndex;
+  renderErrorBackdrop();
+  if (zeroBasedIndex >= 0) {
+    const lineHeight = 22.3;
+    editor.scrollTop = Math.max(0, (zeroBasedIndex - 3) * lineHeight);
+    if (errorBackdrop) errorBackdrop.scrollTop = editor.scrollTop;
+  }
+}
+
 function updateLineNumbers() {
   const count = editor.value.split('\n').length;
   let text = '';
   for (let i = 1; i <= count; i++) text += i + '\n';
   lineNumbers.textContent = text;
+  renderErrorBackdrop();
 }
 
 function renderTabs() {
@@ -65,6 +92,7 @@ function renderTabs() {
 function switchFile(fileKey) {
   if (!openTabs.includes(fileKey)) openTabs.push(fileKey);
   currentFile = fileKey;
+  highlightedLine = -1;
   fileItems.forEach(el => el.classList.toggle('active', el.dataset.file === fileKey));
   editor.value = files[currentFile];
   updateLineNumbers();
@@ -72,8 +100,15 @@ function switchFile(fileKey) {
 }
 
 switchFile('html');
-editor.addEventListener('input', () => { files[currentFile] = editor.value; updateLineNumbers(); });
-editor.addEventListener('scroll', () => { lineNumbers.scrollTop = editor.scrollTop; });
+editor.addEventListener('input', () => {
+  files[currentFile] = editor.value;
+  highlightedLine = -1;
+  updateLineNumbers();
+});
+editor.addEventListener('scroll', () => {
+  lineNumbers.scrollTop = editor.scrollTop;
+  if (errorBackdrop) errorBackdrop.scrollTop = editor.scrollTop;
+});
 fileItems.forEach(item => item.addEventListener('click', () => switchFile(item.dataset.file)));
 
 const instructionBody = document.getElementById('instructionBody');
@@ -86,7 +121,7 @@ function stripCommentsForCopy(codeStr) {
     .replace(/\/\*[\s\S]*?\*\//g, '')
     .replace(/<!--[\s\S]*?-->/g, '')
     .split('\n')
-    .map(line => line.replace(/\s+$/, ''))
+    .map(line => line.replace(/(^|\s)\/\/.*$/, '').replace(/\s+$/, ''))
     .join('\n');
 }
 
@@ -255,8 +290,9 @@ function triggerStepCelebration(completedStepNum, totalSteps) {
     : '✨ Step ' + completedStepNum + ' complete! Keep going!';
   toast.classList.add('show');
   clearTimeout(toast._timer);
-  toast._timer = setTimeout(() => toast.classList.remove('show'), 2200);
+toast._timer = setTimeout(() => toast.classList.remove('show'), 2200);
 }
+
 function normalizeLine(str) {
   return stripCommentsForCopy(str).replace(/\s+/g, ' ').replace(/'/g, '"').trim();
 }
@@ -295,6 +331,7 @@ function showStepHint(titleText, reasonText, codeLineText) {
 function clearStepHint() {
   const box = document.getElementById('stepHintBox');
   if (box) box.classList.remove('show');
+  highlightErrorLine(-1);
 }
 
 function lineMatchesCreatively(studentLines, normReq) {
@@ -322,16 +359,20 @@ function validateCurrentStep() {
     const targetName = fileNames[targetKey];
     const studentCode = files[targetKey] || '';
 
-    const studentLines = studentCode.split('\n').map(normalizeLine).filter(Boolean);
+    const rawLines = studentCode.split('\n');
+    const studentLines = rawLines.map(normalizeLine).filter(Boolean);
     const cleanStepCode = stripCommentsForCopy(s.code);
     const requiredLines = cleanStepCode.split('\n').map(l => l.trim()).filter(Boolean);
 
     if (studentLines.length === 0) {
       const otherFileWithCode = Object.keys(files).find(k => k !== targetKey && (files[k] || '').trim().length > 0 && currentFile === k);
       if (otherFileWithCode) {
+        const wrongLines = (files[otherFileWithCode] || '').split('\n');
+        const misplacedIdx = wrongLines.findIndex(wl => normalizeLine(wl) === normalizeLine(requiredLines.at(0)));
+        if (misplacedIdx > -1) highlightErrorLine(misplacedIdx);
         showStepHint(
           'Wrong File Tab!',
-          'You are typing inside ' + fileNames[otherFileWithCode] + ', but Step ' + (stepIdx + 1) + ' belongs in ' + targetName + '. Open ' + targetName + ' from the 2nd icon (Code Files) first!',
+          'You typed Step ' + (stepIdx + 1) + ' inside ' + fileNames[otherFileWithCode] + ' (highlighted in red!), but it belongs in ' + targetName + '. Cut it and open ' + targetName + ' first!',
           ''
         );
       } else {
@@ -348,11 +389,26 @@ function validateCurrentStep() {
       const rawReq = requiredLines.at(i);
       const normReq = normalizeLine(rawReq);
       if (!lineMatchesCreatively(studentLines, normReq)) {
-        showStepHint(
-          'Missing or Misspelled Code from Step ' + (stepIdx + 1) + ' in ' + targetName,
-          'Check part #' + (i + 1) + ' from Step ' + (stepIdx + 1) + ' inside ' + targetName + ':',
-          rawReq
-        );
+        const firstWord = normReq.split(' ').at(0);
+        const nearRawIndex = rawLines.findIndex(rl => normalizeLine(rl).startsWith(firstWord) && firstWord.length > 2);
+
+        if (currentFile !== targetKey) switchFile(targetKey);
+
+        if (nearRawIndex > -1) {
+          highlightErrorLine(nearRawIndex);
+          showStepHint(
+            'Check Line ' + (nearRawIndex + 1) + ' in ' + targetName + ' (Highlighted Red)',
+            'Line ' + (nearRawIndex + 1) + ' in ' + targetName + ' has a typo or missing symbol compared to Step ' + (stepIdx + 1) + ':',
+            'Expected: ' + rawReq
+          );
+        } else {
+          highlightErrorLine(Math.max(0, rawLines.length - 1));
+          showStepHint(
+            'Missing Code from Step ' + (stepIdx + 1) + ' in ' + targetName,
+            'You are missing part #' + (i + 1) + ' from Step ' + (stepIdx + 1) + ' inside ' + targetName + ':',
+            rawReq
+          );
+        }
         return false;
       }
     }
@@ -523,34 +579,30 @@ if (uploadFontInput) {
     reader.onload = async ev => {
       const family = 'CustomFont_' + uploadedFonts.length;
       const face = new FontFace(family, 'url(' + ev.target.result + ')');
-      await face.load();
-      document.fonts.add(face);
-      uploadedFonts.push({ name: file.name, dataUrl: ev.target.result, family: family, fileObj: file });
-      renderFonts();
-      playSwitchClick('celebrate');
-    };
-    reader.readAsDataURL(file);
-  });
+await face.load();
+document.fonts.add(face);
+uploadedFonts.push({ name: file.name, dataUrl: ev.target.result, family: family, fileObj: file });
+renderFonts();
+playSwitchClick('celebrate');
+};
+reader.readAsDataURL(file);
+});
 }
-
 function checkStudentCode() {
-  const html = files.html || '';
-  const css = files.css || '';
-  const js = files.js || '';
-  const warnings = new Array();
-
-  if (css.includes(L + 'div') || css.includes(L + 'section') || css.includes(L + 'header')) {
-    warnings.push('Oops! It looks like HTML tags (' + L + 'div' + R + ') were typed inside style.css. Move HTML tags into the index.html tab!');
-  }
-
-  if (html.includes('.top-bar {') || html.includes('@font-face')) {
-    warnings.push('Oops! It looks like CSS styles were typed inside index.html. Move CSS rules into the style.css tab!');
-  }
-
-  ['div', 'section', 'header', 'footer'].forEach(tag => {
-    const openCount = (html.split(L + tag + ' ').length - 1) + (html.split(L + tag + R).length - 1);
-    const closeCount = html.split(L + '/' + tag + R).length - 1;
-    if (openCount > closeCount) {
+const html = files.html || '';
+const css = files.css || '';
+const js = files.js || '';
+const warnings = new Array();
+if (css.includes(L + 'div') || css.includes(L + 'section') || css.includes(L + 'header')) {
+warnings.push('Oops! It looks like HTML tags (' + L + 'div' + R + ') were typed inside style.css. Move HTML tags into the index.html tab!');
+}
+if (html.includes('.top-bar {') || html.includes('@font-face')) {
+warnings.push('Oops! It looks like CSS styles were typed inside index.html. Move CSS rules into the style.css tab!');
+}
+['div', 'section', 'header', 'footer'].forEach(tag => {
+const openCount = (html.split(L + tag + ' ').length - 1) + (html.split(L + tag + R).length - 1);
+const closeCount = html.split(L + '/' + tag + R).length - 1;
+if (openCount > closeCount) {
 warnings.push('Missing closing tag: You opened ' + openCount + ' ' + L + tag + R + ' tag(s), but only closed ' + closeCount + ' with ' + L + '/' + tag + R + '.');
 } else if (closeCount > openCount) {
 warnings.push('Extra closing tag: You have ' + closeCount + ' ' + L + '/' + tag + R + ' tags, which is more than your opening tags!');
