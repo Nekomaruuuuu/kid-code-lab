@@ -1,14 +1,13 @@
-
 ===STEP===
 TITLE: Step 1: Webpage Skeleton (index.html)
-DESC: Start with a completely blank index.html! Type these 10 setup lines so the browser knows how to read your website:
+DESC: Start with a blank index.html! Type these setup lines so the browser knows how to read your website:
 CODE:
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>POCKET CLICK | 3D Printed Fidget Keychains</title>
+  <title>POCKET CLICK | 3D Printed Fidget Keychains</title> <!-- ✏️ TRY CHANGING: Browser tab title -->
 </head>
 <body>
 
@@ -16,26 +15,25 @@ CODE:
 </html>
 EXPLAIN:
 <!DOCTYPE html> :: Always Line 1! Tells Chrome or Safari this file is modern HTML5.
-<html lang="en"> ... </html> :: The giant outer box holding your whole website in English.
+<html lang="en"> ... </html> :: The outer container holding your entire website in English.
 <head> ... </head> :: The invisible brain of the webpage. Settings inside head do NOT show on screen.
-<meta charset="UTF-8"> :: Character dictionary so symbols like arrows, bullets, and copyright display properly.
-<meta name="viewport" ...> :: Tells phones and tablets to fit the website width neatly to their screen.
-<title>...</title> :: Sets the title shown on the browser tab at the very top.
+<meta charset="UTF-8"> & viewport :: Makes symbols display properly and fits the layout neatly on phones.
 <body> ... </body> :: The visible stage! Everything visitors see on screen goes INSIDE body.
-TIP: Press Click & Run. The preview is blank white right now because body is empty!
+CHALLENGE: Try changing the words inside <title>...</title> to your own shop name!
+TIP: Notice how comments in this guide vanish automatically when you click Copy so your editor stays clean!
 
 ===STEP===
 TITLE: Step 2: Tab Icon & Connect style.css (index.html)
 DESC: Put these 2 <link> tags INSIDE <head> right after </title> and before </head>:
 CODE:
-  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="icon" type="image/png" href="images/logo.png"> <!-- 🎨 TRY CHANGING: Or upload your own logo! -->
   <link rel="stylesheet" href="style.css">
 EXPLAIN:
 Why INSIDE <head>? :: Because icons and file connections are invisible setup rules for the browser.
-rel="icon" type="image/png" :: Puts your orange C logo PNG picture onto the browser tab next to the title.
-href="images/logo.png" :: Tells the browser to look inside the images folder for logo.png.
-rel="stylesheet" href="style.css" :: Connects index.html (LEGO bricks) to style.css (paint and layout).
-TIP: Your index.html is now linked to style.css!
+rel="icon" href="images/logo.png" :: Puts your logo PNG onto the browser tab next to the title.
+rel="stylesheet" href="style.css" :: Connects index.html (LEGO bricks) to style.css (paint and motion).
+CHALLENGE: Want your own logo on the tab? Click the 3rd icon (Pictures & Fonts) -> "+ Add Image" and swap images/logo.png with your filename!
+TIP: Your index.html is now connected to style.css!
 
 ===STEP===
 TITLE: Step 3: Top Navigation Bar (index.html)
@@ -44,53 +42,50 @@ CODE:
 <header class="top-bar">
   <div class="menu-tag">&#9776; MENU</div>
   <div class="brand-lockup">
-    <img src="images/logo.png" alt="Pocket Click Logo" class="brand-logo">
-    <span class="brand-name">POCKET CLICK</span>
+    <img src="images/logo.png" alt="Pocket Click Logo" class="brand-logo"> <!-- 🎨 TRY CHANGING: Logo picture -->
+    <span class="brand-name">POCKET CLICK</span> <!-- ✏️ TRY CHANGING: Your brand name -->
   </div>
-  <a href="https://wa.me/60123456789?text=Hi%20Pocket%20Click!" class="cart-tag">ORDER &rarr;</a>
+  <a href="https://wa.me" class="cart-tag">ORDER &rarr;</a>
 </header>
 EXPLAIN:
-<header class="top-bar"> :: Creates the top strip of your website and gives it the class nametag top-bar.
-<div class="menu-tag">&#9776; MENU</div> :: Creates the left menu label. &#9776; draws the 3-line menu symbol.
-Why put img & span INSIDE brand-lockup? :: Putting <img> and <span> inside one <div class="brand-lockup"> glues the logo and name together as 1 middle group!
-<img src="..." alt="..." class="brand-logo"> :: Displays logo.png. alt describes the image for screen readers.
-<span class="brand-name">POCKET CLICK</span> :: Inline wrapper holding POCKET CLICK so we can color it orange.
-Why put ORDER OUTSIDE brand-lockup? :: Putting <a> outside makes it the 3rd separate item in <header> so CSS can push it to the far right.
-<a href="https://wa.me/...">ORDER &rarr;</a> :: Creates a clickable WhatsApp order link. &rarr; draws a right arrow.
-TIP: Press Click & Run! The logo looks huge right now until we style it in Step 10.
+<header class="top-bar"> :: Creates the top strip of your website with the class nametag top-bar.
+<div class="brand-lockup"> :: Glues the logo image and brand name together as 1 center group.
+<span class="brand-name"> :: Inline text wrapper so CSS can color POCKET CLICK bright orange.
+<a href="https://wa.me..."> :: Clickable WhatsApp order link (&rarr; draws a right arrow).
+CHALLENGE: Change POCKET CLICK inside <span class="brand-name"> to your own custom brand name!
+TIP: Press Click & Run! The logo looks huge until we style it in Step 11.
 
 ===STEP===
-TITLE: Step 4: Hero Title & 4 Floating Keychains (index.html)
-DESC: Type this new <section> BELOW </header> (still inside <body>) for the big headline and 4 corner keychains:
+TITLE: Step 4: Hero Headline & 4 Floating Keychains (index.html)
+DESC: Type this <section> BELOW </header> (still inside <body>) for the big headline and 4 corner keychains:
 CODE:
 <section class="hero-editorial">
   <div class="hero-stage-wrapper">
     <div class="hero-typography">
-      <span class="line-top">CLICK</span>
-      <span class="line-bottom">your vibe</span>
+      <span class="line-top">CLICK</span> <!-- ✏️ TRY CHANGING: Big top word -->
+      <span class="line-bottom">your vibe</span> <!-- ✏️ TRY CHANGING: Bubbly bottom phrase -->
     </div>
-    <img src="images/hero-floating-1.png" alt="Keychain 1" class="orbit-item pos-tl">
-    <img src="images/hero-floating-2.png" alt="Keychain 2" class="orbit-item pos-tr">
-    <img src="images/hero-floating-3.png" alt="Keychain 3" class="orbit-item pos-bl">
-    <img src="images/hero-floating-4.png" alt="Keychain 4" class="orbit-item pos-br">
+    <img src="images/hero-floating-1.png" alt="Keychain 1" class="orbit-item pos-tl"> <!-- 🎨 TRY CHANGING: Top-left pic -->
+    <img src="images/hero-floating-2.png" alt="Keychain 2" class="orbit-item pos-tr"> <!-- 🎨 TRY CHANGING: Top-right pic -->
+    <img src="images/hero-floating-3.png" alt="Keychain 3" class="orbit-item pos-bl"> <!-- 🎨 TRY CHANGING: Bottom-left pic -->
+    <img src="images/hero-floating-4.png" alt="Keychain 4" class="orbit-item pos-br"> <!-- 🎨 TRY CHANGING: Bottom-right pic -->
   </div>
 </section>
 EXPLAIN:
-<section class="hero-editorial"> :: Starts the main hero showcase chapter of your webpage.
-<div class="hero-stage-wrapper"> :: Acts as a stage fence around the headline so CSS can pin the 4 keychains to its 4 corners.
-<div class="hero-typography"> :: Groups CLICK and your vibe together in the center of the stage.
-<span class="line-top"> & <span class="line-bottom"> :: Gives CLICK and your vibe separate nametags so they can have two different fonts and colors.
-class="orbit-item pos-tl" (tr, bl, br) :: Gives each picture TWO classes: orbit-item (size & floating) and pos-tl/tr/bl/br (corners).
+<div class="hero-stage-wrapper"> :: Acts as a stage fence so CSS can pin the 4 keychains to its 4 corners.
+<span class="line-top"> & <span class="line-bottom"> :: Separate tags so CLICK and your vibe get two different fonts and colors.
+class="orbit-item pos-tl" (tr, bl, br) :: Gives each picture TWO classes: orbit-item (size & float) and corner position.
+CHALLENGE: Try changing "CLICK" or "your vibe" to your own catchy slogan!
 TIP: Keep your cursor right above </section> for Step 5!
 
 ===STEP===
-TITLE: Step 5: Hero Mission Note & Pill Buttons (index.html)
+TITLE: Step 5: Hero Mission Row & Pill Buttons (index.html)
 DESC: Type this footer row INSIDE <section class="hero-editorial"> right below </div> of hero-stage-wrapper:
 CODE:
   <div class="hero-footer-row reveal-text delay-2">
     <div class="hero-left-note">
       <strong>Our mission</strong><br>
-      Tactile joy in every pocket.
+      Tactile joy in every pocket. <!-- ✏️ TRY CHANGING: Short tagline -->
     </div>
     <div class="hero-right-note">
       <p>Pocket Click creates 3D-printed mechanical switch keychains that blend satisfying tactile clicks with custom everyday style.</p>
@@ -101,59 +96,67 @@ CODE:
     </div>
   </div>
 EXPLAIN:
-class="hero-footer-row reveal-text delay-2" :: Creates a 2-sided row at the bottom of the hero that fades in after a 0.3s delay.
-<div class="hero-left-note"> :: Left column holding the mission tagline.
-<strong> and <br> :: <strong> makes Our mission bold; <br> breaks onto a new line.
-<div class="hero-right-note"> & <p> :: Right column holding the description paragraph (<p>).
-<div class="hero-pills"> :: Container lining up the Explore and Custom Order buttons side-by-side.
+<div class="hero-footer-row reveal-text delay-2"> :: 2-sided bottom row that fades in smoothly after 0.3s.
+<strong> and <br> :: <strong> makes text bold; <br> breaks onto a new line.
 href="#arrivals" & href="#about" :: Jump links that scroll smoothly down to id="arrivals" and id="about".
-TIP: Now let us build the New Arrivals carousel HTML in Step 6!
+CHALLENGE: Rewrite the mission tagline or paragraph to describe your own 3D-printed creations!
+TIP: Now let us build the New Arrivals carousel in Step 6!
 
 ===STEP===
-TITLE: Step 6: New Arrivals 3-Card Carousel (index.html)
-DESC: Type this new <section id="arrivals"> BELOW </section> of the hero (still inside <body>):
+TITLE: Step 6: New Arrivals Header & Stage (index.html)
+DESC: Type this <section id="arrivals"> BELOW </section> of the hero (still inside <body>) for the carousel header and stage:
 CODE:
 <section id="arrivals" class="arrivals-band">
   <div class="arrivals-top">
     <span>Tactile 3D prints</span>
-    <h2>NEW ARRIVALS</h2>
+    <h2>NEW ARRIVALS</h2> <!-- ✏️ TRY CHANGING: Section title -->
     <div class="carousel-controls">
       <button id="prevBtn" aria-label="Previous">&#8592;</button>
       <button id="nextBtn" aria-label="Next">&#8594;</button>
     </div>
   </div>
   <div class="carousel-stage">
-    <div class="arrival-card pos-left" data-index="0">
-      <div class="arrival-img-wrap"><img src="images/plain-clicker.png" alt="Plain Keyboard Clicker"></div>
-      <h3>Plain Keyboard Clicker</h3>
-      <p class="price">RM 10.00</p>
-      <a href="https://wa.me/60123456789?text=Hi!%20Order%20Plain%20Clicker" class="card-pill">Order Now</a>
-    </div>
-    <div class="arrival-card pos-center" data-index="1">
-      <div class="arrival-img-wrap"><img src="images/cat-paw-clicker.png" alt="Cat Paw Clicker"></div>
-      <h3>Cat Paw Clicker</h3>
-      <p class="price">RM 14.00</p>
-      <a href="https://wa.me/60123456789?text=Hi!%20Order%20Cat%20Paw%20Clicker" class="card-pill">Order Now</a>
-    </div>
-    <div class="arrival-card pos-right" data-index="2">
-      <div class="arrival-img-wrap"><img src="images/name-clicker.png" alt="Fidget Name Keyboard Clicker"></div>
-      <h3>Fidget Name Keyboard Clicker</h3>
-      <p class="price">RM 16.00</p>
-      <a href="https://wa.me/60123456789?text=Hi!%20Customize%20Name%20Clicker" class="card-pill">Customize</a>
-    </div>
+
   </div>
 </section>
 EXPLAIN:
-<section id="arrivals" class="arrivals-band"> :: Creates the sage green product band with id="arrivals" so Explore jumps right here.
-<div class="arrivals-top"> & <h2> :: Top header bar holding the subtitle, NEW ARRIVALS heading, and arrow buttons.
-<button id="prevBtn"> & nextBtn :: Clickable buttons with &#8592; (left) and &#8594; (right) arrows for script.js to control.
-<div class="carousel-stage"> :: Center stage holding the 3 overlapping product cards.
-pos-left, pos-center, pos-right & data-index :: Starting positions of the 3 cards (0, 1, 2) so Cat Paw starts in the center spotlight.
-arrival-img-wrap, <h3>, <p class="price">, <a class="card-pill"> :: Fixed-height image box, product name, price tag, and pre-filled WhatsApp order button.
-TIP: Next we finish the About section, Footer, and script.js link in Step 7!
+<section id="arrivals" class="arrivals-band"> :: Sage green showcase band with id="arrivals" so Explore jumps here.
+<button id="prevBtn"> & nextBtn :: Left (&#8592;) and right (&#8594;) arrow buttons for script.js to control.
+<div class="carousel-stage"> :: Center stage that will hold our 3 sliding product cards in Step 7.
+CHALLENGE: Change NEW ARRIVALS to TOP PICKS or BEST SELLERS if you like!
+TIP: Put your cursor INSIDE <div class="carousel-stage"> for Step 7!
 
 ===STEP===
-TITLE: Step 7: About Collage, Watermark & Footer (index.html)
+TITLE: Step 7: Add the 3 Product Cards (index.html)
+DESC: Type all 3 product cards INSIDE <div class="carousel-stage"> and </div>:
+CODE:
+    <div class="arrival-card pos-left" data-index="0">
+      <div class="arrival-img-wrap"><img src="images/plain-clicker.png" alt="Plain Keyboard Clicker"></div>
+      <h3>Plain Keyboard Clicker</h3> <!-- ✏️ TRY CHANGING: Product 1 name -->
+      <p class="price">RM 10.00</p> <!-- ✏️ TRY CHANGING: Price -->
+      <a href="https://wa.me" class="card-pill">Order Now</a>
+    </div>
+    <div class="arrival-card pos-center" data-index="1">
+      <div class="arrival-img-wrap"><img src="images/cat-paw-clicker.png" alt="Cat Paw Clicker"></div>
+      <h3>Cat Paw Clicker</h3> <!-- ✏️ TRY CHANGING: Product 2 name -->
+      <p class="price">RM 14.00</p> <!-- ✏️ TRY CHANGING: Price -->
+      <a href="https://wa.me" class="card-pill">Order Now</a>
+    </div>
+    <div class="arrival-card pos-right" data-index="2">
+      <div class="arrival-img-wrap"><img src="images/name-clicker.png" alt="Fidget Name Keyboard Clicker"></div>
+      <h3>Fidget Name Keyboard Clicker</h3> <!-- ✏️ TRY CHANGING: Product 3 name -->
+      <p class="price">RM 16.00</p> <!-- ✏️ TRY CHANGING: Price -->
+      <a href="https://wa.me" class="card-pill">Customize</a>
+    </div>
+EXPLAIN:
+pos-left, pos-center, pos-right & data-index :: Starting spots (0, 1, 2) so Cat Paw begins in the center spotlight.
+<div class="arrival-img-wrap"> :: Keeps all 3 product photos inside an equal-height box so prices line up evenly.
+<a href="https://wa.me..." class="card-pill"> :: Pre-filled WhatsApp message button for ordering that exact keychain.
+CHALLENGE: Try customizing the prices (like RM 12.00) or product names!
+TIP: Next we finish the About section, Footer, and script.js link in Step 8!
+
+===STEP===
+TITLE: Step 8: About Collage, Watermark & Footer (index.html)
 DESC: Type the About section, giant CLICKS watermark, Footer, and <script> tag BELOW </section> of arrivals (right above </body>):
 CODE:
 <section id="about" class="editorial-bottom">
@@ -161,14 +164,14 @@ CODE:
     <div class="bottom-copy">
       <p>Every keychain is precision 3D printed in matte PLA filament and fitted with genuine mechanical keyboard switches for an ultra-crisp click feel.</p>
       <p class="color-list"><strong>Colors:</strong> Sage, Cream, Terracotta, Matte Black &amp; Pastel Pink.</p>
-      <a href="https://wa.me/60123456789?text=Hi!%20Customize%20colors" class="pill-btn pill-accent">Customize Yours</a>
+      <a href="https://wa.me" class="pill-btn pill-accent">Customize Yours</a>
     </div>
     <div class="bottom-collage">
       <img src="images/detail-1.png" alt="Cat Paw Color Wheel" class="collage-sm">
       <img src="images/detail-2.png" alt="Exploded Cat Paw Switch Parts" class="collage-lg">
     </div>
   </div>
-  <div class="giant-watermark" id="watermark">CLICKS</div>
+  <div class="giant-watermark" id="watermark">CLICKS</div> <!-- ✏️ TRY CHANGING: Giant background word -->
 </section>
 <footer class="mini-footer">
   <span>Our collections &bull; Pocket Click 3D</span>
@@ -176,42 +179,39 @@ CODE:
 </footer>
 <script src="script.js" defer></script>
 EXPLAIN:
-<section id="about" class="editorial-bottom"> :: Bottom showcase section with id="about" for the Custom Order jump link.
-Use code with caution.
- :: 2-column grid (copy left, pictures right) that fades in when scrolled into view.
- &  :: Holds the 3D printing story, available filament colors (& = &), and Customize Yours button.
- & detail-1/2.png :: Places the smaller color wheel next to the larger exploded switch diagram.
- :: Giant faint background word CLICKS that script.js drifts sideways on scroll.
- :: Bottom copyright bar (• = bullet, © = copyright).
+:: 2-column grid (story left, collage right) that fades in when scrolled into view.
+ :: Giant faint background word that script.js slides sideways as you scroll.
  :: Connects script.js; defer waits until all HTML tags finish loading first.
-TIP: All of index.html is complete! Click the 2nd icon (Code Files) and open style.css for Step 8.
+CHALLENGE: Change the giant background word CLICKS to your own 1-word brand theme!
+TIP: All of index.html is complete! Click the 2nd icon (Code Files) and open style.css for Step 9.
 ===STEP===
-TITLE: Step 8: Custom Fonts & Color Variables (style.css)
+TITLE: Step 9: Custom Fonts & Color Palette (style.css)
 DESC: In style.css, load your 2 custom fonts and create a :root color palette at the very top:
 CODE:
 @font-face {
 font-family: 'Acidrop';
-src: url('fonts/Acidrop Demo.ttf') format('truetype');
+src: url('fonts/Acidrop Demo.ttf') format('truetype'); /* 🎨 TRY CHANGING: Or upload your own .ttf font! */
 }
 @font-face {
 font-family: 'SuperBubble';
 src: url('fonts/Super Bubble.ttf') format('truetype');
 }
 :root {
---bg-light: #F7F5F0;
---band-sage: #9EB09A;
---accent-terracotta: #C86D51;
---accent-hover: #AD573D;
+--bg-light: #F7F5F0; /* 🎨 TRY CHANGING: Main cream background (#FFF8F0, #F0F4F8) /
+--band-sage: #9EB09A; / 🎨 TRY CHANGING: New Arrivals band color (#8DA9C4, #B59EB0) /
+--accent-terracotta: #C86D51; / 🎨 TRY CHANGING: Primary button color (#E85432, #3B82F6) /
+--accent-hover: #AD573D; / 🎨 TRY CHANGING: Darker button hover color */
 --ink-dark: #252825;
 --ink-muted: #686E68;
 --watermark-tint: #D5DDD2;
 }
 EXPLAIN:
-@font-face Acidrop & SuperBubble :: Loads both custom .ttf font files from your fonts/ folder so CSS can use them by name.
-:root { --bg-light: #F7F5F0; ... } :: Stores all 7 brand hex colors as reusable variables so you can retheme the site easily.
-TIP: Now let us reset default browser margins in Step 9!
+@font-face Acidrop & SuperBubble :: Registers both custom .ttf font files from your fonts/ folder so CSS can use them.
+:root { --bg-light: #F7F5F0; ... } :: Stores all 7 brand hex colors as reusable variables across your whole site.
+CHALLENGE: Try changing --band-sage or --accent-terracotta to your favorite hex color! (Tip: Search "hex color picker" if you need a color code!)
+TIP: Now let us reset default browser margins in Step 10!
 ===STEP===
-TITLE: Step 9: Global Reset & Smooth Page Body (style.css)
+TITLE: Step 10: Global Reset & Smooth Page Body (style.css)
 DESC: Add these global reset and body rules right below :root in style.css:
 CODE:
 • {
@@ -229,19 +229,19 @@ font-family: 'Times New Roman', Times, serif;
 overflow-x: hidden;
 }
 EXPLAIN:
-• { box-sizing: border-box; margin: 0; padding: 0; } :: * selects EVERY HTML tag, removes browser default spacing, and keeps padding inside widths.
-html { scroll-behavior: smooth; } :: Makes #arrivals and #about anchor links glide smoothly instead of jumping abruptly.
-background-color & color & font-family :: Paints the page warm cream, sets dark charcoal text, and applies the classic serif font.
-overflow-x: hidden; :: Hides sideways horizontal scrollbars when animations shift near screen edges.
-TIP: Now let us style the top navigation bar in Step 10!
+• { box-sizing: border-box; margin: 0; padding: 0; } :: * selects EVERY tag, removes browser default gaps, and keeps padding inside widths.
+html { scroll-behavior: smooth; } :: Makes #arrivals and #about links glide smoothly instead of jumping abruptly.
+overflow-x: hidden; :: Prevents sideways scrollbars when animations shift near screen edges.
+CHALLENGE: Notice how background-color uses var(--bg-light) so changing :root updates the whole page automatically!
+TIP: Next we style the top navigation bar in Step 11!
 ===STEP===
-TITLE: Step 10: Style Top Bar & Logo Hover (style.css)
-DESC: Add these rules in style.css to center the header, stack the logo above POCKET CLICK, and tilt the logo on hover:
+TITLE: Step 11: Top Bar & Brand Logo Hover (style.css)
+DESC: Add these rules in style.css to layout the top bar, center the logo above POCKET CLICK, and tilt on hover:
 CODE:
 .top-bar {
 max-width: 1100px;
 margin: 0 auto;
-padding: 1.5rem 2rem;
+padding: 1.5rem 2rem; /* 🎨 TRY CHANGING: Top/bottom & side spacing */
 display: flex;
 justify-content: space-between;
 align-items: center;
@@ -256,19 +256,19 @@ align-items: center;
 gap: 0.35rem;
 }
 .brand-logo {
-width: 72px;
+width: 72px; /* 🎨 TRY CHANGING: Logo size (try 60px to 95px) */
 height: 72px;
 object-fit: contain;
 transition: transform 0.3s ease;
 }
 .brand-lockup:hover .brand-logo {
-transform: rotate(-10deg) scale(1.08);
+transform: rotate(-10deg) scale(1.08); /* 🎨 TRY CHANGING: Tilt angle (-15deg or 12deg) */
 }
 .brand-name {
 font-family: 'Acidrop', sans-serif;
 font-size: 0.95rem;
 letter-spacing: 0.12em;
-color: #FF7828;
+color: #FF7828; /* 🎨 TRY CHANGING: Brand name color */
 }
 .cart-tag {
 text-decoration: none;
@@ -277,20 +277,18 @@ border-bottom: 1px solid var(--ink-dark);
 padding-bottom: 2px;
 }
 EXPLAIN:
-max-width: 1100px; margin: 0 auto; :: Limits header width to 1100px and centers it on large monitors.
-display: flex; justify-content: space-between; :: Lines MENU, brand-lockup, and ORDER in one horizontal row pushed to opposite edges.
-flex-direction: column; gap: 0.35rem; :: Stacks the logo vertically above POCKET CLICK with a small gap.
-width: 72px; height: 72px; object-fit: contain; :: Sizes the logo to 72x72px without stretching or cropping.
-.brand-lockup:hover .brand-logo :: Tilts (-10deg) and enlarges (1.08x) the logo smoothly over 0.3s when hovered.
-text-decoration: none; border-bottom: 1px solid; :: Replaces the default link underline with a clean custom bottom border.
-TIP: Press Click & Run! Your top header is now completely styled.
+display: flex; justify-content: space-between; :: Pushes MENU, brand-lockup, and ORDER to opposite ends of 1 row.
+flex-direction: column; :: Stacks the logo vertically above POCKET CLICK.
+.brand-lockup:hover .brand-logo :: Tilts (-10deg) and enlarges (1.08x) the logo smoothly when hovered.
+CHALLENGE: Try changing width & height of .brand-logo to 85px or tilting rotate(12deg) on hover!
+TIP: Press Click & Run! Your top header is now styled with your custom Acidrop font.
 ===STEP===
-TITLE: Step 11: Floating & Wind Sway Keyframes (style.css)
-DESC: Add these 4 @keyframes animation timelines for the floating keychains and wind-swaying hero text:
+TITLE: Step 12: Floating & Wind Sway Keyframes (style.css)
+DESC: Add these 4 @keyframes animation recipes for the floating keychains and wind-swaying hero text:
 CODE:
 @keyframes floatA {
 0%, 100% { transform: translateY(0px) rotate(-8deg); }
-50% { transform: translateY(-14px) rotate(-4deg); }
+50% { transform: translateY(-14px) rotate(-4deg); } /* 🎨 TRY CHANGING: Float height (-22px = higher!) */
 }
 @keyframes floatB {
 0%, 100% { transform: translateY(0px) rotate(10deg); }
@@ -298,21 +296,21 @@ CODE:
 }
 @keyframes windFloatTop {
 0%, 100% { transform: translate(0px, 0px) rotate(-1.5deg) skewX(0deg); }
-35% { transform: translate(6px, -8px) rotate(1deg) skewX(-2deg); }
-70% { transform: translate(-4px, -4px) rotate(-0.5deg) skewX(1.5deg); }
+35%      { transform: translate(6px, -8px) rotate(1deg) skewX(-2deg); }
+70%      { transform: translate(-4px, -4px) rotate(-0.5deg) skewX(1.5deg); }
 }
 @keyframes windFloatBottom {
 0%, 100% { transform: translate(0px, 0px) rotate(1deg) skewX(0deg); }
-40% { transform: translate(-6px, -6px) rotate(-1.5deg) skewX(2deg); }
-75% { transform: translate(5px, -10px) rotate(0.5deg) skewX(-1.5deg); }
+40%      { transform: translate(-6px, -6px) rotate(-1.5deg) skewX(2deg); }
+75%      { transform: translate(5px, -10px) rotate(0.5deg) skewX(-1.5deg); }
 }
 EXPLAIN:
-@keyframes floatA & floatB :: Two bobbing recipes at opposite tilt angles (-8deg vs 10deg) so keychains float naturally out of sync.
-translateY(-14px) :: Lifts the keychain upward by 14 pixels at the 50% midpoint.
+@keyframes floatA & floatB :: Two bobbing timelines at opposite tilts (-8deg vs 10deg) so keychains float naturally out of sync.
 @keyframes windFloatTop & Bottom :: Drifts text sideways, upward, and leans it (skewX) like wind blowing across liquid.
-TIP: Next we add the collage and fade-up keyframes in Step 12!
+CHALLENGE: Change translateY(-14px) to translateY(-24px) to make the keychains float higher!
+TIP: Next we add the collage and fade-up keyframes in Step 13!
 ===STEP===
-TITLE: Step 12: Collage & Fade-Up Keyframes (style.css)
+TITLE: Step 13: Collage & Fade-Up Keyframes (style.css)
 DESC: Add the bottom collage animations and entrance fadeUp classes right below the hero keyframes:
 CODE:
 @keyframes slowWheel {
@@ -335,13 +333,12 @@ animation-delay: 0.3s;
 opacity: 0;
 }
 EXPLAIN:
-@keyframes slowWheel & partFloat :: Gently rocks the cat-paw color wheel and floats the exploded switch diagram.
-@keyframes fadeUp :: Fades elements from invisible (opacity: 0) and 22px lower up into their resting spot.
-forwards :: Tells the animation to stay visible at the end instead of resetting back to invisible.
-.delay-2 { animation-delay: 0.3s; opacity: 0; } :: Waits 0.3s before fading in the hero mission row.
-TIP: Now let us style the Hero stage and CLICK typography in Step 13!
+@keyframes slowWheel & partFloat :: Gently rocks the cat-paw color wheel and floats the exploded switch parts.
+@keyframes fadeUp & forwards :: Fades elements from invisible up into place and keeps them visible at the end.
+CHALLENGE: Change animation-delay: 0.3s to 0.6s to make the mission text appear slightly later!
+TIP: Now let us style the Hero stage and CLICK liquid text in Step 14!
 ===STEP===
-TITLE: Step 13: Hero Stage & CLICK Liquid Text (style.css)
+TITLE: Step 14: Hero Stage & CLICK Liquid Text (style.css)
 DESC: Add the Hero container and liquid gradient hover styles for the top word CLICK:
 CODE:
 .hero-editorial {
@@ -354,7 +351,7 @@ text-align: center;
 position: relative;
 max-width: 960px;
 margin: 1rem auto 3rem;
-padding: 5rem 1rem;
+padding: 5rem 1rem; /* 🎨 TRY CHANGING: Stage height padding */
 display: flex;
 justify-content: center;
 align-items: center;
@@ -372,7 +369,7 @@ align-items: center;
 display: block;
 padding: 0.15em 0.35em;
 font-family: 'Acidrop', sans-serif;
-font-size: clamp(4.2rem, 12vw, 8.2rem);
+font-size: clamp(4.2rem, 12vw, 8.2rem); /* 🎨 TRY CHANGING: Max size (8.2rem) */
 font-weight: normal;
 letter-spacing: 0.04em;
 cursor: pointer;
@@ -391,15 +388,13 @@ background-position: 0% 0;
 filter: drop-shadow(0 10px 18px rgba(110, 140, 105, 0.25));
 }
 EXPLAIN:
-position: relative; (on hero-stage-wrapper) :: Sets the boundary fence so the 4 orbiting keychains position themselves around this stage.
-z-index: 2; user-select: none; :: Places text on layer 2 (behind keychains on layer 3) and prevents accidental text highlighting.
-font-size: clamp(4.2rem, 12vw, 8.2rem); :: Fluid sizing: never smaller than 4.2rem, scales with 12% of screen width, never bigger than 8.2rem.
-background-size: 240% 100%; background-position: 100% 0; :: Makes the 2-color gradient wider than the text and shows the orange-red half first.
-background-clip: text; color: transparent; :: Uses the letters like a cookie cutter so the gradient shines through the text shape.
-.line-top:hover { background-position: 0% 0; } :: Slides the sage green half across CLICK over 0.75s when hovered!
-TIP: Next we add the matching liquid hover rule for your vibe in Step 14!
+position: relative; (on hero-stage-wrapper) :: Sets the stage fence so the 4 orbiting keychains pin to its corners.
+background-clip: text; color: transparent; :: Uses the letters like a cookie cutter so the gradient shines through the text.
+.line-top:hover { background-position: 0% 0; } :: Slides the sage green gradient across CLICK over 0.75s when hovered!
+CHALLENGE: Try swapping #6E8C69 (sage) or #E85432 (orange-red) in linear-gradient for your own two-tone color wave!
+TIP: Next we add the matching liquid hover rule for your vibe in Step 15!
 ===STEP===
-TITLE: Step 14: Style your vibe Liquid Text (style.css)
+TITLE: Step 15: Style your vibe Liquid Text (style.css)
 DESC: Add the SuperBubble styling and reverse liquid gradient for .line-bottom:
 CODE:
 .line-bottom {
@@ -427,93 +422,79 @@ background-position: 0% 0;
 filter: drop-shadow(0 10px 18px rgba(232, 84, 50, 0.25));
 }
 EXPLAIN:
-font-family: 'SuperBubble', sans-serif; :: Applies the bubbly custom font to your vibe.
-linear-gradient(120deg, #E85432 ..., #6E8C69 ...) :: Starts sage green (at 100% 0) and pours orange-red across when hovered (0% 0).
-animation: windFloatBottom 6.2s ease-in-out infinite; :: Sways at 6.2s (slightly slower than CLICK 5.5s) for organic motion.
-TIP: Press Click & Run and hover over CLICK and your vibe!
-
----
-
-### Step 2: `steps.txt` (Part 2 of 2: Steps 15 to 28 — Paste Right Below Part 1)
-Press `Enter` at the bottom of Part 1 inside **`steps.txt`** and paste **Part 2**:
-
-```text
+font-family: 'SuperBubble', sans-serif; :: Applies your bubbly custom font to your vibe.
+animation: windFloatBottom 6.2s ease-in-out infinite; :: Sways slightly slower than CLICK (5.5s) for organic motion.
+CHALLENGE: Hover over CLICK and your vibe in Live Preview to watch both liquid gradients cross-fade!
+TIP: Next we position and animate the 4 corner keychains in Step 16!
 ===STEP===
-TITLE: Step 15: 4 Orbiting Keychains & Squish Effect (style.css)
+TITLE: Step 16: 4 Orbiting Keychains & Click Squish (style.css)
 DESC: Add the rules to float the 4 keychains around the corners and squish them down when clicked:
 CODE:
 .orbit-item {
-  position: absolute;
-  width: clamp(135px, 21vw, 225px);
-  height: auto;
-  object-fit: contain;
-  z-index: 3;
-  filter: drop-shadow(0 16px 24px rgba(37, 40, 37, 0.16));
-  cursor: pointer;
-  transition: transform 0.2s ease;
+position: absolute;
+width: clamp(135px, 21vw, 225px); /* 🎨 TRY CHANGING: Keychain size (225px) */
+height: auto;
+object-fit: contain;
+z-index: 3;
+filter: drop-shadow(0 16px 24px rgba(37, 40, 37, 0.16));
+cursor: pointer;
+transition: transform 0.2s ease;
 }
-
 .orbit-item:active {
-  transform: scale(0.88) !important;
-  animation: none !important;
+transform: scale(0.88) !important; /* 🎨 TRY CHANGING: Click squish (0.80 = deeper press!) */
+animation: none !important;
 }
-
 .pos-tl { top: -15px; left: 0%; animation: floatA 4.2s ease-in-out infinite; }
 .pos-tr { top: -10px; right: 0%; width: clamp(150px, 23vw, 245px); animation: floatB 4.8s ease-in-out infinite; }
 .pos-bl { bottom: -20px; left: 1%; animation: floatB 4.5s ease-in-out infinite 0.6s; }
 .pos-br { bottom: -20px; right: 1%; animation: floatA 4s ease-in-out infinite 0.3s; }
 EXPLAIN:
-position: absolute; z-index: 3; :: Pins keychains to exact coordinates on layer 3 (in front of the hero text).
-filter: drop-shadow(...) :: Draws a soft realistic shadow hugging the exact transparent PNG cutout edges.
-.orbit-item:active { transform: scale(0.88) !important; } :: Squishes any keychain down to 88% when clicked like pressing a mechanical switch!
-.pos-tl, .pos-tr, .pos-bl, .pos-br :: Positions each keychain at its corner with staggered animation durations (4.2s, 4.8s, 4.5s, 4s).
-TIP: Press Click & Run and click each of the 4 floating keychains!
-
+position: absolute; z-index: 3; :: Pins keychains to exact corners on layer 3 (in front of the hero text).
+.orbit-item:active { transform: scale(0.88) !important; } :: Squishes any keychain down when clicked like a real keycap!
+CHALLENGE: Click each of the 4 floating keychains in Live Preview—or change scale(0.88) to scale(0.78) for a deeper press!
+TIP: Next we style the mission row and rounded buttons in Step 17!
 ===STEP===
-TITLE: Step 16: Hero Mission Row & Pill Buttons (style.css)
+TITLE: Step 17: Hero Mission Row & Pill Buttons (style.css)
 DESC: Style the mission statement row and rounded Explore / Custom Order buttons:
 CODE:
 .hero-footer-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  text-align: left;
-  gap: 2rem;
-  margin-top: 1rem;
+display: flex;
+justify-content: space-between;
+align-items: flex-end;
+text-align: left;
+gap: 2rem;
+margin-top: 1rem;
 }
-
 .hero-left-note { font-size: 0.85rem; color: var(--ink-muted); }
 .hero-right-note { max-width: 420px; font-size: 0.92rem; color: var(--ink-muted); }
 .hero-pills { margin-top: 1rem; display: flex; gap: 0.75rem; }
-
 .pill-btn {
-  display: inline-block;
-  padding: 0.55rem 1.35rem;
-  border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: all 0.2s ease;
+display: inline-block;
+padding: 0.55rem 1.35rem; /* 🎨 TRY CHANGING: Button padding /
+border-radius: 999px; / 🎨 TRY CHANGING: 999px = round pill, 8px = boxy button */
+font-size: 0.82rem;
+font-weight: 600;
+text-decoration: none;
+transition: all 0.2s ease;
 }
-
 .pill-accent { background-color: var(--accent-terracotta); color: #FFFFFF; }
 .pill-accent:hover { background-color: var(--accent-hover); transform: translateY(-2px); }
 .pill-outline { border: 1px solid var(--ink-dark); color: var(--ink-dark); }
 .pill-outline:hover { background-color: var(--ink-dark); color: #FFFFFF; }
 EXPLAIN:
-align-items: flex-end; text-align: left; :: Aligns the left mission note and right paragraph along their bottom edges.
 border-radius: 999px; :: Rounds sharp corners into smooth pill-shaped buttons.
-.pill-accent & .pill-outline :: Terracotta solid button for primary action; dark outlined button for secondary action.
+.pill-accent & .pill-outline :: Solid terracotta primary button and outlined secondary button.
+CHALLENGE: Try changing border-radius: 999px to 10px to see how boxy buttons look compared to pill buttons!
 TIP: The entire Hero section is now finished!
-
+---
 ===STEP===
-TITLE: Step 17: New Arrivals Band & Arrow Buttons (style.css)
+TITLE: Step 18: New Arrivals Band & Arrow Buttons (style.css)
 DESC: Style the sage green New Arrivals band and the circular carousel control buttons:
 CODE:
 .arrivals-band {
   background-color: var(--band-sage);
   color: #FFFFFF;
-  padding: 4rem 2rem 5rem;
+  padding: 4rem 2rem 5rem; /* 🎨 TRY CHANGING: Top/bottom band spacing */
   overflow: hidden;
 }
 
@@ -543,13 +524,14 @@ CODE:
 
 .carousel-controls button:hover { background: var(--accent-terracotta); }
 EXPLAIN:
-background-color: var(--band-sage); color: #FFFFFF; :: Paints the full-width product showcase sage green with crisp white text.
-rgba(255, 255, 255, 0.22); border-radius: 50%; :: Creates translucent white circular arrow buttons (50% radius = perfect circle).
-TIP: Next we style the 3 sliding carousel cards in Step 18!
+background-color: var(--band-sage); color: #FFFFFF; :: Paints the showcase sage green with crisp white text.
+border-radius: 50%; :: Turns square 34x34px buttons into perfect circles.
+CHALLENGE: Hover over the left and right arrow buttons in Live Preview to see them light up terracotta!
+TIP: Next we style the 3 sliding carousel cards in Step 19!
 
 ===STEP===
-TITLE: Step 18: 3-Card Carousel Stage & Positions (style.css)
-DESC: Add the CSS rules that position pos-center in front and pos-left / pos-right off to the sides:
+TITLE: Step 19: 3-Card Carousel Stage & Positions (style.css)
+DESC: Add the CSS rules that place pos-center in front and pos-left / pos-right off to the sides:
 CODE:
 .carousel-stage {
   position: relative;
@@ -564,9 +546,9 @@ CODE:
 .arrival-card {
   position: absolute;
   width: 280px;
-  background-color: #B4C3B0;
+  background-color: #B4C3B0; /* 🎨 TRY CHANGING: Side card background color */
   border: 1px solid rgba(255, 255, 255, 0.45);
-  border-radius: 20px;
+  border-radius: 20px; /* 🎨 TRY CHANGING: Card corner roundness */
   padding: 1.5rem;
   text-align: center;
   cursor: pointer;
@@ -584,14 +566,14 @@ CODE:
 .arrival-card.pos-left { transform: translateX(-310px) scale(0.86); z-index: 1; opacity: 0.78; }
 .arrival-card.pos-right { transform: translateX(310px) scale(0.86); z-index: 1; opacity: 0.78; }
 EXPLAIN:
-position: absolute; (on arrival-card) :: Stacks all 3 cards at the center origin so translateX can slide them smoothly.
-.pos-center { transform: translateX(0) scale(1.08); z-index: 3; } :: Keeps the active card centered, enlarges it to 108%, and lifts it to layer 3 with a drop shadow.
+.pos-center { transform: translateX(0) scale(1.08); z-index: 3; } :: Keeps the active card centered, enlarges it to 108%, and lifts it in front.
 .pos-left & .pos-right :: Shifts side cards -310px left and +310px right at 86% size and 78% opacity.
-transition: all 0.65s cubic-bezier(0.25, 1, 0.35, 1); :: Animates position, size, and opacity smoothly whenever script.js swaps classes.
-TIP: Next we style the images, titles, prices, and Order Now pills inside each card in Step 19!
+transition: all 0.65s ... :: Glides cards smoothly whenever script.js swaps their position classes.
+CHALLENGE: Try changing border-radius: 20px to 32px for extra-bubbly product cards!
+TIP: Next we style the product images, titles, prices, and Order pills in Step 20!
 
 ===STEP===
-TITLE: Step 19: Card Images, Prices & Order Pills (style.css)
+TITLE: Step 20: Card Images, Prices & Order Pills (style.css)
 DESC: Add the inner card styles right below .pos-right in style.css:
 CODE:
 .arrival-img-wrap {
@@ -610,10 +592,7 @@ CODE:
   transition: transform 0.3s ease;
 }
 
-.arrival-card.pos-center:hover .arrival-img-wrap img {
-  transform: scale(1.06) rotate(-3deg);
-}
-
+.arrival-card.pos-center:hover .arrival-img-wrap img { transform: scale(1.06) rotate(-3deg); }
 .arrival-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.25rem; }
 .arrival-card .price { font-size: 0.95rem; opacity: 0.95; margin-bottom: 0.9rem; }
 
@@ -631,13 +610,13 @@ CODE:
 
 .card-pill:hover { background-color: var(--accent-terracotta); color: #FFFFFF; }
 EXPLAIN:
-.arrival-img-wrap { height: 175px; } :: Gives every product image an equal-height stage so titles and prices align horizontally across all 3 cards.
-.arrival-card.pos-center:hover img :: Playfully tilts (-3deg) and enlarges the product photo when hovering over the center card.
-.card-pill & :hover :: White capsule button that turns terracotta orange when hovered.
-TIP: Press Click & Run to see the styled 3-card showcase!
+.arrival-img-wrap { height: 175px; } :: Gives every keychain photo an equal-height stage so titles and prices align horizontally.
+.arrival-card.pos-center:hover img :: Playfully tilts (-3deg) and enlarges the photo when hovering over the center card.
+CHALLENGE: Hover over the center Cat Paw card in Live Preview to see it tilt!
+TIP: Next we style the About grid and scroll reveal in Step 21!
 
 ===STEP===
-TITLE: Step 20: About Section Grid & Scroll Reveal (style.css)
+TITLE: Step 21: About Grid & Scroll Reveal (style.css)
 DESC: Style the bottom About section, scroll reveal transition, and 2-column grid:
 CODE:
 .editorial-bottom {
@@ -653,10 +632,7 @@ CODE:
   transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.reveal-on-scroll.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
+.reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
 
 .bottom-grid {
   display: grid;
@@ -667,21 +643,16 @@ CODE:
   z-index: 2;
 }
 
-.bottom-copy p {
-  font-size: 0.96rem;
-  color: var(--ink-muted);
-  margin-bottom: 1rem;
-  max-width: 380px;
-}
+.bottom-copy p { font-size: 0.96rem; color: var(--ink-muted); margin-bottom: 1rem; max-width: 380px; }
 EXPLAIN:
-.reveal-on-scroll & .is-visible :: Starts hidden (opacity: 0, 30px down) and glides up to opacity: 1 when script.js adds .is-visible.
-display: grid; grid-template-columns: 1fr 1.2fr; :: Splits .bottom-grid into 2 columns (1 part left for text, 1.2 parts right for the cat-paw collage).
-z-index: 2; :: Keeps the text and button in front of the giant background CLICKS watermark.
-TIP: Next we style the cat-paw collage images, giant watermark, and footer in Step 21!
+.reveal-on-scroll & .is-visible :: Starts invisible (opacity: 0) until script.js adds .is-visible when you scroll down!
+display: grid; grid-template-columns: 1fr 1.2fr; :: Splits .bottom-grid into 2 columns (text left, cat-paw collage right).
+CHALLENGE: Notice how .reveal-on-scroll stays invisible until we connect script.js in Steps 25–34!
+TIP: Next we style the cat-paw collage images, giant watermark, and footer in Step 22!
 
 ===STEP===
-TITLE: Step 21: Cat-Paw Collage, CLICKS Watermark & Footer (style.css)
-DESC: Add the collage image animations, giant CLICKS background watermark, and bottom footer styles:
+TITLE: Step 22: Cat-Paw Collage & CLICKS Watermark (style.css)
+DESC: Add the collage image animations and giant CLICKS background watermark styles:
 CODE:
 .bottom-collage { display: flex; gap: 1.25rem; align-items: center; }
 
@@ -702,7 +673,7 @@ CODE:
   font-size: clamp(4.5rem, 15vw, 11rem);
   font-weight: normal;
   letter-spacing: 0.06em;
-  color: var(--watermark-tint);
+  color: var(--watermark-tint); /* 🎨 TRY CHANGING: Watermark tint color */
   line-height: 1;
   padding: 0.1em 0;
   margin-top: -1.2rem;
@@ -710,7 +681,16 @@ CODE:
   pointer-events: none;
   transition: transform 0.15s ease-out;
 }
+EXPLAIN:
+.collage-sm (44%) & .collage-lg (56%) :: Places the color wheel and exploded switch parts side-by-side with gentle motion.
+pointer-events: none; :: Makes the giant CLICKS word invisible to clicks so buttons overlapping it stay clickable.
+CHALLENGE: Try changing --watermark-tint in :root to a soft peach or light blue tint!
+TIP: Next we add the footer and mobile @media rules in Steps 23–24!
 
+===STEP===
+TITLE: Step 23: Bottom Footer Bar (style.css)
+DESC: Add the bottom footer strip styles right below .giant-watermark in style.css:
+CODE:
 .mini-footer {
   max-width: 1100px;
   margin: 0 auto;
@@ -722,56 +702,55 @@ CODE:
   border-top: 1px solid #E4E0D6;
 }
 EXPLAIN:
-.collage-sm (44%) & .collage-lg (56%) :: Sizes the color wheel and exploded cat-paw diagram side-by-side with rocking animations and click squish.
-pointer-events: none; (on giant-watermark) :: Makes the giant CLICKS word invisible to mouse clicks so buttons overlapping it stay clickable.
-margin-top: -1.2rem; :: Negative margin tucks CLICKS slightly up behind the collage for an editorial magazine look.
-.mini-footer :: Spreads the collection credit and copyright notice apart above a subtle top border.
-TIP: One last CSS step left: mobile responsive rules in Step 22!
+display: flex; justify-content: space-between; :: Spreads the collection credit and copyright notice to opposite sides.
+border-top: 1px solid #E4E0D6; :: Draws a subtle horizontal divider line above the footer.
+CHALLENGE: Try changing padding: 1.5rem 2rem 2.5rem to give the footer more breathing room!
+TIP: One last CSS step left: mobile responsive rules in Step 24!
+
 ===STEP===
-TITLE: Step 22: Mobile Responsive @media Rules (style.css)
+TITLE: Step 24: Mobile Responsive @media Rules (style.css)
 DESC: Add this @media block at the very bottom of style.css so your site adapts cleanly to phones and tablets:
 CODE:
 @media (max-width: 820px) {
-.hero-stage-wrapper { padding: 4.5rem 0.5rem; }
-.orbit-item { width: 115px; }
-.pos-tr { width: 125px; }
-.pos-tl { top: -5px; left: 0; }
-.pos-tr { top: -5px; right: 0; }
-.pos-bl { bottom: -5px; left: 2%; }
-.pos-br { bottom: -5px; right: 2%; }
-.hero-footer-row { flex-direction: column; align-items: flex-start; }
-.arrival-card { width: 230px; }
-.arrival-card.pos-left { transform: translateX(-160px) scale(0.78); }
-.arrival-card.pos-right { transform: translateX(160px) scale(0.78); }
-.bottom-grid { grid-template-columns: 1fr; }
-.giant-watermark { margin-top: 1rem; }
+  .hero-stage-wrapper { padding: 4.5rem 0.5rem; }
+  .orbit-item { width: 115px; }
+  .pos-tr { width: 125px; }
+  .pos-tl { top: -5px; left: 0; }
+  .pos-tr { top: -5px; right: 0; }
+  .pos-bl { bottom: -5px; left: 2%; }
+  .pos-br { bottom: -5px; right: 2%; }
+  .hero-footer-row { flex-direction: column; align-items: flex-start; }
+  .arrival-card { width: 230px; }
+  .arrival-card.pos-left { transform: translateX(-160px) scale(0.78); }
+  .arrival-card.pos-right { transform: translateX(160px) scale(0.78); }
+  .bottom-grid { grid-template-columns: 1fr; }
+  .giant-watermark { margin-top: 1rem; }
 }
 EXPLAIN:
-@media (max-width: 820px) :: Turns on these rules ONLY when the screen width is 820 pixels or smaller.
-.orbit-item { width: 115px; } :: Shrinks the 4 corner keychains so they do not cover CLICK your vibe on narrow phones.
-translateX(-160px) & translateX(160px) :: Pulls the left and right carousel cards closer together so they fit on smaller screens.
-grid-template-columns: 1fr; :: Stacks the About text and cat-paw collage into 1 single vertical column on phones.
-TIP: All of style.css is 100% complete! Open script.js (2nd icon on the green bar) for Steps 23–28.
+@media (max-width: 820px) :: Activates these rules ONLY when the screen is 820px wide or narrower (phones/tablets).
+grid-template-columns: 1fr; :: Stacks the About text and cat-paw collage into 1 vertical column on narrow phones.
+CHALLENGE: Resize your browser window narrower after finishing to watch your mobile layout snap into action!
+TIP: All of style.css is 100% complete! Open script.js (2nd icon on the green bar) for Steps 25–34.
+
 ===STEP===
-TITLE: Step 23: Wait for HTML & Grab Elements (script.js)
-DESC: In script.js, start by waiting for the HTML to load and grabbing our carousel elements:
+TITLE: Step 25: Wait for HTML & Grab Elements (script.js)
+DESC: In script.js, wait for the HTML to load and grab our 3-card carousel elements:
 CODE:
 document.addEventListener('DOMContentLoaded', () => {
-const cards = document.querySelectorAll('.arrival-card');
-const prevBtn = document.getElementById('prevBtn');
-const nextBtn = document.getElementById('nextBtn');
-const stage = document.querySelector('.carousel-stage');
-let activeIndex = 1;
+  const cards = document.querySelectorAll('.arrival-card');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const stage = document.querySelector('.carousel-stage');
+  let activeIndex = 1; /* 🎨 TRY CHANGING: 0 = Plain, 1 = Cat Paw, 2 = Name Clicker */
 EXPLAIN:
-document.addEventListener('DOMContentLoaded', ...) :: Waits until every HTML brick finishes building before running any JavaScript.
-const cards = document.querySelectorAll('.arrival-card') :: Finds all 3 product cards and saves them in a list called cards (index 0, 1, 2).
-document.getElementById('prevBtn') & nextBtn :: Grabs the left and right arrow buttons by their unique IDs.
-document.querySelector('.carousel-stage') :: Grabs the carousel stage container so we can detect when the mouse hovers over it.
-let activeIndex = 1; :: Creates a changeable number starting at 1 (Card 1 = Cat Paw Clicker in the center).
-TIP: Leave the closing }); open—we will add the rest of our JS inside it in Steps 24–28!
+document.addEventListener('DOMContentLoaded', ...) :: Waits until every HTML brick finishes building before running JavaScript.
+document.querySelectorAll('.arrival-card') :: Finds all 3 product cards (index 0, 1, and 2).
+let activeIndex = 1; :: Sets Cat Paw Clicker (index 1) as the starting center card.
+CHALLENGE: Try changing let activeIndex = 1 to 0 or 2 to start with a different keychain in the center!
+TIP: Leave the closing }); open—we will add the rest of our JS inside it in Steps 26–34!
 ===STEP===
-TITLE: Step 24: Write updateCarousel() Position Logic (script.js)
-DESC: Type this function inside DOMContentLoaded to assign pos-center, pos-left, and pos-right to the 3 cards:
+TITLE: Step 26: Carousel Position Logic (script.js)
+DESC: Type updateCarousel() inside DOMContentLoaded to assign pos-center, pos-left, and pos-right to the 3 cards:
 CODE:
 function updateCarousel() {
 cards.forEach((card, i) => {
@@ -786,15 +765,13 @@ card.classList.add('pos-right');
 });
 }
 EXPLAIN:
-function updateCarousel() :: Creates a reusable command we can call whenever activeIndex changes.
-cards.forEach((card, i) => ...) :: Loops through each card along with its position number i (0, 1, or 2).
-card.classList.remove(...) :: Wipes away old position classes before giving the card its new spot.
-if (i === activeIndex) :: If this card matches activeIndex, put it in the center spotlight (pos-center).
-(activeIndex + 2) % 3 :: Modulo (%) remainder math wraps numbers in a circle (0 to 1 to 2 to 0) to pick the left neighbor!
-TIP: Next we make clicking any side card glide it to the center in Step 25!
+function updateCarousel() :: Creates a reusable command we call whenever activeIndex changes.
+(activeIndex + 2) % 3 :: Remainder (%) loop math wraps 0, 1, 2 in a circle to pick the left neighbor!
+CHALLENGE: Notice how JavaScript only swaps class names—CSS transition in Step 19 does the smooth sliding!
+TIP: Next we make clicking side cards bring them to the center in Step 27!
 ===STEP===
-TITLE: Step 25: Click Side Cards & Arrow Buttons (script.js)
-DESC: Add click listeners to the 3 cards and the prevBtn / nextBtn arrows:
+TITLE: Step 27: Click Side Cards to Center (script.js)
+DESC: Add a click listener on each card so clicking a left or right card slides it into the center spotlight:
 CODE:
 cards.forEach((card, i) => {
 card.addEventListener('click', (e) => {
@@ -805,6 +782,14 @@ updateCarousel();
 }
 });
 });
+EXPLAIN:
+if (i !== activeIndex) { e.preventDefault(); } :: Stops WhatsApp from opening when clicking a side card, bringing it to the center instead!
+CHALLENGE: Once Steps 25–30 are done, try clicking the left or right card in Live Preview!
+TIP: Next we wire up the left and right arrow buttons in Step 28!
+===STEP===
+TITLE: Step 28: Left & Right Arrow Buttons (script.js)
+DESC: Connect prevBtn and nextBtn so clicking the circular arrows rotates the carousel:
+CODE:
 if (prevBtn) {
 prevBtn.addEventListener('click', () => {
 activeIndex = (activeIndex + 2) % 3;
@@ -818,18 +803,25 @@ updateCarousel();
 });
 }
 EXPLAIN:
-if (i !== activeIndex) { e.preventDefault(); } :: If you click a side card, e.preventDefault() stops WhatsApp from opening and brings that card to the center instead!
-prevBtn.addEventListener('click', ...) :: Steps activeIndex backward in the 3-card loop and calls updateCarousel().
-nextBtn.addEventListener('click', ...) :: Steps activeIndex forward in the 3-card loop and calls updateCarousel().
-TIP: Next we add the 3.5-second auto-slide timer in Step 26!
+prevBtn & nextBtn :: Steps activeIndex backward (+2 % 3) or forward (+1 % 3) and calls updateCarousel().
+CHALLENGE: Look how (activeIndex + 1) % 3 turns 2 back into 0 cleanly!
+TIP: Next we add the automatic 3.5-second slide timer in Step 29!
 ===STEP===
-TITLE: Step 26: Auto-Slide Timer & Hover Pause (script.js)
-DESC: Add setInterval so the carousel slides automatically every 3.5 seconds, and pauses when hovered:
+TITLE: Step 29: Auto-Slide Timer (script.js)
+DESC: Add setInterval so the carousel slides automatically every 3.5 seconds:
 CODE:
 let autoSlide = setInterval(() => {
 activeIndex = (activeIndex + 1) % 3;
 updateCarousel();
-}, 3500);
+}, 3500); /* 🎨 TRY CHANGING: Slide speed in ms (2000 = 2s, 5000 = 5s) */
+EXPLAIN:
+setInterval(..., 3500) :: Runs the slide function every 3500 milliseconds (3.5 seconds).
+CHALLENGE: Try changing 3500 to 2000 for faster auto-sliding, or 5000 for slower!
+TIP: Next we pause auto-slide when hovering over the cards in Step 30!
+===STEP===
+TITLE: Step 30: Pause Auto-Slide on Hover & Start (script.js)
+DESC: Pause the timer when the mouse hovers over the stage so kids can click Order Now easily, then call updateCarousel():
+CODE:
 if (stage) {
 stage.addEventListener('mouseenter', () => clearInterval(autoSlide));
 stage.addEventListener('mouseleave', () => {
@@ -841,14 +833,13 @@ updateCarousel();
 }
 updateCarousel();
 EXPLAIN:
-setInterval(..., 3500) :: Runs the slide function repeatedly every 3500 milliseconds (3.5 seconds).
-mouseenter & clearInterval(autoSlide) :: Pauses the timer when your mouse hovers over the stage so cards do not move while you click Order Now!
-mouseleave :: Restarts the 3.5-second timer as soon as your mouse leaves the stage.
-updateCarousel(); :: Runs once immediately on page load to set initial positions.
-TIP: Press Click & Run and watch the cards glide on their own!
+mouseenter & clearInterval(autoSlide) :: Freezes the timer while your mouse hovers over the cards.
+updateCarousel(); :: Sets the initial card positions immediately on page load.
+CHALLENGE: Press Click & Run right now—your 3-card carousel is alive and auto-sliding!
+TIP: Next we make the About section fade in on scroll in Steps 31–32!
 ===STEP===
-TITLE: Step 27: Scroll Reveal IntersectionObserver (script.js)
-DESC: Add the IntersectionObserver so the About section smoothly fades in when you scroll down to it:
+TITLE: Step 31: Scroll Reveal Observer Setup (script.js)
+DESC: Create an IntersectionObserver to detect when the About section scrolls into view:
 CODE:
 const observer = new IntersectionObserver((entries) => {
 entries.forEach(entry => {
@@ -856,33 +847,47 @@ if (entry.isIntersecting) {
 entry.target.classList.add('is-visible');
 }
 });
-}, { threshold: 0.2 });
+}, { threshold: 0.2 }); /* 🎨 TRY CHANGING: 0.1 = trigger earlier, 0.5 = trigger halfway */
+EXPLAIN:
+new IntersectionObserver(...) :: Smart scroll watcher that adds .is-visible when an element enters the screen.
+{ threshold: 0.2 } :: Triggers as soon as 20% of the section becomes visible.
+CHALLENGE: Try changing threshold: 0.2 to 0.1 so the collage reveals even sooner!
+TIP: Next we tell the observer which elements to watch in Step 32!
+===STEP===
+TITLE: Step 32: Watch .reveal-on-scroll Elements (script.js)
+DESC: Attach the observer to every element with class="reveal-on-scroll":
+CODE:
 document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
 EXPLAIN:
-new IntersectionObserver(...) :: Creates a smart scroll watcher that detects when elements enter your screen.
-if (entry.isIntersecting) :: True when the element scrolls into view—adds .is-visible to trigger the CSS fade-up.
-{ threshold: 0.2 } :: Triggers as soon as 20% of the section becomes visible on screen.
-observer.observe(el) :: Tells the watcher to monitor every element with class='reveal-on-scroll'.
-TIP: One final step left: parallax watermark scroll in Step 28!
+observer.observe(el) :: Starts watching the About section grid so it glides into view smoothly when you scroll down!
+CHALLENGE: Press Click & Run and scroll down to the About collage—the cat-paw wheel and exploded parts now appear!
+TIP: Two final steps left: the parallax CLICKS watermark in Steps 33–34!
 ===STEP===
-TITLE: Step 28: Parallax CLICKS Watermark & Export!
-DESC: Add the parallax watermark scroll effect and closing }); at the bottom of script.js, then press Click & Run and Export HTML:
+TITLE: Step 33: Grab Watermark & Scroll Listener (script.js)
+DESC: Grab the giant CLICKS watermark and listen to window scroll events:
 CODE:
 const watermark = document.getElementById('watermark');
 if (watermark) {
 window.addEventListener('scroll', () => {
 const rect = watermark.getBoundingClientRect();
+EXPLAIN:
+document.getElementById('watermark') :: Grabs the giant CLICKS background text.
+watermark.getBoundingClientRect() :: Measures how far CLICKS is from the top and bottom of your screen.
+CHALLENGE: Keep your cursor inside the scroll listener for the final calculation in Step 34!
+TIP: Finish the parallax movement and closing brackets in Step 34!
+===STEP===
+TITLE: Step 34: Parallax CLICKS Drift & Export .ZIP! (script.js)
+DESC: Calculate the sideways pixel shift as you scroll and close all brackets, then click Export .ZIP!
+CODE:
 if (rect.top < window.innerHeight && rect.bottom > 0) {
-const shift = (window.innerHeight - rect.top) * 0.06;
+const shift = (window.innerHeight - rect.top) * 0.06; /* 🎨 TRY CHANGING: 0.12 = faster slide! */
 watermark.style.transform = translateX(${shift - 25}px);
 }
 });
 }
 });
 EXPLAIN:
-document.getElementById('watermark') :: Grabs the giant CLICKS watermark div.
-watermark.getBoundingClientRect() :: Measures how far the watermark is from the top and bottom of your browser window.
-(window.innerHeight - rect.top) * 0.06 :: Calculates a gentle horizontal pixel shift as you scroll down.
-watermark.style.transform = translateX(...) :: Moves the giant CLICKS watermark smoothly sideways in real time!
-}); :: Closes the DOMContentLoaded listener from Step 23. You finished all 28 steps!
-TIP: Click Export HTML at the top right to download your complete, self-written Pocket Click website!
+(window.innerHeight - rect.top) * 0.06 :: Multiplies scroll position by 0.06 for a smooth parallax drift.
+}); :: Closes the scroll listener, if-block, and DOMContentLoaded wrapper. You completed all 34 steps!
+CHALLENGE: Try changing 0.06 to 0.15 to make the giant CLICKS watermark glide twice as fast when scrolling!
+TIP: Click Export .ZIP at the top right to download your full project folder ready for GitHub!
