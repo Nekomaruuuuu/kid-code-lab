@@ -857,37 +857,39 @@ TIP: Next we tell the observer which elements to watch in Step 32!
 TITLE: Step 32: Watch .reveal-on-scroll Elements (script.js)
 DESC: Attach the observer to every element with class="reveal-on-scroll":
 CODE:
-document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+  document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
 EXPLAIN:
 observer.observe(el) :: Starts watching the About section grid so it glides into view smoothly when you scroll down!
 CHALLENGE: Press Click & Run and scroll down to the About collage—the cat-paw wheel and exploded parts now appear!
 TIP: Two final steps left: the parallax CLICKS watermark in Steps 33–34!
+
 ===STEP===
 TITLE: Step 33: Grab Watermark & Scroll Listener (script.js)
 DESC: Grab the giant CLICKS watermark and listen to window scroll events:
 CODE:
-const watermark = document.getElementById('watermark');
-if (watermark) {
-window.addEventListener('scroll', () => {
-const rect = watermark.getBoundingClientRect();
+  const watermark = document.getElementById('watermark');
+  if (watermark) {
+    window.addEventListener('scroll', () => {
+      const rect = watermark.getBoundingClientRect();
 EXPLAIN:
 document.getElementById('watermark') :: Grabs the giant CLICKS background text.
 watermark.getBoundingClientRect() :: Measures how far CLICKS is from the top and bottom of your screen.
 CHALLENGE: Keep your cursor inside the scroll listener for the final calculation in Step 34!
 TIP: Finish the parallax movement and closing brackets in Step 34!
+
 ===STEP===
 TITLE: Step 34: Parallax CLICKS Drift & Export .ZIP! (script.js)
 DESC: Calculate the sideways pixel shift as you scroll and close all brackets, then click Export .ZIP!
 CODE:
-if (rect.top < window.innerHeight && rect.bottom > 0) {
-const shift = (window.innerHeight - rect.top) * 0.06; /* 🎨 TRY CHANGING: 0.12 = faster slide! */
-watermark.style.transform = translateX(${shift - 25}px);
-}
-});
-}
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        const shift = (window.innerHeight - rect.top) * 0.06; /* 🎨 TRY CHANGING: 0.12 = faster slide! */
+        watermark.style.transform = 'translateX(' + (shift - 25) + 'px)';
+      }
+    });
+  }
 });
 EXPLAIN:
-(window.innerHeight - rect.top) * 0.06 :: Multiplies scroll position by 0.06 for a smooth parallax drift.
+'translateX(' + (shift - 25) + 'px)' :: Glues the calculated number into a CSS translateX(...) shift as you scroll.
 }); :: Closes the scroll listener, if-block, and DOMContentLoaded wrapper. You completed all 34 steps!
 CHALLENGE: Try changing 0.06 to 0.15 to make the giant CLICKS watermark glide twice as fast when scrolling!
 TIP: Click Export .ZIP at the top right to download your full project folder ready for GitHub!
