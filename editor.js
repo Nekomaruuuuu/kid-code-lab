@@ -174,7 +174,6 @@ if (showWhereBtn) {
   });
 }
 
-
 if (buddyCloseBtn) {
   buddyCloseBtn.addEventListener('click', () => {
     playSwitchClick('click');
@@ -274,15 +273,13 @@ function renderStep() {
 
   const h3 = document.createElement('h3');
   h3.textContent = s.title;
-  instructionBody.appendChild(h3);
-
-  const p = document.createElement('p');
-  p.textContent = s.desc;
-  instructionBody.appendChild(p);
-
-  const wrap = document.createElement('div');
-  wrap.className = 'snippet-wrap';
-  const badge = document.createElement('span');
+instructionBody.appendChild(h3);
+const p = document.createElement('p');
+p.textContent = s.desc;
+instructionBody.appendChild(p);
+const wrap = document.createElement('div');
+wrap.className = 'snippet-wrap';
+const badge = document.createElement('span');
 badge.className = 'snippet-badge';
 badge.textContent = 'Comments auto-clean on Copy';
 const copyBtn = document.createElement('button');
@@ -464,26 +461,23 @@ if (tagPrefix.length > 1 && studentLines.some(sl => sl.startsWith(tagPrefix))) r
 return false;
 }
 function findBestMatchingLine(rawLines, normReq) {
-  const words = normReq.replace(/[<>{}();:="']/g, ' ').split(/\s+/).filter(w => w.length > 2);
-  let bestIdx = -1;
-  let bestScore = 0;
-
-  rawLines.forEach((rl, idx) => {
-    const normStudent = normalizeLine(rl);
-    if (!normStudent) return;
-    let score = 0;
-    words.forEach(w => {
-      if (normStudent.includes(w)) score++;
-    });
-    if (score > bestScore) {
-      bestScore = score;
-      bestIdx = idx;
-    }
-  });
-
-  return bestScore > 0 ? bestIdx : -1;
+const words = normReq.replace(/[<>{}();:="']/g, ' ').split(/\s+/).filter(w => w.length > 2);
+let bestIdx = -1;
+let bestScore = 0;
+rawLines.forEach((rl, idx) => {
+const normStudent = normalizeLine(rl);
+if (!normStudent) return;
+let score = 0;
+words.forEach(w => {
+if (normStudent.includes(w)) score++;
+});
+if (score > bestScore) {
+bestScore = score;
+bestIdx = idx;
 }
-
+});
+return bestScore > 0 ? bestIdx : -1;
+}
 function validateCurrentStep() {
 if (!steps.length) return true;
 for (let stepIdx = 0; stepIdx <= currentStep; stepIdx++) {
