@@ -156,7 +156,7 @@ body {
   font-size: 1.02rem;
   color: var(--text-headings);
   opacity: 0.88;
-  max-width: 620px;
+  max-width: 640px;
   margin-bottom: 1.5rem;
 }
 
@@ -233,7 +233,7 @@ body {
 }
 
 .section-head p {
-  max-width: 580px;
+  max-width: 620px;
   margin: 0 auto;
   opacity: 0.85;
 }
@@ -521,8 +521,8 @@ body {
     width: 165px;
     height: 165px;
     margin: -1rem auto 0.5rem;
-  }
-  .hero-actions { justify-content: center; }
+}
+.hero-actions { justify-content: center; }
 .tracks-grid { grid-template-columns: 1fr; }
 .track-card { padding: 1.5rem 1.5rem 1.5rem 115px; }
 .card-bunny { width: 145px; height: 145px; left: -24px; }
