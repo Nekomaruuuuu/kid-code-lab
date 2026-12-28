@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TechBunny Studio — Kid's Coding, Robotics, Games & AI Lab</title>
+  <title>TechBunny Studio — Kid's Coding, Games, Robotics & AI Academy</title>
   <link rel="icon" type="image/png" href="images/newlogo.png">
-  <link rel="stylesheet" href="home.css?v=2">
+  <link rel="stylesheet" href="home.css?v=3">
 </head>
 <body>
 
@@ -17,210 +17,364 @@
     </a>
 
     <nav class="hub-nav">
-      <a href="#tracks" class="nav-link">Tracks</a>
+      <a href="#path-finder" class="nav-link">Path Finder</a>
+      <a href="#tracks" class="nav-link">9 Tracks</a>
       <a href="#how-it-works" class="nav-link">How It Works</a>
       <a href="editor.html" class="nav-cta">Open Code Lab &#9654;</a>
     </nav>
   </header>
+
+  <!-- BADGE PROGRESS RIBBON -->
+  <div class="badge-ribbon">
+    <div class="badge-ribbon-inner">
+      <div class="badge-icons-row">
+        <span class="mini-badge earned" title="Explorer Starter Badge">&#128048;</span>
+        <span class="mini-badge" title="Web Builder Badge">&#127760;</span>
+        <span class="mini-badge" title="3D Game Creator Badge">&#127918;</span>
+        <span class="mini-badge" title="Python & Cyber Badge">&#128737;</span>
+        <span class="mini-badge" title="Robotics & AI Inventor Badge">&#129302;</span>
+      </div>
+      <span class="badge-status-text">Save your progress &amp; collect TechBunny badges as you complete quests!</span>
+      <a href="editor.html" class="badge-resume-pill">Continue Quest &#9654;</a>
+    </div>
+  </div>
 
   <!-- HERO WELCOME SECTION -->
   <section class="hero-banner">
     <div class="hero-card">
       <img src="images/Amazing.png" alt="TechBunny Hero Mascot" class="hero-bunny">
       <div class="hero-copy">
-        <span class="hero-pill">KID'S INTERACTIVE CODE, GAMES, ROBOTICS &amp; AI LAB</span>
-        <h1>Build Real Websites, Games, Robots &amp; AI with TechBunny!</h1>
-        <p>Learn step-by-step by typing real industry code—from HTML, JavaScript, and Python + SQL to Roblox (Luau), Arduino (C++), Unity (C#), Cybersecurity, and AI.</p>
+        <span class="hero-pill">PLAYFUL CODING &bull; REAL INDUSTRY LANGUAGES</span>
+        <h1>Play, Build &amp; Ship Real Code with TechBunny!</h1>
+        <p>Master <strong>HTML/CSS, JavaScript, Roblox (Luau), Python &amp; SQL, Cybersecurity, Arduino (C++), Unity (C#), and AI</strong> through guided quests, instant bug-fixing hints, and your own live GitHub portfolio.</p>
         <div class="hero-actions">
-          <a href="editor.html" class="btn-primary">Start Track 1: Web Dev (34 Steps) &#9654;</a>
-          <a href="#tracks" class="btn-secondary">Explore All 9 Tracks &#8595;</a>
+          <a href="editor.html" class="btn-primary">Start Track 1: Web Dev &#9654;</a>
+          <a href="#path-finder" class="btn-secondary">Find My Best Track &#10024;</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 9 LEARNING TRACKS PORTAL -->
+  <!-- INTERACTIVE PATH FINDER -->
+  <section class="finder-section" id="path-finder">
+    <div class="finder-card">
+      <div class="finder-head">
+        <span class="sub-tag">QUICK 1-CLICK GUIDE</span>
+        <h2>What are you most interested in building?</h2>
+        <p>Pick a goal below and TechBunny will highlight the exact track for you!</p>
+      </div>
+
+      <div class="interest-grid" id="interestGrid">
+        <button type="button" class="interest-pill" data-recommend="track-web">
+          <span class="int-icon">&#127760;</span>
+          <span>Websites &amp; My Own Portfolio</span>
+        </button>
+        <button type="button" class="interest-pill" data-recommend="track-roblox">
+          <span class="int-icon">&#127918;</span>
+          <span>3D Games (Roblox &amp; Unity)</span>
+        </button>
+        <button type="button" class="interest-pill" data-recommend="track-python">
+          <span class="int-icon">&#128274;</span>
+          <span>Python, Databases &amp; Cyber Defense</span>
+        </button>
+        <button type="button" class="interest-pill" data-recommend="track-arduino">
+          <span class="int-icon">&#129302;</span>
+          <span>Robots, Sensors &amp; Smart AI</span>
+        </button>
+        <button type="button" class="interest-pill" data-recommend="track-web">
+          <span class="int-icon">&#10024;</span>
+          <span>I'm brand new — Start me at Step 1!</span>
+        </button>
+      </div>
+
+      <div class="finder-result" id="finderResult">
+        <img src="images/Tips.png" alt="Tip Bunny" class="finder-result-bunny">
+        <div>
+          <strong id="finderResultTitle">Recommended Track Highlighted Below!</strong>
+          <p id="finderResultText">Scroll down to see your matched quest card glowing in pink.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- 9 LEARNING TRACKS ORGANIZED INTO 3 STAGES -->
   <main class="tracks-section" id="tracks">
     <div class="section-head">
-      <span class="sub-tag">BEGINNER TO PRO ROADMAP</span>
-      <h2>9 TechBunny Learning Tracks</h2>
-      <p>Start with Web Development to build your foundation, publish your own portfolio, and level up into games, databases, security, hardware, and AI!</p>
+      <span class="sub-tag">STRUCTURED CURRICULUM ROADMAP</span>
+      <h2>Explore &bull; Design &bull; Invent</h2>
+      <p>Follow the 3-stage path from beginner web bricks to pro 3D engines, hardware robotics, and artificial intelligence.</p>
     </div>
 
     <!-- FILTER TABS -->
     <div class="filter-bar" id="filterBar">
       <button class="filter-btn active" data-filter="all">All Tracks (9)</button>
-      <button class="filter-btn" data-filter="web">Web &amp; Portfolio</button>
+      <button class="filter-btn" data-filter="web">Stage 1: Explore (Web &amp; JS)</button>
       <button class="filter-btn" data-filter="games">3D Games (Roblox &amp; Unity)</button>
       <button class="filter-btn" data-filter="data">Python, SQL &amp; Cyber</button>
       <button class="filter-btn" data-filter="hardware">Arduino (C++) &amp; AI</button>
     </div>
 
-    <!-- TRACK CARDS GRID -->
-    <div class="tracks-grid" id="tracksGrid">
+    <!-- STAGE 1: EXPLORE -->
+    <div class="stage-divider">
+      <span class="stage-pill">&#129517; Stage 1: Explore — Build &amp; Publish on the Web</span>
+    </div>
 
-      <!-- TRACK 1: WEB DEVELOPMENT (LIVE) -->
-      <article class="track-card is-live" data-category="web">
+    <div class="tracks-grid">
+      <!-- TRACK 1 -->
+      <article class="track-card is-live" id="track-web" data-category="web">
+        <div class="card-accent-bar bar-pink"></div>
         <img src="images/Change(for%20image,%20colour%20and%20ect).png" alt="Web Dev Bunny" class="card-bunny">
-        <div class="card-top">
-          <span class="track-badge live">LIVE &bull; START HERE</span>
-          <span class="level-tag">Track 1 &bull; 34 Steps</span>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="track-badge live">LIVE &bull; START HERE</span>
+            <span class="level-tag">Track 1 &bull; 34 Steps</span>
+          </div>
+          <h3>Web Development: Pocket Click Store</h3>
+          <p>Build an animated 3D keychain product website from scratch using real <strong>HTML5</strong> and <strong>CSS3</strong> bricks, custom fonts, and floating motion.</p>
+          <div class="skill-tags">
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>Animations</span>
+          </div>
+          <div class="card-actions-row">
+            <a href="editor.html" class="card-btn primary">Launch Quest &#9654;</a>
+            <button type="button" class="card-btn secondary" data-syllabus="web">View Units (4)</button>
+          </div>
         </div>
-        <h3>Web Development: Pocket Click Store</h3>
-        <p>Build a complete, animated 3D keychain product website from scratch using real <strong>HTML5</strong> and <strong>CSS3</strong> bricks, custom fonts, and floating animations.</p>
-        <div class="skill-tags">
-          <span>HTML5</span>
-          <span>CSS3</span>
-          <span>Animations</span>
-          <span>.ZIP Export</span>
+        <div class="card-meta-footer">
+          <span>&#128246; Beginner Friendly</span>
+          <span>&#127942; Portfolio Project</span>
+          <span>&#9201; 3 Hours</span>
         </div>
-        <a href="editor.html" class="card-btn primary">Launch Quest &#9654;</a>
       </article>
 
-      <!-- TRACK 2: MY DEVELOPER PORTFOLIO -->
-      <article class="track-card" data-category="web">
+      <!-- TRACK 2 -->
+      <article class="track-card" id="track-portfolio" data-category="web">
+        <div class="card-accent-bar bar-gold"></div>
         <img src="images/Edit%20me%20(for%20text)%20.png" alt="Portfolio Bunny" class="card-bunny">
-        <div class="card-top">
-          <span class="track-badge soon">COMING SOON</span>
-          <span class="level-tag">Track 2 &bull; 18 Steps</span>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="track-badge soon">COMING SOON</span>
+            <span class="level-tag">Track 2 &bull; 18 Steps</span>
+          </div>
+          <h3>My Developer Portfolio &amp; GitHub</h3>
+          <p>Create your own personal creator website and host it live on <strong>GitHub Pages</strong> so you can showcase every game, bot, and app you build!</p>
+          <div class="skill-tags">
+            <span>Git &amp; GitHub</span>
+            <span>Live Hosting</span>
+            <span>Responsive UI</span>
+          </div>
+          <div class="card-actions-row">
+            <button type="button" class="card-btn secondary" data-syllabus="portfolio">View Units (3)</button>
+          </div>
         </div>
-        <h3>My Developer Portfolio &amp; GitHub</h3>
-        <p>Build your own personal creator website and publish it live online using <strong>GitHub Pages</strong> so you can showcase every game, bot, and app you code!</p>
-        <div class="skill-tags">
-          <span>Portfolio UI</span>
-          <span>Git &amp; GitHub</span>
-          <span>Live Hosting</span>
-          <span>Responsive CSS</span>
+        <div class="card-meta-footer">
+          <span>&#128246; Beginner Friendly</span>
+          <span>&#127760; Live Website</span>
+          <span>&#9201; 2 Hours</span>
         </div>
-        <button type="button" class="card-btn secondary" data-track-name="My Developer Portfolio & GitHub">Preview Syllabus</button>
       </article>
 
-      <!-- TRACK 3: JAVASCRIPT & LIVE APIS -->
-      <article class="track-card" data-category="web">
+      <!-- TRACK 3 -->
+      <article class="track-card" id="track-js" data-category="web">
+        <div class="card-accent-bar bar-rose"></div>
         <img src="images/Good%20Job%20after%20finish%20step%20(%201%20until%2010).png" alt="JavaScript Bunny" class="card-bunny">
-        <div class="card-top">
-          <span class="track-badge soon">COMING SOON</span>
-          <span class="level-tag">Track 3 &bull; 24 Steps</span>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="track-badge soon">COMING SOON</span>
+            <span class="level-tag">Track 3 &bull; 24 Steps</span>
+          </div>
+          <h3>JavaScript: Mini-Games &amp; Live APIs</h3>
+          <p>Bring webpages to life! Code click counters, sound effects, scoreboards, and live data apps using modern <strong>JavaScript (ES6+)</strong>.</p>
+          <div class="skill-tags">
+            <span>JavaScript</span>
+            <span>DOM Events</span>
+            <span>JSON APIs</span>
+          </div>
+          <div class="card-actions-row">
+            <button type="button" class="card-btn secondary" data-syllabus="js">View Units (4)</button>
+          </div>
         </div>
-        <h3>JavaScript: Mini-Games &amp; Live APIs</h3>
-        <p>Bring webpages to life! Code click counters, sound effects, scoreboards, and live data apps using modern <strong>JavaScript (ES6+)</strong> and JSON APIs.</p>
-        <div class="skill-tags">
-          <span>JavaScript</span>
-          <span>DOM Events</span>
-          <span>JSON APIs</span>
-          <span>2D Games</span>
+        <div class="card-meta-footer">
+          <span>&#128246; Beginner &rarr; Interm.</span>
+          <span>&#127918; 2D Web Game</span>
+          <span>&#9201; 4 Hours</span>
         </div>
-        <button type="button" class="card-btn secondary" data-track-name="JavaScript: Mini-Games & Live APIs">Preview Syllabus</button>
       </article>
+    </div>
 
-      <!-- TRACK 4: ROBLOX GAME DEV (LUAU) -->
-      <article class="track-card" data-category="games">
+    <!-- STAGE 2: DESIGN -->
+    <div class="stage-divider">
+      <span class="stage-pill">&#127912; Stage 2: Design — 3D Worlds, Databases &amp; Cyber Defense</span>
+    </div>
+
+    <div class="tracks-grid">
+      <!-- TRACK 4 -->
+      <article class="track-card" id="track-roblox" data-category="games">
+        <div class="card-accent-bar bar-crimson"></div>
         <img src="images/Amazing.png" alt="Roblox Bunny" class="card-bunny">
-        <div class="card-top">
-          <span class="track-badge soon">COMING SOON</span>
-          <span class="level-tag">Track 4 &bull; 22 Steps</span>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="track-badge soon">COMING SOON</span>
+            <span class="level-tag">Track 4 &bull; 22 Steps</span>
+          </div>
+          <h3>Roblox Studio: 3D Obby &amp; Tycoon (Luau)</h3>
+          <p>Code real 3D multiplayer worlds in <strong>Roblox Studio</strong>! Write clean <strong>Luau</strong> scripts for lava blocks, speed pads, checkpoints, and coin leaderboards.</p>
+          <div class="skill-tags">
+            <span>Roblox Studio</span>
+            <span>Luau</span>
+            <span>3D Physics</span>
+          </div>
+          <div class="card-actions-row">
+            <button type="button" class="card-btn secondary" data-syllabus="roblox">View Units (4)</button>
+          </div>
         </div>
-        <h3>Roblox Studio: 3D Obby &amp; Tycoon (Luau)</h3>
-        <p>Code real 3D worlds in <strong>Roblox Studio</strong>! Write clean <strong>Luau</strong> scripts for disappearing lava blocks, speed pads, coin leaderboards, and checkpoints.</p>
-        <div class="skill-tags">
-          <span>Roblox Studio</span>
-          <span>Luau Scripting</span>
-          <span>3D Physics</span>
-          <span>Leaderboards</span>
+        <div class="card-meta-footer">
+          <span>&#128246; Intermediate</span>
+          <span>&#127918; Playable 3D Obby</span>
+          <span>&#9201; 5 Hours</span>
         </div>
-        <button type="button" class="card-btn secondary" data-track-name="Roblox Studio: 3D Obby & Tycoon (Luau)">Preview Syllabus</button>
       </article>
 
-      <!-- TRACK 5: PYTHON & SQL DATABASES -->
-      <article class="track-card" data-category="data">
+      <!-- TRACK 5 -->
+      <article class="track-card" id="track-python" data-category="data">
+        <div class="card-accent-bar bar-gold"></div>
         <img src="images/Tips.png" alt="Python SQL Bunny" class="card-bunny">
-        <div class="card-top">
-          <span class="track-badge soon">COMING SOON</span>
-          <span class="level-tag">Track 5 &bull; 28 Steps</span>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="track-badge soon">COMING SOON</span>
+            <span class="level-tag">Track 5 &bull; 28 Steps</span>
+          </div>
+          <h3>Python &amp; SQL: Virtual Pet &amp; Data Lab</h3>
+          <p>Master clean coding and real databases! Build a digital bunny pet and save player high scores into a real <strong>SQLite / SQL</strong> table using <strong>Python 3</strong>.</p>
+          <div class="skill-tags">
+            <span>Python 3</span>
+            <span>SQL Queries</span>
+            <span>SQLite</span>
+          </div>
+          <div class="card-actions-row">
+            <button type="button" class="card-btn secondary" data-syllabus="python">View Units (4)</button>
+          </div>
         </div>
-        <h3>Python &amp; SQL: Virtual Pet &amp; Data Lab</h3>
-        <p>Master clean coding and real databases! Build a digital bunny pet and save player high scores into a real <strong>SQLite / SQL</strong> database using <strong>Python 3</strong>.</p>
-        <div class="skill-tags">
-          <span>Python 3</span>
-          <span>SQL Queries</span>
-          <span>SQLite Tables</span>
-          <span>Loops &amp; Logic</span>
+        <div class="card-meta-footer">
+          <span>&#128246; Beginner &rarr; Interm.</span>
+          <span>&#128451; Real SQL Database</span>
+          <span>&#9201; 5 Hours</span>
         </div>
-        <button type="button" class="card-btn secondary" data-track-name="Python & SQL: Virtual Pet & Data Lab">Preview Syllabus</button>
       </article>
 
-      <!-- TRACK 6: CYBERSECURITY LAB -->
-      <article class="track-card" data-category="data">
+      <!-- TRACK 6 -->
+      <article class="track-card" id="track-cyber" data-category="data">
+        <div class="card-accent-bar bar-pink"></div>
         <img src="images/Warning.png" alt="Cybersecurity Bunny" class="card-bunny">
-        <div class="card-top">
-          <span class="track-badge soon">COMING SOON</span>
-          <span class="level-tag">Track 6 &bull; 20 Steps</span>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="track-badge soon">COMING SOON</span>
+            <span class="level-tag">Track 6 &bull; 20 Steps</span>
+          </div>
+          <h3>Cybersecurity: Ciphers &amp; Bug Defense</h3>
+          <p>Think like a digital defender! Crack secret Caesar ciphers, build a password strength meter, and patch vulnerable web forms against hackers.</p>
+          <div class="skill-tags">
+            <span>Encryption</span>
+            <span>Password Hashing</span>
+            <span>Bug Defense</span>
+          </div>
+          <div class="card-actions-row">
+            <button type="button" class="card-btn secondary" data-syllabus="cyber">View Units (3)</button>
+          </div>
         </div>
-        <h3>Cybersecurity: Ciphers &amp; Bug Defense</h3>
-        <p>Think like a digital defender! Crack secret Caesar ciphers, build a password strength checker, and patch real web vulnerabilities against hackers.</p>
-        <div class="skill-tags">
-          <span>Encryption</span>
-          <span>Password Safety</span>
-          <span>XSS &amp; SQL Defense</span>
-          <span>Cyber Escape</span>
+        <div class="card-meta-footer">
+          <span>&#128246; Intermediate</span>
+          <span>&#128737; Cyber Escape Badge</span>
+          <span>&#9201; 3 Hours</span>
         </div>
-        <button type="button" class="card-btn secondary" data-track-name="Cybersecurity: Ciphers & Bug Defense">Preview Syllabus</button>
       </article>
+    </div>
+    <!-- STAGE 3: INVENT -->
+    <div class="stage-divider">
+      <span class="stage-pill">&#128640; Stage 3: Invent — Hardware Robotics, Pro 3D &amp; Smart AI</span>
+    </div>
 
-      <!-- TRACK 7: ARDUINO & ROBOTICS (C++) -->
-      <article class="track-card" data-category="hardware">
+    <div class="tracks-grid">
+      <!-- TRACK 7 -->
+      <article class="track-card" id="track-arduino" data-category="hardware">
+        <div class="card-accent-bar bar-rose"></div>
         <img src="images/Good%20Job%20(after%20finish%20step%2011%20until%2020).png" alt="Arduino C++ Bunny" class="card-bunny">
-        <div class="card-top">
-          <span class="track-badge soon">COMING SOON</span>
-          <span class="level-tag">Track 7 &bull; 22 Steps</span>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="track-badge soon">COMING SOON</span>
+            <span class="level-tag">Track 7 &bull; 22 Steps</span>
+          </div>
+          <h3>Arduino &amp; Robotics (C++ Hardware)</h3>
+          <p>Step off the screen into real electronics! Program LEDs, buzzers, ultrasonic distance sensors, and servo motors using real <strong>C++</strong> sketches.</p>
+          <div class="skill-tags">
+            <span>C++</span>
+            <span>Arduino Uno</span>
+            <span>Sensors &amp; Servos</span>
+          </div>
+          <div class="card-actions-row">
+            <button type="button" class="card-btn secondary" data-syllabus="arduino">View Units (4)</button>
+          </div>
         </div>
-        <h3>Arduino &amp; Robotics (C++ Hardware)</h3>
-        <p>Step off the screen into real electronics! Program LEDs, buzzers, ultrasonic distance sensors, and servo motors using real <strong>C++</strong> sketches.</p>
-        <div class="skill-tags">
-          <span>C++</span>
-          <span>Arduino Uno</span>
-          <span>Sensors &amp; Servos</span>
-          <span>Smart Robotics</span>
+        <div class="card-meta-footer">
+          <span>&#128246; Intermediate</span>
+          <span>&#129302; Hardware Robotics</span>
+          <span>&#9201; 4 Hours</span>
         </div>
-        <button type="button" class="card-btn secondary" data-track-name="Arduino & Robotics (C++ Hardware)">Preview Syllabus</button>
       </article>
 
-      <!-- TRACK 8: UNITY 3D GAME DEV (C#) -->
-      <article class="track-card" data-category="games">
+      <!-- TRACK 8 -->
+      <article class="track-card" id="track-unity" data-category="games">
+        <div class="card-accent-bar bar-crimson"></div>
         <img src="images/Wrong%20code.png" alt="Unity C# Bunny" class="card-bunny">
-        <div class="card-top">
-          <span class="track-badge soon">COMING SOON</span>
-          <span class="level-tag">Track 8 &bull; 26 Steps</span>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="track-badge soon">COMING SOON</span>
+            <span class="level-tag">Track 8 &bull; 26 Steps</span>
+          </div>
+          <h3>Unity 3D Game Studio (C# Pro Track)</h3>
+          <p>Graduate to pro indie game engineering! Program 3D player movement, rigidbody physics, enemy AI patrols, and health UI in <strong>Unity</strong> using <strong>C#</strong>.</p>
+          <div class="skill-tags">
+            <span>C#</span>
+            <span>Unity 3D</span>
+            <span>Enemy AI</span>
+          </div>
+          <div class="card-actions-row">
+            <button type="button" class="card-btn secondary" data-syllabus="unity">View Units (4)</button>
+          </div>
         </div>
-        <h3>Unity 3D Game Studio (C# Pro Track)</h3>
-        <p>Graduate to pro indie game engineering! Program 3D player movement, rigidbody physics, enemy AI patrols, and health UI in <strong>Unity</strong> using <strong>C#</strong>.</p>
-                <div class="skill-tags">
-          <span>C#</span>
-          <span>Unity 3D</span>
-          <span>Game Physics</span>
-          <span>Enemy AI</span>
+        <div class="card-meta-footer">
+          <span>&#128246; Pro Level</span>
+          <span>&#127918; 3D Indie Game</span>
+          <span>&#9201; 8 Hours</span>
         </div>
-        <button type="button" class="card-btn secondary" data-track-name="Unity 3D Game Studio (C# Pro Track)">Preview Syllabus</button>
       </article>
 
-      <!-- TRACK 9: AI BUILDER LAB -->
-      <article class="track-card" data-category="hardware">
+      <!-- TRACK 9 -->
+      <article class="track-card" id="track-ai" data-category="hardware">
+        <div class="card-accent-bar bar-gold"></div>
         <img src="images/Step%20complete.png" alt="AI Bunny" class="card-bunny">
-        <div class="card-top">
-          <span class="track-badge soon">COMING SOON</span>
-          <span class="level-tag">Track 9 &bull; 20 Steps</span>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="track-badge soon">COMING SOON</span>
+            <span class="level-tag">Track 9 &bull; 20 Steps</span>
+          </div>
+          <h3>AI Builder Lab: Smart Study Helper</h3>
+          <p>Discover how modern AI works! Train pattern classifiers, design safe system guardrails, and build your own smart study assistant with <strong>Python &amp; AI</strong>.</p>
+          <div class="skill-tags">
+            <span>Python AI</span>
+            <span>Prompt Guardrails</span>
+            <span>Smart Chatbots</span>
+          </div>
+          <div class="card-actions-row">
+            <button type="button" class="card-btn secondary" data-syllabus="ai">View Units (3)</button>
+          </div>
         </div>
-        <h3>AI Builder Lab: Smart Study Helper</h3>
-        <p>Discover how modern AI works! Train pattern classifiers, design safe system guardrails, and build your own smart study assistant with <strong>Python &amp; AI</strong>.</p>
-        <div class="skill-tags">
-          <span>AI &amp; Prompts</span>
-          <span>Python AI</span>
-          <span>Safety Rules</span>
-          <span>Smart Chatbots</span>
+        <div class="card-meta-footer">
+          <span>&#128246; Intermediate</span>
+          <span>&#10024; AI Assistant App</span>
+          <span>&#9201; 4 Hours</span>
         </div>
-        <button type="button" class="card-btn secondary" data-track-name="AI Builder Lab: Smart Study Helper">Preview Syllabus</button>
       </article>
-
     </div>
   </main>
 
@@ -233,7 +387,7 @@
     <div class="steps-grid">
       <div class="step-box">
         <span class="step-num">1</span>
-        <h4>Follow Bite-Sized Steps</h4>
+        <h4>Follow Bite-Sized Units</h4>
         <p>Every lesson explains each line of code in plain, kid-friendly words with creative challenges to customize colors, text, and logic.</p>
       </div>
       <div class="step-box">
@@ -249,20 +403,69 @@
     </div>
   </section>
 
-  <!-- FOOTER -->
+  <!-- MULTI-COLUMN CATALOG FOOTER -->
   <footer class="hub-footer">
-    <p><strong>TechBunny Studio</strong> &bull; Kid's Creative Coding, Games, Robotics &amp; AI Playground</p>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Learning Tracks</h4>
+        <ul>
+          <li><a href="editor.html">Web Development (HTML/CSS)</a></li>
+          <li><a href="#track-portfolio">My Developer Portfolio</a></li>
+          <li><a href="#track-js">JavaScript &amp; Live APIs</a></li>
+          <li><a href="#track-roblox">Roblox Studio (Luau)</a></li>
+          <li><a href="#track-unity">Unity 3D Game Dev (C#)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Languages</h4>
+        <ul>
+          <li><a href="editor.html">HTML5 &amp; CSS3</a></li>
+          <li><a href="#track-js">JavaScript (ES6+)</a></li>
+          <li><a href="#track-roblox">Luau (Lua)</a></li>
+          <li><a href="#track-python">Python 3 &amp; SQL</a></li>
+          <li><a href="#track-arduino">C++ (Arduino)</a></li>
+          <li><a href="#track-unity">C# (Unity)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Subjects &amp; Skills</h4>
+        <ul>
+          <li><a href="#track-portfolio">Git &amp; GitHub Pages</a></li>
+          <li><a href="#track-python">SQL Databases</a></li>
+          <li><a href="#track-cyber">Cybersecurity &amp; Ciphers</a></li>
+          <li><a href="#track-arduino">Hardware &amp; Robotics</a></li>
+          <li><a href="#track-ai">Artificial Intelligence</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>TechBunny Studio</h4>
+        <ul>
+          <li><a href="#path-finder">Track Path Finder</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="editor.html">Open Code Lab</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <img src="images/newlogo.png" alt="TechBunny Logo" class="footer-logo">
+      <p><strong>TechBunny Studio</strong> &bull; Kid's Creative Coding, Games, Robotics &amp; AI Playground</p>
+    </div>
   </footer>
 
-  <!-- COMING SOON BUNNY MODAL -->
-  <div class="soon-overlay" id="soonModal">
+  <!-- SYLLABUS UNIT MODAL -->
+  <div class="soon-overlay" id="syllabusModal">
     <div class="soon-card">
       <img src="images/Popup%20Hint%20.png" alt="TechBunny Hint Mascot" class="soon-bunny">
-      <h3 id="soonTitle">Track Coming Soon!</h3>
-      <p id="soonDesc">TechBunny is busy preparing this mission! Start with our live <strong>Web Development</strong> track first to earn your builder badge.</p>
+      <div class="modal-header-row">
+        <span class="track-badge live" id="modalBadge">TRACK SYLLABUS</span>
+        <button type="button" class="modal-x-btn" id="closeModalBtn">&times;</button>
+      </div>
+      <h3 id="modalTitle">Track Title</h3>
+      <p id="modalDesc">Unit breakdown for this mission:</p>
+      <ul class="unit-list" id="modalUnits"></ul>
       <div class="soon-actions">
-        <a href="editor.html" class="btn-primary">Play Web Dev Track Now &#9654;</a>
-        <button type="button" class="btn-secondary" id="closeSoonBtn">Close</button>
+        <a href="editor.html" class="btn-primary" id="modalActionBtn">Start Track 1: Web Dev Now &#9654;</a>
+        <button type="button" class="btn-secondary" id="closeModalBtn2">Close</button>
       </div>
     </div>
   </div>
@@ -270,6 +473,7 @@
   <script>
     const filterBtns = document.querySelectorAll('.filter-btn');
     const trackCards = document.querySelectorAll('.track-card');
+    const stageDividers = document.querySelectorAll('.stage-divider');
 
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
@@ -280,24 +484,169 @@
           const show = filter === 'all' || card.dataset.category === filter;
           card.style.display = show ? 'flex' : 'none';
         });
+        stageDividers.forEach(div => {
+          div.style.display = filter === 'all' ? 'flex' : 'none';
+        });
       });
     });
 
-    const soonModal = document.getElementById('soonModal');
-    const soonTitle = document.getElementById('soonTitle');
-    const closeSoonBtn = document.getElementById('closeSoonBtn');
+    const interestPills = document.querySelectorAll('.interest-pill');
+    const finderResult = document.getElementById('finderResult');
+    const finderResultTitle = document.getElementById('finderResultTitle');
+    const finderResultText = document.getElementById('finderResultText');
 
-    document.querySelectorAll('[data-track-name]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        soonTitle.textContent = btn.dataset.trackName + ' — Coming Soon!';
-        soonModal.classList.add('show');
+    interestPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        interestPills.forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        const allBtn = document.querySelector('.filter-btn[data-filter="all"]');
+        if (allBtn) allBtn.click();
+        trackCards.forEach(c => c.classList.remove('recommended-glow'));
+        const targetCard = document.getElementById(pill.dataset.recommend);
+        if (targetCard) {
+          targetCard.classList.add('recommended-glow');
+          finderResultTitle.textContent = 'Best Match: ' + targetCard.querySelector('h3').textContent;
+          finderResultText.textContent = 'We highlighted your matched track below—click "View Units" or "Launch Quest" to begin!';
+          finderResult.classList.add('show');
+          targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
       });
     });
 
-    closeSoonBtn.addEventListener('click', () => soonModal.classList.remove('show'));
-    soonModal.addEventListener('click', e => {
-      if (e.target === soonModal) soonModal.classList.remove('show');
-    });
-  </script>
-</body>
-</html>
+    const SYLLABUS_DATA = {
+      web: {
+        badge: 'LIVE NOW • 34 STEPS',
+        title: 'Web Development: Pocket Click Store',
+desc: 'Build a complete 3D keychain showcase website from blank files:',
+live: true,
+units: [
+'Unit 1: HTML5 Page Skeleton & Navigation Bar',
+'Unit 2: Hero Section & Floating Keychain Gallery',
+'Unit 3: Custom Fonts (@font-face) & Pastel Styling',
+'Unit 4: Keyframe Animations & .ZIP Portfolio Export'
+]
+},
+portfolio: {
+badge: 'COMING SOON • 18 STEPS',
+title: 'My Developer Portfolio & GitHub',
+desc: 'Turn your finished coding quests into a live personal website:',
+live: false,
+units: [
+'Unit 1: Designing Your Creator Bio & Avatar Card',
+'Unit 2: Interactive Project Showcase Grid & Badges',
+'Unit 3: Publishing Free Forever with Git & GitHub Pages'
+]
+},
+js: {
+badge: 'COMING SOON • 24 STEPS',
+title: 'JavaScript: Mini-Games & Live APIs',
+desc: 'Add real interactivity, sound effects, and live internet data:',
+live: false,
+units: [
+'Unit 1: Variables, Buttons & Click Combo Counters',
+'Unit 2: Web Audio Sound Effects & High-Score Storage',
+'Unit 3: Fetching Live Weather & Trivia from JSON APIs',
+'Unit 4: Challenge — Build a Bunny Reaction Timer Game'
+]
+},
+roblox: {
+badge: 'COMING SOON • 22 STEPS',
+title: 'Roblox Studio: 3D Obby & Tycoon (Luau)',
+desc: 'Step-by-step Luau scripts for real 3D worlds in Roblox Studio:',
+live: false,
+units: [
+'Unit 1: Roblox Studio Parts, Properties & First Script',
+'Unit 2: Disappearing Lava Blocks & Speed Boost Pads',
+'Unit 3: Checkpoint Save System & Coin Leaderstats',
+'Unit 4: Publishing & Testing with Friends'
+]
+},
+python: {
+badge: 'COMING SOON • 28 STEPS',
+title: 'Python & SQL: Virtual Pet & Data Lab',
+desc: 'Learn clean Python logic and real relational SQL databases:',
+live: false,
+units: [
+'Unit 1: Python Variables, Input & Bunny Mood Loops',
+'Unit 2: Functions, Dictionaries & Mini Text Adventure',
+'Unit 3: SQL Basics — CREATE TABLE, INSERT & SELECT',
+'Unit 4: Connecting Python to a SQLite High-Score Table'
+]
+},
+cyber: {
+badge: 'COMING SOON • 20 STEPS',
+title: 'Cybersecurity: Ciphers & Bug Defense',
+desc: 'Learn how to protect apps, passwords, and personal data:',
+live: false,
+units: [
+'Unit 1: Secret Caesar Ciphers & Encryption Keys',
+'Unit 2: Password Entropy & Safe Hashing Lab',
+'Unit 3: Spot & Patch XSS and SQL Injection Bugs'
+]
+},
+arduino: {
+badge: 'COMING SOON • 22 STEPS',
+title: 'Arduino & Robotics (C++ Hardware)',
+desc: 'Control real LEDs, buzzers, sensors, and motors with C++:',
+live: false,
+units: [
+'Unit 1: C++ Sketch Structure (setup & loop) + Blinking LEDs',
+'Unit 2: Piezo Buzzer Melodies & Push-Button Inputs',
+'Unit 3: Ultrasonic Distance Sensor Radar Alarm',
+'Unit 4: Servo Motor Smart Gate & Robotics Challenge'
+]
+},
+unity: {
+badge: 'COMING SOON • 26 STEPS',
+title: 'Unity 3D Game Studio (C# Pro Track)',
+desc: 'Build a complete 3D platformer game using C# classes:',
+live: false,
+units: [
+'Unit 1: Unity 3D Scene Setup & C# Player Movement',
+'Unit 2: Rigidbody Jumping, Collectibles & Score UI',
+'Unit 3: Waypoint Enemy AI Patrols & Health System',
+'Unit 4: Level Win Screen & Exporting Your Game'
+]
+},
+ai: {
+badge: 'COMING SOON • 20 STEPS',
+title: 'AI Builder Lab: Smart Study Helper',
+desc: 'Understand how AI models classify data and follow safety rules:',
+live: false,
+units: [
+'Unit 1: How AI Learns Patterns & Training Data',
+'Unit 2: Building a Keyword & Sentiment Classifier in Python',
+'Unit 3: Prompt Engineering & Fact-Checking Guardrails'
+]
+}
+};
+const syllabusModal = document.getElementById('syllabusModal');
+const modalBadge = document.getElementById('modalBadge');
+const modalTitle = document.getElementById('modalTitle');
+const modalDesc = document.getElementById('modalDesc');
+const modalUnits = document.getElementById('modalUnits');
+const modalActionBtn = document.getElementById('modalActionBtn');
+document.querySelectorAll('[data-syllabus]').forEach(btn => {
+btn.addEventListener('click', () => {
+const data = SYLLABUS_DATA[btn.dataset.syllabus];
+if (!data) return;
+modalBadge.textContent = data.badge;
+modalTitle.textContent = data.title;
+modalDesc.textContent = data.desc;
+modalUnits.innerHTML = '';
+data.units.forEach(u => {
+const li = document.createElement('li');
+li.textContent = u;
+modalUnits.appendChild(li);
+});
+modalActionBtn.textContent = data.live ? 'Launch Web Dev Quest ▶' : 'Start Track 1: Web Dev First ▶';
+syllabusModal.classList.add('show');
+});
+});
+['closeModalBtn', 'closeModalBtn2'].forEach(id => {
+const el = document.getElementById(id);
+if (el) el.addEventListener('click', () => syllabusModal.classList.remove('show'));
+});
+syllabusModal.addEventListener('click', e => {
+if (e.target === syllabusModal) syllabusModal.classList.remove('show');
+});
