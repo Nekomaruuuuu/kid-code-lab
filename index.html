@@ -194,68 +194,110 @@
         </div>
         <h3>Unity 3D Game Studio (C# Pro Track)</h3>
         <p>Graduate to pro indie game engineering! Program 3D player movement, rigidbody physics, enemy AI patrols, and health UI in <strong>Unity</strong> using <strong>C#</strong>.</p>
-        <div class="skill-tags">
+                <div class="skill-tags">
           <span>C#</span>
           <span>Unity 3D</span>
           <span>Game Physics</span>
-Enemy AI
+          <span>Enemy AI</span>
+        </div>
+        <button type="button" class="card-btn secondary" data-track-name="Unity 3D Game Studio (C# Pro Track)">Preview Syllabus</button>
+      </article>
 
-Preview Syllabus
-COMING SOON
-Track 9 • 20 Steps
+      <!-- TRACK 9: AI BUILDER LAB -->
+      <article class="track-card" data-category="hardware">
+        <img src="images/Step%20complete.png" alt="AI Bunny" class="card-bunny">
+        <div class="card-top">
+          <span class="track-badge soon">COMING SOON</span>
+          <span class="level-tag">Track 9 &bull; 20 Steps</span>
+        </div>
+        <h3>AI Builder Lab: Smart Study Helper</h3>
+        <p>Discover how modern AI works! Train pattern classifiers, design safe system guardrails, and build your own smart study assistant with <strong>Python &amp; AI</strong>.</p>
+        <div class="skill-tags">
+          <span>AI &amp; Prompts</span>
+          <span>Python AI</span>
+          <span>Safety Rules</span>
+          <span>Smart Chatbots</span>
+        </div>
+        <button type="button" class="card-btn secondary" data-track-name="AI Builder Lab: Smart Study Helper">Preview Syllabus</button>
+      </article>
 
-AI Builder Lab: Smart Study Helper
-Discover how modern AI works! Train pattern classifiers, design safe system guardrails, and build your own smart study assistant with Python & AI.
-AI & Prompts
-Python AI
-Safety Rules
-Smart Chatbots
+    </div>
+  </main>
 
-Preview Syllabus
-BUILT FOR YOUNG CREATORS
-How TechBunny Studio Works
+  <!-- HOW IT WORKS STRIP -->
+  <section class="steps-strip" id="how-it-works">
+    <div class="section-head">
+      <span class="sub-tag">BUILT FOR YOUNG CREATORS</span>
+      <h2>How TechBunny Studio Works</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-box">
+        <span class="step-num">1</span>
+        <h4>Follow Bite-Sized Steps</h4>
+        <p>Every lesson explains each line of code in plain, kid-friendly words with creative challenges to customize colors, text, and logic.</p>
+      </div>
+      <div class="step-box">
+        <span class="step-num">2</span>
+        <h4>Instant Bunny Code Coach</h4>
+        <p>Made a typo? Your TechBunny mascot highlights the exact line so you learn how to debug real code all by yourself.</p>
+      </div>
+      <div class="step-box">
+        <span class="step-num">3</span>
+        <h4>Portfolio &amp; .ZIP Export</h4>
+        <p>Export your finished projects as ready-to-run <code>.ZIP</code> folders and add them to your live GitHub developer portfolio.</p>
+      </div>
+    </div>
+  </section>
 
+  <!-- FOOTER -->
+  <footer class="hub-footer">
+    <p><strong>TechBunny Studio</strong> &bull; Kid's Creative Coding, Games, Robotics &amp; AI Playground</p>
+  </footer>
 
+  <!-- COMING SOON BUNNY MODAL -->
+  <div class="soon-overlay" id="soonModal">
+    <div class="soon-card">
+      <img src="images/Popup%20Hint%20.png" alt="TechBunny Hint Mascot" class="soon-bunny">
+      <h3 id="soonTitle">Track Coming Soon!</h3>
+      <p id="soonDesc">TechBunny is busy preparing this mission! Start with our live <strong>Web Development</strong> track first to earn your builder badge.</p>
+      <div class="soon-actions">
+        <a href="editor.html" class="btn-primary">Play Web Dev Track Now &#9654;</a>
+        <button type="button" class="btn-secondary" id="closeSoonBtn">Close</button>
+      </div>
+    </div>
+  </div>
 
-1
-Follow Bite-Sized Steps
-Every lesson explains each line of code in plain, kid-friendly words with creative challenges to customize colors, text, and logic.
-2
-Instant Bunny Code Coach
-Made a typo? Your TechBunny mascot highlights the exact line so you learn how to debug real code all by yourself.
-3
-Portfolio & .ZIP Export
-Export your finished projects as ready-to-run .ZIP folders and add them to your live GitHub developer portfolio.
-TechBunny Studio • Kid's Creative Coding, Games, Robotics & AI Playground
-Track Coming Soon!
-TechBunny is busy preparing this mission! Start with our live Web Development track first to earn your builder badge.
-Play Web Dev Track Now ▶
-Close
+  <script>
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const trackCards = document.querySelectorAll('.track-card');
 
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        trackCards.forEach(card => {
+          const show = filter === 'all' || card.dataset.category === filter;
+          card.style.display = show ? 'flex' : 'none';
+        });
+      });
+    });
 
-const filterBtns = document.querySelectorAll('.filter-btn');
-const trackCards = document.querySelectorAll('.track-card');
-filterBtns.forEach(btn => {
-btn.addEventListener('click', () => {
-filterBtns.forEach(b => b.classList.remove('active'));
-btn.classList.add('active');
-const filter = btn.dataset.filter;
-trackCards.forEach(card => {
-const show = filter === 'all' || card.dataset.category === filter;
-card.style.display = show ? 'flex' : 'none';
-});
-});
-});
-const soonModal = document.getElementById('soonModal');
-const soonTitle = document.getElementById('soonTitle');
-const closeSoonBtn = document.getElementById('closeSoonBtn');
-document.querySelectorAll('[data-track-name]').forEach(btn => {
-btn.addEventListener('click', () => {
-soonTitle.textContent = btn.dataset.trackName + ' — Coming Soon!';
-soonModal.classList.add('show');
-});
-});
-closeSoonBtn.addEventListener('click', () => soonModal.classList.remove('show'));
-soonModal.addEventListener('click', e => {
-if (e.target === soonModal) soonModal.classList.remove('show');
-});
+    const soonModal = document.getElementById('soonModal');
+    const soonTitle = document.getElementById('soonTitle');
+    const closeSoonBtn = document.getElementById('closeSoonBtn');
+
+    document.querySelectorAll('[data-track-name]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        soonTitle.textContent = btn.dataset.trackName + ' — Coming Soon!';
+        soonModal.classList.add('show');
+      });
+    });
+
+    closeSoonBtn.addEventListener('click', () => soonModal.classList.remove('show'));
+    soonModal.addEventListener('click', e => {
+      if (e.target === soonModal) soonModal.classList.remove('show');
+    });
+  </script>
+</body>
+</html>
