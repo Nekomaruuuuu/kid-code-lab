@@ -303,3 +303,15 @@ document.querySelectorAll('[data-syllabus]').forEach(btn => {
       const li = document.createElement('li');
       li.textContent = u;
       modalUnits.appendChild(li);
+});
+modalActionBtn.textContent = data.live ? 'Launch Web Dev Quest ▶' : 'Start Track 1: Web Dev First ▶';
+syllabusModal.classList.add('show');
+});
+});
+['closeModalBtn', 'closeModalBtn2'].forEach(id => {
+const el = document.getElementById(id);
+if (el) el.addEventListener('click', () => syllabusModal.classList.remove('show'));
+});
+syllabusModal.addEventListener('click', e => {
+if (e.target === syllabusModal) syllabusModal.classList.remove('show');
+});
