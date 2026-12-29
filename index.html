@@ -5,17 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TechBunny Studio — Kid's Coding, Games, Robotics & AI Academy</title>
   <link rel="icon" type="image/png" href="images/newlogo.png">
-  <link rel="stylesheet" href="home.css?v=5">
+  <link rel="stylesheet" href="home.css?v=6">
 </head>
 <body>
-
-  <!-- TOP NAVIGATION -->
   <header class="hub-header">
     <a href="index.html" class="brand-wrap">
       <img src="images/newlogo.png" alt="TechBunny Logo" class="brand-logo">
       <span class="brand-name">TECHBUNNY <span>STUDIO</span></span>
     </a>
-
     <nav class="hub-nav">
       <a href="#path-finder" class="nav-link">Path Finder</a>
       <a href="#tracks" class="nav-link">9 Tracks</a>
@@ -24,22 +21,20 @@
     </nav>
   </header>
 
-  <!-- BADGE PROGRESS RIBBON -->
   <div class="badge-ribbon">
     <div class="badge-ribbon-inner">
       <div class="badge-icons-row">
-        <span class="mini-badge earned" title="Explorer Starter Badge"><img src="images/badge-explorer.png" alt="Explorer Badge"></span>
-        <span class="mini-badge" title="Web Builder Badge"><img src="images/badge-web.png" alt="Web Badge"></span>
-        <span class="mini-badge" title="3D Game Creator Badge"><img src="images/badge-games.png" alt="Games Badge"></span>
-        <span class="mini-badge" title="Python & Cyber Badge"><img src="images/badge-cyber.png" alt="Cyber Badge"></span>
-        <span class="mini-badge" title="Robotics & AI Inventor Badge"><img src="images/badge-ai.png" alt="AI Badge"></span>
+        <span class="mini-badge earned" title="Explorer Starter Badge"><img src="images/badge-explorer.png" alt="Explorer"></span>
+        <span class="mini-badge" title="Web Builder Badge"><img src="images/badge-web.png" alt="Web"></span>
+        <span class="mini-badge" title="3D Game Creator Badge"><img src="images/badge-games.png" alt="Games"></span>
+        <span class="mini-badge" title="Python & Cyber Badge"><img src="images/badge-cyber.png" alt="Cyber"></span>
+        <span class="mini-badge" title="Robotics & AI Inventor Badge"><img src="images/badge-ai.png" alt="AI"></span>
       </div>
       <span class="badge-status-text">Save your progress &amp; collect TechBunny badges as you complete quests!</span>
       <a href="editor.html" class="badge-resume-pill">Continue Quest &#9654;</a>
     </div>
   </div>
 
-  <!-- HERO WELCOME SECTION -->
   <section class="hero-banner">
     <div class="hero-card">
       <img src="images/Amazing.png" alt="TechBunny Hero Mascot" class="hero-bunny">
@@ -55,7 +50,6 @@
     </div>
   </section>
 
-  <!-- INTERACTIVE PATH FINDER -->
   <section class="finder-section" id="path-finder">
     <div class="finder-card">
       <div class="finder-head">
@@ -63,30 +57,13 @@
         <h2>What are you most interested in building?</h2>
         <p>Pick a goal below and TechBunny will highlight the exact track for you!</p>
       </div>
-
       <div class="interest-grid" id="interestGrid">
-        <button type="button" class="interest-pill" data-recommend="track-web">
-          <img src="images/badge-web.png" alt="" class="int-icon">
-          <span>Websites &amp; My Own Portfolio</span>
-        </button>
-        <button type="button" class="interest-pill" data-recommend="track-roblox">
-          <img src="images/badge-games.png" alt="" class="int-icon">
-          <span>3D Games (Roblox &amp; Unity)</span>
-        </button>
-        <button type="button" class="interest-pill" data-recommend="track-python">
-          <img src="images/icon-security.png" alt="" class="int-icon">
-          <span>Python, Databases &amp; Cyber Defense</span>
-        </button>
-        <button type="button" class="interest-pill" data-recommend="track-arduino">
-          <img src="images/badge-ai.png" alt="" class="int-icon">
-          <span>Robots, Sensors &amp; Smart AI</span>
-        </button>
-        <button type="button" class="interest-pill" data-recommend="track-web">
-          <img src="images/icon-sparkles.png" alt="" class="int-icon">
-          <span>I'm brand new — Start me at Step 1!</span>
-        </button>
+        <button type="button" class="interest-pill" data-recommend="track-web"><img src="images/badge-web.png" alt="" class="int-icon"><span>Websites &amp; My Own Portfolio</span></button>
+        <button type="button" class="interest-pill" data-recommend="track-roblox"><img src="images/badge-games.png" alt="" class="int-icon"><span>3D Games (Roblox &amp; Unity)</span></button>
+        <button type="button" class="interest-pill" data-recommend="track-python"><img src="images/icon-security.png" alt="" class="int-icon"><span>Python, Databases &amp; Cyber Defense</span></button>
+        <button type="button" class="interest-pill" data-recommend="track-arduino"><img src="images/badge-ai.png" alt="" class="int-icon"><span>Robots, Sensors &amp; Smart AI</span></button>
+        <button type="button" class="interest-pill" data-recommend="track-web"><img src="images/icon-sparkles.png" alt="" class="int-icon"><span>I'm brand new — Start me at Step 1!</span></button>
       </div>
-
       <div class="finder-result" id="finderResult">
         <img src="images/Tips.png" alt="Tip Bunny" class="finder-result-bunny">
         <div>
@@ -96,7 +73,7 @@
       </div>
     </div>
   </section>
-  <!-- 9 LEARNING TRACKS ORGANIZED INTO 3 STAGES -->
+
   <main class="tracks-section" id="tracks">
     <div class="section-head">
       <span class="sub-tag">STRUCTURED CURRICULUM ROADMAP</span>
@@ -112,32 +89,17 @@
       <button class="filter-btn" data-filter="hardware">Arduino (C++) &amp; AI</button>
     </div>
 
-    <!-- STAGE 1: EXPLORE -->
-    <div class="stage-divider">
-      <span class="stage-pill"><img src="images/icon-explore.png" alt="" class="stage-icon"> Stage 1: Explore — Build &amp; Publish on the Web</span>
-    </div>
-
+    <div class="stage-divider"><span class="stage-pill"><img src="images/icon-explore.png" alt="" class="stage-icon"> Stage 1: Explore — Build &amp; Publish on the Web</span></div>
     <div class="tracks-grid">
-      <!-- TRACK 1 -->
       <article class="track-card is-live" id="track-web" data-category="web">
         <div class="card-accent-bar bar-pink"></div>
         <img src="images/Change(for%20image,%20colour%20and%20ect).png" alt="Web Dev Bunny" class="card-bunny">
         <div class="card-body">
-          <div class="card-top">
-            <span class="track-badge live">LIVE &bull; START HERE</span>
-            <span class="level-tag">Track 1 &bull; 34 Steps</span>
-          </div>
+          <div class="card-top"><span class="track-badge live">LIVE &bull; START HERE</span><span class="level-tag">Track 1 &bull; 34 Steps</span></div>
           <h3>Web Development: Pocket Click Store</h3>
           <p>Build an animated 3D keychain product website from scratch using real <strong>HTML5</strong> and <strong>CSS3</strong> bricks, custom fonts, and floating motion.</p>
-          <div class="skill-tags">
-            <span>HTML5</span>
-            <span>CSS3</span>
-            <span>Animations</span>
-          </div>
-          <div class="card-actions-row">
-            <a href="editor.html" class="card-btn primary">Launch Quest &#9654;</a>
-            <button type="button" class="card-btn secondary" data-syllabus="web">View Units (4)</button>
-          </div>
+          <div class="skill-tags"><span>HTML5</span><span>CSS3</span><span>Animations</span></div>
+          <div class="card-actions-row"><a href="editor.html" class="card-btn primary">Launch Quest &#9654;</a><button type="button" class="card-btn secondary" data-syllabus="web">View Units (4)</button></div>
         </div>
         <div class="card-meta-footer">
           <span class="meta-item"><img src="images/icon-level.png" alt="" class="meta-icon"> Beginner Friendly</span>
@@ -146,25 +108,15 @@
         </div>
       </article>
 
-      <!-- TRACK 2 -->
       <article class="track-card" id="track-portfolio" data-category="web">
         <div class="card-accent-bar bar-gold"></div>
         <img src="images/Edit%20me%20(for%20text)%20.png" alt="Portfolio Bunny" class="card-bunny">
         <div class="card-body">
-          <div class="card-top">
-            <span class="track-badge soon">COMING SOON</span>
-            <span class="level-tag">Track 2 &bull; 18 Steps</span>
-          </div>
+          <div class="card-top"><span class="track-badge soon">COMING SOON</span><span class="level-tag">Track 2 &bull; 18 Steps</span></div>
           <h3>My Developer Portfolio &amp; GitHub</h3>
           <p>Create your own personal creator website and host it live on <strong>GitHub Pages</strong> so you can showcase every game, bot, and app you build!</p>
-          <div class="skill-tags">
-            <span>Git &amp; GitHub</span>
-            <span>Live Hosting</span>
-            <span>Responsive UI</span>
-          </div>
-          <div class="card-actions-row">
-            <button type="button" class="card-btn secondary" data-syllabus="portfolio">View Units (3)</button>
-          </div>
+          <div class="skill-tags"><span>Git &amp; GitHub</span><span>Live Hosting</span><span>Responsive UI</span></div>
+          <div class="card-actions-row"><button type="button" class="card-btn secondary" data-syllabus="portfolio">View Units (3)</button></div>
         </div>
         <div class="card-meta-footer">
           <span class="meta-item"><img src="images/icon-level.png" alt="" class="meta-icon"> Beginner Friendly</span>
@@ -173,25 +125,15 @@
         </div>
       </article>
 
-      <!-- TRACK 3 -->
       <article class="track-card" id="track-js" data-category="web">
         <div class="card-accent-bar bar-rose"></div>
         <img src="images/Good%20Job%20after%20finish%20step%20(%201%20until%2010).png" alt="JavaScript Bunny" class="card-bunny">
         <div class="card-body">
-          <div class="card-top">
-            <span class="track-badge soon">COMING SOON</span>
-            <span class="level-tag">Track 3 &bull; 24 Steps</span>
-          </div>
+          <div class="card-top"><span class="track-badge soon">COMING SOON</span><span class="level-tag">Track 3 &bull; 24 Steps</span></div>
           <h3>JavaScript: Mini-Games &amp; Live APIs</h3>
           <p>Bring webpages to life! Code click counters, sound effects, scoreboards, and live data apps using modern <strong>JavaScript (ES6+)</strong>.</p>
-          <div class="skill-tags">
-            <span>JavaScript</span>
-            <span>DOM Events</span>
-            <span>JSON APIs</span>
-          </div>
-          <div class="card-actions-row">
-            <button type="button" class="card-btn secondary" data-syllabus="js">View Units (4)</button>
-          </div>
+          <div class="skill-tags"><span>JavaScript</span><span>DOM Events</span><span>JSON APIs</span></div>
+          <div class="card-actions-row"><button type="button" class="card-btn secondary" data-syllabus="js">View Units (4)</button></div>
         </div>
         <div class="card-meta-footer">
           <span class="meta-item"><img src="images/icon-level.png" alt="" class="meta-icon"> Beginner &rarr; Interm.</span>
@@ -201,85 +143,8 @@
       </article>
     </div>
 
-    <!-- STAGE 2: DESIGN -->
-    <div class="stage-divider">
-      <span class="stage-pill"><img src="images/icon-design.png" alt="" class="stage-icon"> Stage 2: Design — 3D Worlds, Databases &amp; Cyber Defense</span>
-    </div>
-
+    <div class="stage-divider"><span class="stage-pill"><img src="images/icon-design.png" alt="" class="stage-icon"> Stage 2: Design — 3D Worlds, Databases &amp; Cyber Defense</span></div>
     <div class="tracks-grid">
-      <!-- TRACK 4 -->
       <article class="track-card" id="track-roblox" data-category="games">
         <div class="card-accent-bar bar-crimson"></div>
         <img src="images/Amazing.png" alt="Roblox Bunny" class="card-bunny">
-        <div class="card-body">
-          <div class="card-top">
-            <span class="track-badge soon">COMING SOON</span>
-            <span class="level-tag">Track 4 &bull; 22 Steps</span>
-          </div>
-          <h3>Roblox Studio: 3D Obby &amp; Tycoon (Luau)</h3>
-          <p>Code real 3D multiplayer worlds in <strong>Roblox Studio</strong>! Write clean <strong>Luau</strong> scripts for lava blocks, speed pads, checkpoints, and coin leaderboards.</p>
-          <div class="skill-tags">
-            <span>Roblox Studio</span>
-            <span>Luau</span>
-            <span>3D Physics</span>
-          </div>
-          <div class="card-actions-row">
-            <button type="button" class="card-btn secondary" data-syllabus="roblox">View Units (4)</button>
-          </div>
-        </div>
-        <div class="card-meta-footer">
-          <span class="meta-item"><img src="images/icon-level.png" alt="" class="meta-icon"> Intermediate</span>
-          <span class="meta-item"><img src="images/badge-games.png" alt="" class="meta-icon"> Playable 3D Obby</span>
-          <span class="meta-item"><img src="images/icon-clock.png" alt="" class="meta-icon"> 5 Hours</span>
-        </div>
-      </article>
-
-      <!-- TRACK 5 -->
-      <article class="track-card" id="track-python" data-category="data">
-        <div class="card-accent-bar bar-gold"></div>
-        <img src="images/Tips.png" alt="Python SQL Bunny" class="card-bunny">
-        <div class="card-body">
-          <div class="card-top">
-            <span class="track-badge soon">COMING SOON</span>
-            <span class="level-tag">Track 5 &bull; 28 Steps</span>
-          </div>
-          <h3>Python &amp; SQL: Virtual Pet &amp; Data Lab</h3>
-          <p>Master clean coding and real databases! Build a digital bunny pet and save player high scores into a real <strong>SQLite / SQL</strong> table using <strong>Python 3</strong>.</p>
-          <div class="skill-tags">
-            <span>Python 3</span>
-            <span>SQL Queries</span>
-            <span>SQLite</span>
-          </div>
-          <div class="card-actions-row">
-            <button type="button" class="card-btn secondary" data-syllabus="python">View Units (4)</button>
-          </div>
-        </div>
-        <div class="card-meta-footer">
-          <span class="meta-item"><img src="images/icon-level.png" alt="" class="meta-icon"> Beginner &rarr; Interm.</span>
-          <span class="meta-item"><img src="images/icon-database.png" alt="" class="meta-icon"> Real SQL Database</span>
-          <span class="meta-item"><img src="images/icon-clock.png" alt="" class="meta-icon"> 5 Hours</span>
-        </div>
-      </article>
-
-      <!-- TRACK 6 -->
-      <article class="track-card" id="track-cyber" data-category="data">
-        <div class="card-accent-bar bar-pink"></div>
-        <img src="images/Warning.png" alt="Cybersecurity Bunny" class="card-bunny">
-        <div class="card-body">
-          <div class="card-top">
-            <span class="track-badge soon">COMING SOON</span>
-            <span class="level-tag">Track 6 &bull; 20 Steps</span>
-          </div>
-          <h3>Cybersecurity: Ciphers &amp; Bug Defense</h3>
-          <p>Think like a digital defender! Crack secret Caesar ciphers, build a password strength meter, and patch vulnerable web forms against hackers.</p>
-          <div class="skill-tags">
-            <span>Encryption</span>
-            <span>Password Hashing</span>
-            <span>Bug Defense</span>
-          </div>
-          <div class="card-actions-row">
-            <button type="button" class="card-btn secondary" data-syllabus="cyber">View Units (3)</button>
-          </div>
-        </div>
-        <div class="card-meta-footer">
-          <span class="meta-item"><img src="images/icon-level.png" alt="" class="meta-icon"> Intermediate</span>
