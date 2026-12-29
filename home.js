@@ -1,73 +1,73 @@
 const TRACK_BADGES = {
   web: [
-    'badges/web-bunny-1.jpg',
-    'badges/web-bunny-2.jpg',
-    'badges/web-bunny-3.jpg',
-    'badges/web-bunny-4.jpg',
-    'badges/web-bunny-5.jpg'
+    'badges/web-bunny-1.png',
+    'badges/web-bunny-2.png',
+    'badges/web-bunny-3.png',
+    'badges/web-bunny-4.png',
+    'badges/web-bunny-5.png'
   ],
   portfolio: [
-    'badges/portfolio-bunny-1.jpg',
-    'badges/portfolio-bunny-2.jpg',
-    'badges/portfolio-bunny-3.jpg',
-    'badges/portfolio-bunny-4.jpg',
-    'badges/portfolio-bunny-5.jpg'
+    'badges/portfolio-bunny-1.png',
+    'badges/portfolio-bunny-2.png',
+    'badges/portfolio-bunny-3.png',
+    'badges/portfolio-bunny-4.png',
+    'badges/portfolio-bunny-5.png'
   ],
   js: [
-    'badges/java-cat-1.jpg',
-    'badges/java-cat-2.jpg',
-    'badges/java-cat-3.jpg',
-    'badges/java-cat-4.jpg',
-    'badges/java-cat-5.jpg'
+    'badges/java-cat-1.png',
+    'badges/java-cat-2.png',
+    'badges/java-cat-3.png',
+    'badges/java-cat-4.png',
+    'badges/java-cat-5.png'
   ],
   roblox: [
-    'badges/roblox-fox-1.jpg',
-    'badges/roblox-fox-2.jpg',
-    'badges/roblox-fox-3.jpg',
-    'badges/roblox-fox-4.jpg',
-    'badges/roblox-fox-5.jpg'
+    'badges/roblox-fox-1.png',
+    'badges/roblox-fox-2.png',
+    'badges/roblox-fox-3.png',
+    'badges/roblox-fox-4.png',
+    'badges/roblox-fox-5.png'
   ],
   python: [
-    'badges/python-frog-1.jpg',
-    'badges/python-forg-2.jpg',
-    'badges/python-frog-3.jpg',
-    'badges/python-frog-4.jpg',
-    'badges/python-frog-5.jpg'
+    'badges/python-frog-1.png',
+    'badges/python-forg-2.png',
+    'badges/python-frog-3.png',
+    'badges/python-frog-4.png',
+    'badges/python-frog-5.png'
   ],
   sql: [
-    'badges/sql-bear-1.jpg',
-    'badges/sql-bear-2.jpg',
-    'badges/sql-bear-3.jpg',
-    'badges/sql-bear-4.jpg',
-    'badges/sql-bear-5.jpg'
+    'badges/sql-bear-1.png',
+    'badges/sql-bear-2.png',
+    'badges/sql-bear-3.png',
+    'badges/sql-bear-4.png',
+    'badges/sql-bear-5.png'
   ],
   cyber: [
-    'badges/cyber-owl-1.jpg',
-    'badges/cyber-owl-2.jpg',
-    'badges/cyber-owl-3.jpg',
-    'badges/cyber-owl-4.jpg',
-    'badges/cyber-owl-5.jpg'
+    'badges/cyber-owl-1.png',
+    'badges/cyber-owl-2.png',
+    'badges/cyber-owl-3.png',
+    'badges/cyber-owl-4.png',
+    'badges/cyber-owl-5.png'
   ],
   arduino: [
-    'badges/arduino-dog-1.jpg',
-    'badges/arduino-dog-2.jpg',
-    'badges/arduino-dog-3.jpg',
-    'badges/arduino-dog-4.jpg',
-    'badges/arduino-dog-5.jpg'
+    'badges/arduino-dog-1.png',
+    'badges/arduino-dog-2.png',
+    'badges/arduino-dog-3.png',
+    'badges/arduino-dog-4.png',
+    'badges/arduino-dog-5.png'
   ],
   unity: [
-    'badges/unity-dragon-1.jpg',
-    'badges/unity-dragon-2.jpg',
-    'badges/unity-dragon-3.jpg',
-    'badges/unity-dragon-4.jpg',
-    'badges/unity-dragon-5.jpg'
+    'badges/unity-dragon-1.png',
+    'badges/unity-dragon-2.png',
+    'badges/unity-dragon-3.png',
+    'badges/unity-dragon-4.png',
+    'badges/unity-dragon-5.png'
   ],
   ai: [
-    'badges/ai-bear-1.jpg',
-    'badges/ai-bear-2.jpg',
-    'badges/ai-bear-3.jpg',
-    'badges/ai-bear-4.jpg',
-    'badges/ai-bear-5.jpg'
+    'badges/ai-bear-1.png',
+    'badges/ai-bear-2.png',
+    'badges/ai-bear-3.png',
+    'badges/ai-bear-4.png',
+    'badges/ai-bear-5.png'
   ]
 };
 
@@ -302,7 +302,7 @@ document.querySelectorAll('[data-syllabus]').forEach(btn => {
     data.units.forEach(u => {
       const li = document.createElement('li');
       li.textContent = u;
-      modalUnits.appendChild(li);
+modalUnits.appendChild(li);
 });
 modalActionBtn.textContent = data.live ? 'Launch Web Dev Quest ▶' : 'Start Track 1: Web Dev First ▶';
 syllabusModal.classList.add('show');
