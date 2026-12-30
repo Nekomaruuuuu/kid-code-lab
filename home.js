@@ -54,142 +54,141 @@ const SYLLABUS_DATA = {
   unity: { badge: 'LOCKED • 26 STEPS', title: 'Unity 3D Game Studio (C# Pro)', desc: 'Build a complete 3D platformer game in C#:', live: false, units: ['Unit 1 (1★): 3D Scene & C# Player Movement', 'Unit 2 (2★–3★): Jumping, Coins & Score UI', 'Unit 3 (4★): Enemy AI Patrols & Health Bar', 'Unit 4 (5★): Win Screen & Game Export'] },
   ai: { badge: 'LOCKED • 20 STEPS', title: 'AI Builder Lab: Smart Study Helper', desc: 'Train pattern classifiers and build safe AI tools:', live: false, units: ['Unit 1 (1★–2★): Training Data & Pattern Recognition', 'Unit 2 (3★–4★): Building a Study Helper Classifier', 'Unit 3 (5★): Prompt Rules & Fact-Check Guardrails'] }
 };
-
 function buildCatalog() {
   const container = document.getElementById('catalogContainer');
   if (!container) return;
-  let savedProgress = {};
-  try { savedProgress = JSON.parse(localStorage.getItem('techbunny_badges') || '{}'); } catch (e) {}
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem('techbunny_badges') || '{}'); } catch (e) {}
 
-  container.innerHTML = STAGES_AND_TRACKS.map(stage => `
-    <div class="stage-divider"><span class="stage-pill"><img src="${stage.stageIcon}" alt="" class="stage-icon"> ${stage.stageTitle}</span></div>
-    <div class="tracks-grid">
-      ${stage.tracks.map(t => {
-        const unlocked = t.live || (savedProgress[t.key] || 0) > 0;
-        const pillsHtml = t.pills.map(p => `<span class="info-pill">${p}</span>`).join('');
-        const startBtn = unlocked
-          ? `<a href="editor.html" class="card-btn primary">Start &#9654;</a>`
-: <button type="button" class="card-btn primary" data-syllabus="${t.key}">Locked</button>;
-return `
+  container.innerHTML = '';
+  STAGES_AND_TRACKS.forEach(stage => {
+    const div = document.createElement('div');
+    div.className = 'stage-divider';
+    div.innerHTML = '<span class="stage-pill"><img src="' + stage.stageIcon + '" alt="" class="stage-icon"> ' + stage.stageTitle + '</span>';
+    container.appendChild(div);
 
+    const grid = document.createElement('div');
+    grid.className = 'tracks-grid';
 
+    stage.tracks.forEach(t => {
+      const unlocked = t.live || (saved[t.key] || 0) > 0;
+      const card = document.createElement('article');
+      card.className = 'track-card' + (unlocked ? ' is-live' : '');
+      card.id = 'track-' + t.key;
+      card.dataset.category = t.cat;
 
+      const pills = t.pills.map(p => '<span class="info-pill">' + p + '</span>').join('');
+      const actionBtn = unlocked
+        ? '<a href="editor.html" class="card-btn primary">Start &#9654;</a>'
+        : '<button type="button" class="card-btn primary" data-syllabus="' + t.key + '">Locked</button>';
 
-${unlocked ? 'LIVE' : 'LOCKED'}
-Track ${t.num} • ${t.steps} Steps
+      card.innerHTML =
+        '<div class="card-top-crest"><img src="' + t.logo + '" onerror="this.src=\'' + t.fallback + '\'" alt="' + t.title + '"></div>' +
+        '<div class="card-body">' +
+          '<div class="card-status-row"><span class="track-badge ' + (unlocked ? 'live' : 'soon') + '">' + (unlocked ? 'LIVE' : 'LOCKED') + '</span><span class="level-tag">Track ' + t.num + ' &bull; ' + t.steps + ' Steps</span></div>' +
+          '<h3>' + t.title + '</h3>' +
+          '<p>' + t.desc + '</p>' +
+          '<div class="badge-strip" data-track="' + t.key + '"></div>' +
+        '</div>' +
+        '<div class="card-info-band">' +
+          '<div class="info-col"><span class="info-label">Type of Coding</span><div class="info-pills">' + pills + '</div></div>' +
+          '<div class="info-col"><span class="info-label">Badge</span><div class="info-pills"><span class="info-pill">' + t.badgeLabel + '</span></div></div>' +
+          '<div class="info-col"><span class="info-label">Time</span><div class="info-pills"><span class="info-pill">' + t.time + '</span></div></div>' +
+        '</div>' +
+        '<div class="card-bottom-actions">' + actionBtn + '<button type="button" class="card-btn secondary" data-syllabus="' + t.key + '">View Lesson</button></div>';
 
-${t.title}
-${t.desc}
-Type of Coding${pillsHtml}
-Badge${t.badgeLabel}
-Time${t.time}
+      grid.appendChild(card);
+    });
+    container.appendChild(grid);
+  });
 
+  document.querySelectorAll('.badge-strip[data-track]').forEach(strip => {
+    const k = strip.dataset.track;
+    const earned = saved[k] || 0;
+    (TRACK_BADGES[k] || []).forEach((src, i) => {
+      const slot = document.createElement('div');
+      slot.className = 'badge-slot' + (i < earned ? ' unlocked' : '');
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = 'Star ' + (i + 1);
+      img.onerror = () => { slot.classList.add('placeholder'); slot.textContent = (i + 1) + '★'; };
+      slot.appendChild(img);
+      strip.appendChild(slot);
+    });
+  });
 
-${startBtn}
-View Lesson
-
-
-; }).join('')} </div> ).join('');
-document.querySelectorAll('.badge-strip[data-track]').forEach(strip => {
-const trackKey = strip.dataset.track;
-const imgs = TRACK_BADGES[trackKey] || [];
-const earnedCount = savedProgress[trackKey] || 0;
-strip.innerHTML = '';
-imgs.forEach((src, idx) => {
-const slot = document.createElement('div');
-slot.className = 'badge-slot' + (idx < earnedCount ? ' unlocked' : '');
-const img = document.createElement('img');
-img.src = src;
-img.alt = 'Star ' + (idx + 1);
-img.onerror = () => { slot.classList.add('placeholder'); slot.textContent = (idx + 1) + '★'; };
-slot.appendChild(img);
-strip.appendChild(slot);
-});
-});
-document.querySelectorAll('.map-node[data-map-track]').forEach(node => {
-const trackKey = node.dataset.mapTrack;
-const pillBtn = node.querySelector('.node-pill-btn');
-const isUnlocked = trackKey === 'web' || (savedProgress[trackKey] || 0) > 0;
-node.classList.toggle('is-locked', !isUnlocked);
-if (pillBtn) pillBtn.textContent = isUnlocked ? 'View Lesson' : 'Locked';
-});
+  document.querySelectorAll('.map-node[data-map-track]').forEach(node => {
+    const k = node.dataset.mapTrack;
+    const btn = node.querySelector('.node-pill-btn');
+    const ok = k === 'web' || (saved[k] || 0) > 0;
+    node.classList.toggle('is-locked', !ok);
+    if (btn) btn.textContent = ok ? 'View Lesson' : 'Locked';
+  });
 }
+
 buildCatalog();
-const filterBtns = document.querySelectorAll('.filter-btn');
-filterBtns.forEach(btn => {
-btn.addEventListener('click', () => {
-filterBtns.forEach(b => b.classList.remove('active'));
-btn.classList.add('active');
-const filter = btn.dataset.filter;
-document.querySelectorAll('.track-card').forEach(card => {
-card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'flex' : 'none';
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    document.querySelectorAll('.track-card').forEach(c => { c.style.display = (f === 'all' || c.dataset.category === f) ? 'flex' : 'none'; });
+    document.querySelectorAll('.stage-divider').forEach(d => { d.style.display = f === 'all' ? 'flex' : 'none'; });
+  });
 });
-document.querySelectorAll('.stage-divider').forEach(div => {
-div.style.display = filter === 'all' ? 'flex' : 'none';
+
+document.querySelectorAll('.interest-pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    document.querySelectorAll('.interest-pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    const allBtn = document.querySelector('.filter-btn[data-filter="all"]');
+    if (allBtn) allBtn.click();
+    document.querySelectorAll('.track-card').forEach(c => c.classList.remove('recommended-glow'));
+    const target = document.getElementById(pill.dataset.recommend);
+    if (target) {
+      target.classList.add('recommended-glow');
+      document.getElementById('finderResultTitle').textContent = 'Best Match: ' + target.querySelector('h3').textContent;
+      document.getElementById('finderResultText').textContent = 'We highlighted your matched single-topic track below!';
+      document.getElementById('finderResult').classList.add('show');
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
 });
-});
-});
-const interestPills = document.querySelectorAll('.interest-pill');
-const finderResult = document.getElementById('finderResult');
-const finderResultTitle = document.getElementById('finderResultTitle');
-const finderResultText = document.getElementById('finderResultText');
-interestPills.forEach(pill => {
-pill.addEventListener('click', () => {
-interestPills.forEach(p => p.classList.remove('active'));
-pill.classList.add('active');
-const allBtn = document.querySelector('.filter-btn[data-filter="all"]');
-if (allBtn) allBtn.click();
-document.querySelectorAll('.track-card').forEach(c => c.classList.remove('recommended-glow'));
-const targetCard = document.getElementById(pill.dataset.recommend);
-if (targetCard) {
-targetCard.classList.add('recommended-glow');
-finderResultTitle.textContent = 'Best Match: ' + targetCard.querySelector('h3').textContent;
-finderResultText.textContent = 'We highlighted your matched single-topic track below!';
-finderResult.classList.add('show');
-targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-}
-});
-});
-const syllabusModal = document.getElementById('syllabusModal');
-const modalBadge = document.getElementById('modalBadge');
-const modalTitle = document.getElementById('modalTitle');
-const modalDesc = document.getElementById('modalDesc');
-const modalUnits = document.getElementById('modalUnits');
-const modalBadgeRow = document.getElementById('modalBadgeRow');
-const modalActionBtn = document.getElementById('modalActionBtn');
+
+const modal = document.getElementById('syllabusModal');
 document.addEventListener('click', e => {
-const btn = e.target.closest('[data-syllabus]');
-if (!btn) return;
-const key = btn.dataset.syllabus;
-const data = SYLLABUS_DATA[key];
-if (!data) return;
-modalBadge.textContent = data.badge;
-modalTitle.textContent = data.title;
-modalDesc.textContent = data.desc;
-modalBadgeRow.innerHTML = '';
-(TRACK_BADGES[key] || []).forEach((src, idx) => {
-const slot = document.createElement('div');
-slot.className = 'badge-slot unlocked';
-const img = document.createElement('img');
-img.src = src;
-img.alt = 'Star ' + (idx + 1);
-img.onerror = () => { slot.classList.add('placeholder'); slot.textContent = (idx + 1) + '★'; };
-slot.appendChild(img);
-modalBadgeRow.appendChild(slot);
+  const btn = e.target.closest('[data-syllabus]');
+  if (!btn) return;
+  const k = btn.dataset.syllabus;
+  const d = SYLLABUS_DATA[k];
+  if (!d) return;
+  document.getElementById('modalBadge').textContent = d.badge;
+  document.getElementById('modalTitle').textContent = d.title;
+  document.getElementById('modalDesc').textContent = d.desc;
+  const row = document.getElementById('modalBadgeRow');
+  row.innerHTML = '';
+  (TRACK_BADGES[k] || []).forEach((src, i) => {
+    const slot = document.createElement('div');
+    slot.className = 'badge-slot unlocked';
+    const img = document.createElement('img');
+    img.src = src;
+    img.onerror = () => { slot.classList.add('placeholder'); slot.textContent = (i + 1) + '★'; };
+    slot.appendChild(img);
+    row.appendChild(slot);
+  });
+  const list = document.getElementById('modalUnits');
+  list.innerHTML = '';
+  d.units.forEach(u => { const li = document.createElement('li'); li.textContent = u; list.appendChild(li); });
+  document.getElementById('modalActionBtn').textContent = d.live ? 'Start Quest Now ▶' : 'Start Track 1: Web Dev First ▶';
+  modal.classList.add('show');
 });
-modalUnits.innerHTML = '';
-data.units.forEach(u => {
-const li = document.createElement('li');
-li.textContent = u;
-modalUnits.appendChild(li);
-});
-modalActionBtn.textContent = data.live ? 'Start Quest Now ▶' : 'Start Track 1: Web Dev First ▶';
-syllabusModal.classList.add('show');
-});
+
 ['closeModalBtn', 'closeModalBtn2'].forEach(id => {
-const el = document.getElementById(id);
-if (el) el.addEventListener('click', () => syllabusModal.classList.remove('show'));
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('click', () => modal.classList.remove('show'));
 });
-syllabusModal.addEventListener('click', e => {
-if (e.target === syllabusModal) syllabusModal.classList.remove('show');
+
+modal.addEventListener('click', e => {
+  if (e.target === modal) modal.classList.remove('show');
 });
