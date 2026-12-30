@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TechBunny Studio — Kid's Coding, Games, Robotics & AI Academy</title>
   <link rel="icon" type="image/png" href="images/newlogo.png">
-  <link rel="stylesheet" href="home.css?v=10">
+  <link rel="stylesheet" href="home.css?v=12">
 </head>
 <body>
   <header class="hub-header">
@@ -23,7 +23,7 @@
 
   <div class="badge-ribbon">
     <div class="badge-ribbon-inner">
-            <div class="badge-icons-row">
+      <div class="badge-icons-row">
         <span class="mini-badge" title="Web Bunny"><img src="logo/web-bunny-logo.png" alt="Web"></span>
         <span class="mini-badge" title="Portfolio Bunny"><img src="logo/portfolio-bunny-logo.png" onerror="this.style.opacity='0.35'; this.src='logo/web-bunny-logo.png'" alt="Portfolio"></span>
         <span class="mini-badge" title="JavaScript Cat"><img src="logo/java-cat-logo.png" alt="JS"></span>
@@ -40,7 +40,6 @@
     </div>
   </div>
 
-  <!-- INTERACTIVE WINDING QUEST MAP (REPLACES HERO BANNER) -->
   <section class="quest-map-section" id="quest-map">
     <div class="quest-map-card">
       <div class="map-header-bar">
@@ -48,91 +47,27 @@
         <h1>Your TechBunny Coding Journey</h1>
         <p>Start with <strong>Web Development</strong> to unlock new paths across JavaScript, Python, SQL, Arduino, and AI!</p>
       </div>
-
       <div class="quest-map-board">
         <svg class="map-paths-svg" viewBox="0 0 960 430" preserveAspectRatio="none">
-          <!-- Web -> Arduino -->
           <path d="M 96 135 C 96 275, 211 215, 211 325" fill="none" stroke="#8F9489" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round"/>
-          <!-- Arduino -> JS -->
           <path d="M 245 345 C 325 345, 315 195, 394 195" fill="none" stroke="#8F9489" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round"/>
-          <!-- JS -> Python (Upper Branch) -->
           <path d="M 435 170 C 510 170, 515 86, 624 86" fill="none" stroke="#8F9489" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round"/>
-          <!-- JS -> SQL (Lower Branch) -->
           <path d="M 435 205 C 535 205, 540 310, 662 310" fill="none" stroke="#8F9489" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round"/>
-          <!-- SQL -> AI -->
           <path d="M 705 305 C 765 205, 795 255, 854 125" fill="none" stroke="#8F9489" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round"/>
         </svg>
-
-        <!-- NODE 1: WEB DEV (UNLOCKED) -->
-        <div class="map-node node-web" data-map-track="web">
-          <div class="node-emblem-wrap">
-            <img src="logo/web-bunny-logo.png" alt="Web Dev Bunny" class="node-emblem">
-            <img src="images/lock.png" alt="Locked" class="node-lock-img">
-          </div>
-          <button type="button" class="node-pill-btn" data-syllabus="web">View Lesson</button>
-          <span class="node-sub-label">Web Dev</span>
-        </div>
-
-        <!-- NODE 2: ARDUINO (LOCKED) -->
-        <div class="map-node node-arduino is-locked" data-map-track="arduino">
-          <div class="node-emblem-wrap">
-            <img src="logo/arduino-dog-logo.png" alt="Arduino Dog" class="node-emblem">
-            <img src="images/lock.png" alt="Locked" class="node-lock-img">
-          </div>
-          <button type="button" class="node-pill-btn" data-syllabus="arduino">Locked</button>
-          <span class="node-sub-label">Arduino</span>
-        </div>
-
-        <!-- NODE 3: JAVASCRIPT (LOCKED) -->
-        <div class="map-node node-js is-locked" data-map-track="js">
-          <div class="node-emblem-wrap">
-            <img src="logo/java-cat-logo.png" alt="JavaScript Cat" class="node-emblem">
-            <img src="images/lock.png" alt="Locked" class="node-lock-img">
-          </div>
-          <button type="button" class="node-pill-btn" data-syllabus="js">Locked</button>
-          <span class="node-sub-label">JavaScript</span>
-        </div>
-
-        <!-- NODE 4: PYTHON (LOCKED) -->
-        <div class="map-node node-python is-locked" data-map-track="python">
-          <div class="node-emblem-wrap">
-            <img src="logo/python-forg-logo.png" alt="Python Frog" class="node-emblem">
-            <img src="images/lock.png" alt="Locked" class="node-lock-img">
-          </div>
-          <button type="button" class="node-pill-btn" data-syllabus="python">Locked</button>
-          <span class="node-sub-label">Python</span>
-        </div>
-
-        <!-- NODE 5: SQL (LOCKED) -->
-        <div class="map-node node-sql is-locked" data-map-track="sql">
-          <div class="node-emblem-wrap">
-            <img src="logo/sql-bear-logo.png" alt="SQL Bear" class="node-emblem">
-            <img src="images/lock.png" alt="Locked" class="node-lock-img">
-          </div>
-          <button type="button" class="node-pill-btn" data-syllabus="sql">Locked</button>
-          <span class="node-sub-label">SQL</span>
-        </div>
-
-        <!-- NODE 6: AI (LOCKED) -->
-        <div class="map-node node-ai is-locked" data-map-track="ai">
-          <div class="node-emblem-wrap">
-            <img src="logo/ai-bear-logo.png" alt="AI Bear" class="node-emblem">
-            <img src="images/lock.png" alt="Locked" class="node-lock-img">
-          </div>
-          <button type="button" class="node-pill-btn" data-syllabus="ai">Locked</button>
-          <span class="node-sub-label">AI Lab</span>
-        </div>
+        <div class="map-node node-web" data-map-track="web"><div class="node-emblem-wrap"><img src="logo/web-bunny-logo.png" alt="Web Dev" class="node-emblem"><img src="images/lock.png" alt="Locked" class="node-lock-img"></div><button type="button" class="node-pill-btn" data-syllabus="web">View Lesson</button><span class="node-sub-label">Web Dev</span></div>
+        <div class="map-node node-arduino is-locked" data-map-track="arduino"><div class="node-emblem-wrap"><img src="logo/arduino-dog-logo.png" alt="Arduino" class="node-emblem"><img src="images/lock.png" alt="Locked" class="node-lock-img"></div><button type="button" class="node-pill-btn" data-syllabus="arduino">Locked</button><span class="node-sub-label">Arduino</span></div>
+        <div class="map-node node-js is-locked" data-map-track="js"><div class="node-emblem-wrap"><img src="logo/java-cat-logo.png" alt="JavaScript" class="node-emblem"><img src="images/lock.png" alt="Locked" class="node-lock-img"></div><button type="button" class="node-pill-btn" data-syllabus="js">Locked</button><span class="node-sub-label">JavaScript</span></div>
+        <div class="map-node node-python is-locked" data-map-track="python"><div class="node-emblem-wrap"><img src="logo/python-forg-logo.png" alt="Python" class="node-emblem"><img src="images/lock.png" alt="Locked" class="node-lock-img"></div><button type="button" class="node-pill-btn" data-syllabus="python">Locked</button><span class="node-sub-label">Python</span></div>
+        <div class="map-node node-sql is-locked" data-map-track="sql"><div class="node-emblem-wrap"><img src="logo/sql-bear-logo.png" alt="SQL" class="node-emblem"><img src="images/lock.png" alt="Locked" class="node-lock-img"></div><button type="button" class="node-pill-btn" data-syllabus="sql">Locked</button><span class="node-sub-label">SQL</span></div>
+        <div class="map-node node-ai is-locked" data-map-track="ai"><div class="node-emblem-wrap"><img src="logo/ai-bear-logo.png" alt="AI" class="node-emblem"><img src="images/lock.png" alt="Locked" class="node-lock-img"></div><button type="button" class="node-pill-btn" data-syllabus="ai">Locked</button><span class="node-sub-label">AI Lab</span></div>
       </div>
     </div>
   </section>
 
   <section class="finder-section" id="path-finder">
     <div class="finder-card">
-      <div class="finder-head">
-        <span class="sub-tag">QUICK 1-CLICK GUIDE</span>
-        <h2>What do you want to master first?</h2>
-        <p>Pick one goal below and TechBunny will highlight your matching single-topic track!</p>
-      </div>
+      <div class="finder-head"><span class="sub-tag">QUICK 1-CLICK GUIDE</span><h2>What do you want to master first?</h2><p>Pick one goal below and TechBunny will highlight your matching single-topic track!</p></div>
       <div class="interest-grid" id="interestGrid">
         <button type="button" class="interest-pill" data-recommend="track-web"><img src="logo/web-bunny-logo.png" alt="" class="int-icon"><span>Websites &amp; My Portfolio</span></button>
         <button type="button" class="interest-pill" data-recommend="track-js"><img src="logo/java-cat-logo.png" alt="" class="int-icon"><span>JavaScript &amp; Web Games</span></button>
@@ -141,23 +76,12 @@
         <button type="button" class="interest-pill" data-recommend="track-arduino"><img src="logo/arduino-dog-logo.png" alt="" class="int-icon"><span>Arduino Robotics</span></button>
         <button type="button" class="interest-pill" data-recommend="track-ai"><img src="logo/ai-bear-logo.png" alt="" class="int-icon"><span>Artificial Intelligence</span></button>
       </div>
-      <div class="finder-result" id="finderResult">
-        <img src="images/Tips.png" alt="Tip Bunny" class="finder-result-bunny">
-        <div>
-          <strong id="finderResultTitle">Recommended Track Highlighted Below!</strong>
-          <p id="finderResultText">Scroll down to see your matched track glowing in pink.</p>
-        </div>
-      </div>
+      <div class="finder-result" id="finderResult"><img src="images/Tips.png" alt="Tip Bunny" class="finder-result-bunny"><div><strong id="finderResultTitle">Recommended Track Highlighted Below!</strong><p id="finderResultText">Scroll down to see your matched track glowing in pink.</p></div></div>
     </div>
   </section>
 
   <main class="tracks-section" id="tracks">
-    <div class="section-head">
-      <span class="sub-tag">FOCUSED SINGLE-TOPIC ROADMAP</span>
-      <h2>Explore &bull; Design &bull; Invent</h2>
-      <p>Every track focuses on one clear subject so you never feel overwhelmed—collect all 5 star badges in each track!</p>
-    </div>
-
+    <div class="section-head"><span class="sub-tag">FOCUSED SINGLE-TOPIC ROADMAP</span><h2>Explore &bull; Design &bull; Invent</h2><p>Every track focuses on one clear subject so you never feel overwhelmed—collect all 5 star badges in each track!</p></div>
     <div class="filter-bar" id="filterBar">
       <button class="filter-btn active" data-filter="all">All Tracks (10)</button>
       <button class="filter-btn" data-filter="web">Stage 1: Explore (Web &amp; JS)</button>
@@ -165,67 +89,18 @@
       <button class="filter-btn" data-filter="games">3D Games (Roblox &amp; Unity)</button>
       <button class="filter-btn" data-filter="hardware">Stage 3: Invent (Arduino &amp; AI)</button>
     </div>
+    <div id="catalogContainer"></div>
+  </main>
 
-    <div class="stage-divider"><span class="stage-pill"><img src="logo/web-bunny-logo.png" alt="" class="stage-icon"> Stage 1: Explore — Web, Portfolio &amp; JavaScript</span></div>
-    <div class="tracks-grid">
-      <!-- TRACK 1 -->
-      <article class="track-card is-live" id="track-web" data-category="web">
-        <div class="card-top-crest"><img src="logo/web-bunny-logo.png" alt="Web Bunny"></div>
-        <div class="card-body">
-          <div class="card-status-row"><span class="track-badge live">LIVE</span><span class="level-tag">Track 1 &bull; 34 Steps</span></div>
-          <h3>Web Development</h3>
-            <div class="stage-divider"><span class="stage-pill"><img src="logo/python-forg-logo.png" alt="" class="stage-icon"> Stage 2: Design — Python, SQL, Roblox &amp; Cybersecurity</span></div>
-    <div class="tracks-grid">
-      <!-- TRACK 4 -->
-      <article class="track-card" id="track-roblox" data-category="games">
-        <div class="card-top-crest"><img src="logo/roblox-fox-logo.png" onerror="this.src='logo/java-cat-logo.png'" alt="Roblox Fox"></div>
-        <div class="card-body">
-          <div class="card-status-row"><span class="track-badge soon">SOON</span><span class="level-tag">Track 4 &bull; 22 Steps</span></div>
-          <h3>Roblox Studio (Luau)</h3>
-          <p>Code 3D obby worlds in <strong>Roblox Studio</strong> with lava blocks, speed pads, and coin leaderboards.</p>
-          <div class="badge-strip" data-track="roblox"></div>
-        </div>
-        <div class="card-info-band">
-          <div class="info-col"><span class="info-label">Type of Coding</span><div class="info-pills"><span class="info-pill">Luau</span><span class="info-pill">3D</span></div></div>
-          <div class="info-col"><span class="info-label">Badge</span><div class="info-pills"><span class="info-pill">5 Fox</span></div></div>
-          <div class="info-col"><span class="info-label">Time</span><div class="info-pills"><span class="info-pill">5 Hrs</span></div></div>
-        </div>
-        <div class="card-bottom-actions">
-          <button type="button" class="card-btn primary" data-syllabus="roblox">Start</button>
-          <button type="button" class="card-btn secondary" data-syllabus="roblox">View Lesson</button>
-        </div>
-      </article>
+  <section class="steps-strip" id="how-it-works">
+    <div class="section-head"><span class="sub-tag">BUILT FOR YOUNG CREATORS</span><h2>How TechBunny Studio Works</h2></div>
+    <div class="steps-grid">
+      <div class="step-box"><span class="step-num">1</span><h4>One Subject at a Time</h4><p>Web, Python, SQL, Arduino, and AI each have their own focused track so students master one skill before moving to the next.</p></div>
+      <div class="step-box"><span class="step-num">2</span><h4>Collect 1★ to 5★ Animal Badges</h4><p>Every unit unlocks a new star badge in your collection—from Web Bunny and Python Frog to SQL Bear and Arduino Dog.</p></div>
+      <div class="step-box"><span class="step-num">3</span><h4>Portfolio &amp; .ZIP Export</h4><p>Export your finished projects as ready-to-run <code>.ZIP</code> folders and showcase your badges on your live GitHub portfolio.</p></div>
+    </div>
+  </section>
 
-      <!-- TRACK 5 -->
-      <article class="track-card" id="track-python" data-category="data">
-        <div class="card-top-crest"><img src="logo/python-forg-logo.png" alt="Python Frog"></div>
-        <div class="card-body">
-          <div class="card-status-row"><span class="track-badge soon">SOON</span><span class="level-tag">Track 5 &bull; 25 Steps</span></div>
-          <h3>Python Programming</h3>
-          <p>Master clean <strong>Python 3</strong> variables, loops, functions, and build a virtual bunny pet simulator.</p>
-          <div class="badge-strip" data-track="python"></div>
-        </div>
-        <div class="card-info-band">
-          <div class="info-col"><span class="info-label">Type of Coding</span><div class="info-pills"><span class="info-pill">Python 3</span><span class="info-pill">Logic</span></div></div>
-          <div class="info-col"><span class="info-label">Badge</span><div class="info-pills"><span class="info-pill">5 Frog</span></div></div>
-          <div class="info-col"><span class="info-label">Time</span><div class="info-pills"><span class="info-pill">4 Hrs</span></div></div>
-        </div>
-        <div class="card-bottom-actions">
-          <button type="button" class="card-btn primary" data-syllabus="python">Start</button>
-          <button type="button" class="card-btn secondary" data-syllabus="python">View Lesson</button>
-        </div>
-      </article>
-
-      <!-- TRACK 6 -->
-      <article class="track-card" id="track-sql" data-category="data">
-        <div class="card-top-crest"><img src="logo/sql-bear-logo.png" alt="SQL Bear"></div>
-        <div class="card-body">
-          <div class="card-status-row"><span class="track-badge soon">SOON</span><span class="level-tag">Track 6 &bull; 20 Steps</span></div>
-          <h3>SQL Databases</h3>
-          <p>Create tables, insert player scores, filter with <code>SELECT</code>, and build real game leaderboards.</p>
-          <div class="badge-strip" data-track="sql"></div>
-        </div>
-        <div class="card-info-band">
-          <div class="info-col"><span class="info-label">Type of Coding</span><div class="info-pills"><span class="info-pill">SQL</span><span class="info-pill">SQLite</span></div></div>
-          <div class="info-col"><span
-class="info-label">
+  <footer class="hub-footer">
+    <div class="footer-grid">
+      <div class="footer-col"><h4>Stage 1: Explore</h4><ul><li><a href="editor.html">Web Development (HTML/CSS)</a></li><li><a href="#track-portfolio">My Developer Portfolio</a></li><li><a href="#track-js">JavaScript Programming</a></li></ul></div>
