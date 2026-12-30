@@ -18,26 +18,24 @@ body { font-family: 'Segoe UI', system-ui, sans-serif; background-color: var(--b
 .brand-wrap { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
 .brand-logo { width: 52px; height: 52px; object-fit: contain; transform: scale(1.12); transition: transform 0.25s ease, filter 0.25s ease; }
 .brand-wrap:hover .brand-logo { transform: scale(1.2); filter: drop-shadow(0 0 10px rgba(255, 130, 200, 0.85)); }
-.brand-name { font-weight: 800; font-size: 1.05rem; letter-spacing: 0.08em; color: var(--accent-pink-dark); }
-.brand-name span { background: var(--accent-pillows); color: #FFF; padding: 0.2rem 0.65rem; border-radius: 999px; font-size: 0.74rem; margin-left: 0.3rem; }
+.brand-name { font-weight: 800; font-size: 1.05rem; letter-spacing: 0.08em; color: var(--accent-pink-dark); display: inline-flex; align-items: center; gap: 0.35rem; }
+.brand-name span { background: var(--accent-pillows); color: #FFF; padding: 0.2rem 0.65rem; border-radius: 999px; font-size: 0.74rem; }
 .hub-nav { display: flex; align-items: center; gap: 1.4rem; }
 .nav-link { text-decoration: none; color: var(--text-headings); font-weight: 700; font-size: 0.9rem; transition: color 0.2s ease; }
 .nav-link:hover { color: var(--accent-pink-dark); }
-.nav-cta { text-decoration: none; background: var(--text-headings); color: #FFF; padding: 0.5rem 1.2rem; border-radius: 999px; font-size: 0.85rem; font-weight: 700; transition: all 0.2s ease; }
+.nav-cta { text-decoration: none; background: var(--text-headings); color: #FFF; padding: 0.5rem 1.2rem; border-radius: 999px; font-size: 0.85rem; font-weight: 700; white-space: nowrap; transition: all 0.2s ease; }
 .nav-cta:hover { background: var(--accent-pink-dark); box-shadow: 0 4px 14px rgba(255, 130, 200, 0.45); }
 
-/* TOP BADGE RIBBON: BIGGER RAW LOGOS (NO WHITE CIRCLE OR PINK BORDER) */
 .badge-ribbon { background: var(--bg-card); border-bottom: 1px solid var(--border-dashed); padding: 0.65rem 5%; }
 .badge-ribbon-inner { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.9rem; font-size: 0.84rem; }
 .badge-icons-row { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; justify-content: center; }
-.mini-badge { width: 56px; height: 56px; display: inline-flex; align-items: center; justify-content: center; transition: transform 0.2s ease; }
+.mini-badge { width: 56px; height: 56px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform 0.2s ease; }
 .mini-badge:hover { transform: scale(1.14); }
 .mini-badge img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 3px 6px rgba(43, 24, 16, 0.14)); }
-.badge-status-text { font-weight: 600; color: #7D5E55; }
+.badge-status-text { font-weight: 600; color: #7D5E55; text-align: center; }
 .badge-resume-pill { text-decoration: none; background: var(--accent-pillows); color: #FFF; font-weight: 700; font-size: 0.76rem; padding: 0.25rem 0.75rem; border-radius: 999px; transition: background 0.2s ease; }
 .badge-resume-pill:hover { background: var(--accent-pink-dark); }
 
-/* INTERACTIVE QUEST MAP HERO */
 .quest-map-section { max-width: 1120px; margin: 2rem auto 2.25rem; padding: 0 5%; }
 .quest-map-card { background: var(--bg-card); border: 2px dashed var(--accent-pillows); border-radius: 28px; padding: 2rem 1.5rem 1.75rem; box-shadow: 0 16px 36px rgba(43, 24, 16, 0.08); text-align: center; }
 .map-header-bar { margin-bottom: 0.75rem; }
@@ -58,18 +56,7 @@ body { font-family: 'Segoe UI', system-ui, sans-serif; background-color: var(--b
 .node-sql     { left: 69%; top: 72%; }
 .node-ai      { left: 89%; top: 28%; }
 
-/* SOLID CARD-COLOR SHIELD SO DOTTED PATH NEVER BLEEDS THROUGH TRANSPARENT LOCKED BADGES */
-.node-emblem-wrap {
-  position: relative;
-  width: 124px;
-  height: 124px;
-  border-radius: 50%;
-  background: var(--bg-card);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 2;
-}
+.node-emblem-wrap { position: relative; width: 124px; height: 124px; border-radius: 50%; background: var(--bg-card); display: flex; align-items: center; justify-content: center; z-index: 2; }
 .node-emblem { width: 116px; height: 116px; object-fit: contain; filter: drop-shadow(0 6px 12px rgba(43, 24, 16, 0.16)); transition: opacity 0.25s ease, filter 0.25s ease; }
 
 .map-node.is-locked .node-emblem { opacity: 0.42; filter: grayscale(20%) drop-shadow(0 4px 8px rgba(43, 24, 16, 0.08)); }
@@ -175,14 +162,71 @@ body { font-family: 'Segoe UI', system-ui, sans-serif; background-color: var(--b
 .unit-list { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; margin-bottom: 1.25rem; }
 .unit-list li { background: var(--bg-card); border: 1px solid var(--border-dashed); border-radius: 10px; padding: 0.5rem 0.75rem; font-size: 0.83rem; font-weight: 600; }
 .soon-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+/* MOBILE RESPONSIVE PHONE VIEW */
 @media (max-width: 760px) {
-.quest-map-board { height: auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem 1rem; padding-top: 1rem; }
+.hub-header {
+flex-wrap: wrap;
+padding: 0.65rem 4%;
+gap: 0.5rem;
+}
+.brand-logo { width: 42px; height: 42px; }
+.brand-name { font-size: 0.92rem; }
+.brand-name span { font-size: 0.66rem; padding: 0.15rem 0.5rem; }
+.hub-nav {
+width: 100%;
+justify-content: space-between;
+gap: 0.5rem;
+padding-top: 0.45rem;
+border-top: 1px dashed var(--border-dashed);
+}
+.nav-link { font-size: 0.82rem; }
+.nav-cta { padding: 0.38rem 0.9rem; font-size: 0.78rem; }
+/* Compact single-row horizontal badge strip on phone */
+.badge-ribbon { padding: 0.55rem 4%; }
+.badge-icons-row {
+flex-wrap: nowrap;
+overflow-x: auto;
+justify-content: flex-start;
+width: 100%;
+padding-bottom: 0.25rem;
+-webkit-overflow-scrolling: touch;
+}
+.mini-badge { width: 44px; height: 44px; }
+.badge-status-text { font-size: 0.78rem; }
+/* Vertical Winding Adventure Trail on Phone */
+.quest-map-card { padding: 1.5rem 0.75rem; border-radius: 22px; }
+.quest-map-board { height: 760px; max-width: 360px; margin: 0.75rem auto 0; }
 .map-paths-svg { display: none; }
-.map-node { position: static; transform: none; }
-.map-node:hover { transform: scale(1.04); }
-.tracks-grid { grid-template-columns: 1fr; }
-.footer-grid { grid-template-columns: 1fr 1fr; }
-.soon-card { padding: 1.75rem; text-align: center; }
-.soon-bunny { position: static; width: 150px; height: 150px; margin: 0 auto 0.5rem; }
+.quest-map-board::before {
+content: '';
+position: absolute;
+top: 60px;
+bottom: 70px;
+left: 50%;
+width: 2px;
+border-left: 3px dashed #8F9489;
+transform: translateX(-50%);
+z-index: 1;
+}
+.node-web     { left: 26%; top: 10%; }
+.node-arduino { left: 74%; top: 26%; }
+.node-js      { left: 26%; top: 42%; }
+.node-python  { left: 74%; top: 58%; }
+.node-sql     { left: 26%; top: 74%; }
+.node-ai      { left: 74%; top: 90%; }
+.node-emblem-wrap { width: 96px; height: 96px; }
+.node-emblem { width: 90px; height: 90px; }
+.node-lock-img { width: 38px; height: 38px; }
+.node-pill-btn { font-size: 0.74rem; padding: 0.24rem 0.8rem; }
+/* Path Finder full-width buttons on phone */
+.finder-card { padding: 1.4rem 1rem; }
+.interest-grid { flex-direction: column; }
+.interest-pill { width: 100%; justify-content: center; }
+/* 1-column lesson cards & clean 2-column footer */
+.tracks-grid { grid-template-columns: 1fr; gap: 4rem 1rem; }
+.footer-grid { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.soon-card { padding: 1.6rem 1.25rem; text-align: center; }
+.soon-bunny { position: static; width: 140px; height: 140px; margin: 0 auto 0.5rem; }
+.modal-badge-row { justify-content: center; }
 .soon-actions { justify-content: center; }
 }
