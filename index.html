@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TechBunny Studio — Kid's Coding, Games, Robotics & AI Academy</title>
   <link rel="icon" type="image/png" href="images/newlogo.png">
-  <link rel="stylesheet" href="home.css?v=9">
+  <link rel="stylesheet" href="home.css?v=10">
 </head>
 <body>
   <header class="hub-header">
@@ -14,9 +14,9 @@
       <span class="brand-name">TECHBUNNY <span>STUDIO</span></span>
     </a>
     <nav class="hub-nav">
+      <a href="#quest-map" class="nav-link">Quest Map</a>
       <a href="#path-finder" class="nav-link">Path Finder</a>
       <a href="#tracks" class="nav-link">10 Tracks</a>
-      <a href="#how-it-works" class="nav-link">How It Works</a>
       <a href="editor.html" class="nav-cta">Open Code Lab &#9654;</a>
     </nav>
   </header>
@@ -36,16 +36,87 @@
     </div>
   </div>
 
-  <section class="hero-banner">
-    <div class="hero-card">
-      <img src="images/Amazing.png" alt="TechBunny Hero Mascot" class="hero-bunny">
-      <div class="hero-copy">
-        <span class="hero-pill">10 SINGLE-SUBJECT TRACKS &bull; 1★ TO 5★ ANIMAL BADGES</span>
-        <h1>Master One Coding Skill at a Time with TechBunny!</h1>
-        <p>Start with pure <strong>HTML &amp; CSS Web Development</strong>, build your own <strong>GitHub Portfolio</strong>, then level up one topic at a time through <strong>JavaScript, Roblox (Luau), Python, SQL, Cybersecurity, Arduino, Unity (C#), and AI</strong>.</p>
-        <div class="hero-actions">
-          <a href="editor.html" class="btn-primary">Start Track 1: Web Dev &#9654;</a>
-          <a href="#path-finder" class="btn-secondary"><img src="logo/web-bunny-logo.png" alt="" class="inline-icon"> Find My Best Track</a>
+  <!-- INTERACTIVE WINDING QUEST MAP (REPLACES HERO BANNER) -->
+  <section class="quest-map-section" id="quest-map">
+    <div class="quest-map-card">
+      <div class="map-header-bar">
+        <span class="hero-pill">TECHBUNNY ADVENTURE MAP &bull; UNLOCK TRACKS STEP BY STEP</span>
+        <h1>Your TechBunny Coding Journey</h1>
+        <p>Start with <strong>Web Development</strong> to unlock new paths across JavaScript, Python, SQL, Arduino, and AI!</p>
+      </div>
+
+      <div class="quest-map-board">
+        <svg class="map-paths-svg" viewBox="0 0 960 430" preserveAspectRatio="none">
+          <!-- Web -> Arduino -->
+          <path d="M 96 135 C 96 275, 211 215, 211 325" fill="none" stroke="#8F9489" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round"/>
+          <!-- Arduino -> JS -->
+          <path d="M 245 345 C 325 345, 315 195, 394 195" fill="none" stroke="#8F9489" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round"/>
+          <!-- JS -> Python (Upper Branch) -->
+          <path d="M 435 170 C 510 170, 515 86, 624 86" fill="none" stroke="#8F9489" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round"/>
+          <!-- JS -> SQL (Lower Branch) -->
+          <path d="M 435 205 C 535 205, 540 310, 662 310" fill="none" stroke="#8F9489" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round"/>
+          <!-- SQL -> AI -->
+          <path d="M 705 305 C 765 205, 795 255, 854 125" fill="none" stroke="#8F9489" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round"/>
+        </svg>
+
+        <!-- NODE 1: WEB DEV (UNLOCKED) -->
+        <div class="map-node node-web" data-map-track="web">
+          <div class="node-emblem-wrap">
+            <img src="logo/web-bunny-logo.png" alt="Web Dev Bunny" class="node-emblem">
+            <img src="images/lock.png" alt="Locked" class="node-lock-img">
+          </div>
+          <button type="button" class="node-pill-btn" data-syllabus="web">View Lesson</button>
+          <span class="node-sub-label">Web Dev</span>
+        </div>
+
+        <!-- NODE 2: ARDUINO (LOCKED) -->
+        <div class="map-node node-arduino is-locked" data-map-track="arduino">
+          <div class="node-emblem-wrap">
+            <img src="logo/arduino-dog-logo.png" alt="Arduino Dog" class="node-emblem">
+            <img src="images/lock.png" alt="Locked" class="node-lock-img">
+          </div>
+          <button type="button" class="node-pill-btn" data-syllabus="arduino">Locked</button>
+          <span class="node-sub-label">Arduino</span>
+        </div>
+
+        <!-- NODE 3: JAVASCRIPT (LOCKED) -->
+        <div class="map-node node-js is-locked" data-map-track="js">
+          <div class="node-emblem-wrap">
+            <img src="logo/java-cat-logo.png" alt="JavaScript Cat" class="node-emblem">
+            <img src="images/lock.png" alt="Locked" class="node-lock-img">
+          </div>
+          <button type="button" class="node-pill-btn" data-syllabus="js">Locked</button>
+          <span class="node-sub-label">JavaScript</span>
+        </div>
+
+        <!-- NODE 4: PYTHON (LOCKED) -->
+        <div class="map-node node-python is-locked" data-map-track="python">
+          <div class="node-emblem-wrap">
+            <img src="logo/python-forg-logo.png" alt="Python Frog" class="node-emblem">
+            <img src="images/lock.png" alt="Locked" class="node-lock-img">
+          </div>
+          <button type="button" class="node-pill-btn" data-syllabus="python">Locked</button>
+          <span class="node-sub-label">Python</span>
+        </div>
+
+        <!-- NODE 5: SQL (LOCKED) -->
+        <div class="map-node node-sql is-locked" data-map-track="sql">
+          <div class="node-emblem-wrap">
+            <img src="logo/sql-bear-logo.png" alt="SQL Bear" class="node-emblem">
+            <img src="images/lock.png" alt="Locked" class="node-lock-img">
+          </div>
+          <button type="button" class="node-pill-btn" data-syllabus="sql">Locked</button>
+          <span class="node-sub-label">SQL</span>
+        </div>
+
+        <!-- NODE 6: AI (LOCKED) -->
+        <div class="map-node node-ai is-locked" data-map-track="ai">
+          <div class="node-emblem-wrap">
+            <img src="logo/ai-bear-logo.png" alt="AI Bear" class="node-emblem">
+            <img src="images/lock.png" alt="Locked" class="node-lock-img">
+          </div>
+          <button type="button" class="node-pill-btn" data-syllabus="ai">Locked</button>
+          <span class="node-sub-label">AI Lab</span>
         </div>
       </div>
     </div>
@@ -99,60 +170,7 @@
         <div class="card-body">
           <div class="card-status-row"><span class="track-badge live">LIVE</span><span class="level-tag">Track 1 &bull; 34 Steps</span></div>
           <h3>Web Development</h3>
-          <p>Build the animated <strong>Pocket Click Store</strong> website from scratch using pure HTML5 and CSS3.</p>
-          <div class="badge-strip" data-track="web"></div>
-        </div>
-        <div class="card-info-band">
-          <div class="info-col"><span class="info-label">Type of Coding</span><div class="info-pills"><span class="info-pill">HTML5</span><span class="info-pill">CSS3</span></div></div>
-          <div class="info-col"><span class="info-label">Badge</span><div class="info-pills"><span class="info-pill">5 Bunny</span></div></div>
-          <div class="info-col"><span class="info-label">Time</span><div class="info-pills"><span class="info-pill">3 Hrs</span></div></div>
-        </div>
-        <div class="card-bottom-actions">
-          <a href="editor.html" class="card-btn primary">Start &#9654;</a>
-          <button type="button" class="card-btn secondary" data-syllabus="web">View Lesson</button>
-        </div>
-      </article>
-
-      <!-- TRACK 2 -->
-      <article class="track-card" id="track-portfolio" data-category="web">
-        <div class="card-top-crest"><img src="logo/portfolio-bunny-logo.png" onerror="this.src='logo/web-bunny-logo.png'" alt="Portfolio Bunny"></div>
-        <div class="card-body">
-          <div class="card-status-row"><span class="track-badge soon">SOON</span><span class="level-tag">Track 2 &bull; 18 Steps</span></div>
-          <h3>My Portfolio &amp; GitHub</h3>
-          <p>Build your personal creator website and deploy it live online using <strong>GitHub Pages</strong>.</p>
-          <div class="badge-strip" data-track="portfolio"></div>
-        </div>
-        <div class="card-info-band">
-          <div class="info-col"><span class="info-label">Type of Coding</span><div class="info-pills"><span class="info-pill">Git</span><span class="info-pill">Pages</span></div></div>
-          <div class="info-col"><span class="info-label">Badge</span><div class="info-pills"><span class="info-pill">5 Star</span></div></div>
-          <div class="info-col"><span class="info-label">Time</span><div class="info-pills"><span class="info-pill">2 Hrs</span></div></div>
-        </div>
-        <div class="card-bottom-actions">
-          <button type="button" class="card-btn primary" data-syllabus="portfolio">Start</button>
-          <button type="button" class="card-btn secondary" data-syllabus="portfolio">View Lesson</button>
-        </div>
-      </article>
-
-      <!-- TRACK 3 -->
-      <article class="track-card" id="track-js" data-category="web">
-        <div class="card-top-crest"><img src="logo/java-cat-logo.png" alt="JavaScript Cat"></div>
-        <div class="card-body">
-          <div class="card-status-row"><span class="track-badge soon">SOON</span><span class="level-tag">Track 3 &bull; 24 Steps</span></div>
-          <h3>JavaScript Programming</h3>
-          <p>Program click counters, sound effects, scoreboards, and interactive mini-games in pure <strong>JS</strong>.</p>
-          <div class="badge-strip" data-track="js"></div>
-        </div>
-        <div class="card-info-band">
-          <div class="info-col"><span class="info-label">Type of Coding</span><div class="info-pills"><span class="info-pill">JS ES6</span><span class="info-pill">APIs</span></div></div>
-          <div class="info-col"><span class="info-label">Badge</span><div class="info-pills"><span class="info-pill">5 Cat</span></div></div>
-          <div class="info-col"><span class="info-label">Time</span><div class="info-pills"><span class="info-pill">4 Hrs</span></div></div>
-        </div>
-        <div class="card-bottom-actions">
-          <button type="button" class="card-btn primary" data-syllabus="js">Start</button>
-          <button type="button" class="card-btn secondary" data-syllabus="js">View Lesson</button>
-        </div>
-      </article>
-    <div class="stage-divider"><span class="stage-pill"><img src="logo/python-forg-logo.png" alt="" class="stage-icon"> Stage 2: Design — Python, SQL, Roblox &amp; Cybersecurity</span></div>
+            <div class="stage-divider"><span class="stage-pill"><img src="logo/python-forg-logo.png" alt="" class="stage-icon"> Stage 2: Design — Python, SQL, Roblox &amp; Cybersecurity</span></div>
     <div class="tracks-grid">
       <!-- TRACK 4 -->
       <article class="track-card" id="track-roblox" data-category="games">
@@ -205,86 +223,5 @@
         </div>
         <div class="card-info-band">
           <div class="info-col"><span class="info-label">Type of Coding</span><div class="info-pills"><span class="info-pill">SQL</span><span class="info-pill">SQLite</span></div></div>
-          <div class="info-col"><span class="info-label">Badge</span><div class="info-pills"><span class="info-pill">5 Bear</span></div></div>
-          <div class="info-col"><span class="info-label">Time</span><div class="info-pills"><span class="info-pill">3 Hrs</span></div></div>
-        </div>
-        <div class="card-bottom-actions">
-          <button type="button" class="card-btn primary" data-syllabus="sql">Start</button>
-          <button type="button" class="card-btn secondary" data-syllabus="sql">View Lesson</button>
-        </div>
-      </article>
-
-      <!-- TRACK 7 -->
-      <article class="track-card" id="track-cyber" data-category="data">
-        <div class="card-top-crest"><img src="logo/cyber-owl-logo.png" onerror="this.src='logo/sql-bear-logo.png'" alt="Cybersecurity Owl"></div>
-        <div class="card-body">
-          <div class="card-status-row"><span class="track-badge soon">SOON</span><span class="level-tag">Track 7 &bull; 20 Steps</span></div>
-          <h3>Cybersecurity Lab</h3>
-          <p>Crack secret ciphers, check password strength, and patch vulnerable web forms against hackers.</p>
-          <div class="badge-strip" data-track="cyber"></div>
-        </div>
-        <div class="card-info-band">
-          <div class="info-col"><span class="info-label">Type of Coding</span><div class="info-pills"><span class="info-pill">Ciphers</span><span class="info-pill">Safety</span></div></div>
-          <div class="info-col"><span class="info-label">Badge</span><div class="info-pills"><span class="info-pill">5 Owl</span></div></div>
-          <div class="info-col"><span class="info-label">Time</span><div class="info-pills"><span class="info-pill">3 Hrs</span></div></div>
-        </div>
-        <div class="card-bottom-actions">
-          <button type="button" class="card-btn primary" data-syllabus="cyber">Start</button>
-          <button type="button" class="card-btn secondary" data-syllabus="cyber">View Lesson</button>
-        </div>
-      </article>
-    </div>
-
-    <div class="stage-divider"><span class="stage-pill"><img src="logo/arduino-dog-logo.png" alt="" class="stage-icon"> Stage 3: Invent — Arduino Robotics, Unity (C#) &amp; AI</span></div>
-    <div class="tracks-grid">
-      <!-- TRACK 8 -->
-      <article class="track-card" id="track-arduino" data-category="hardware">
-        <div class="card-top-crest"><img src="logo/arduino-dog-logo.png" alt="Arduino Dog"></div>
-        <div class="card-body">
-          <div class="card-status-row"><span class="track-badge soon">SOON</span><span class="level-tag">Track 8 &bull; 22 Steps</span></div>
-          <h3>Arduino &amp; Robotics</h3>
-          <p>Program real LEDs, buzzers, ultrasonic sensors, and servo motors using <strong>Arduino C++</strong> sketches.</p>
-          <div class="badge-strip" data-track="arduino"></div>
-        </div>
-        <div class="card-info-band">
-          <div class="info-col"><span class="info-label">Type of Coding</span><div class="info-pills"><span class="info-pill">C++</span><span class="info-pill">Uno</span></div></div>
-          <div class="info-col"><span class="info-label">Badge</span><div class="info-pills"><span class="info-pill">5 Dog</span></div></div>
-          <div class="info-col"><span class="info-label">Time</span><div class="info-pills"><span class="info-pill">4 Hrs</span></div></div>
-        </div>
-        <div class="card-bottom-actions">
-          <button type="button" class="card-btn primary" data-syllabus="arduino">Start</button>
-          <button type="button" class="card-btn secondary" data-syllabus="arduino">View Lesson</button>
-        </div>
-      </article>
-
-      <!-- TRACK 9 -->
-      <article class="track-card" id="track-unity" data-category="games">
-        <div class="card-top-crest"><img src="logo/unity-dragon-logo.png" onerror="this.src='logo/arduino-dog-logo.png'" alt="Unity Dragon"></div>
-        <div class="card-body">
-          <div class="card-status-row"><span class="track-badge soon">SOON</span><span class="level-tag">Track 9 &bull; 26 Steps</span></div>
-          <h3>Unity 3D Game Studio</h3>
-          <p>Build 3D platformers in <strong>Unity</strong> using <strong>C#</strong>—program player physics, enemy AI, and win screens.</p>
-          <div class="badge-strip" data-track="unity"></div>
-        </div>
-        <div class="card-info-band">
-          <div class="info-col"><span class="info-label">Type of Coding</span><div class="info-pills"><span class="info-pill">C#</span><span class="info-pill">Unity</span></div></div>
-          <div class="info-col"><span class="info-label">Badge</span><div class="info-pills"><span class="info-pill">5 Dragon</span></div></div>
-          <div class="info-col"><span class="info-label">Time</span><div class="info-pills"><span class="info-pill">8 Hrs</span></div></div>
-        </div>
-        <div class="card-bottom-actions">
-          <button type="button" class="card-btn primary" data-syllabus="unity">Start</button>
-          <button type="button" class="card-btn secondary" data-syllabus="unity">View Lesson</button>
-        </div>
-      </article>
-
-      <!-- TRACK 10 -->
-      <article class="track-card" id="track-ai" data-category="hardware">
-        <div class="card-top-crest"><img src="logo/ai-bear-logo.png" alt="AI Bear"></div>
-        <div class="card-body">
-          <div class="card-status-row"><span class="track-badge soon">SOON</span><span class="level-tag">Track 10 &bull; 20 Steps</span></div>
-          <h3>AI Builder Lab</h3>
-          <p>Train pattern classifiers, design safe prompt rules, and build a smart study helper with <strong>AI</strong>.</p>
-          <div class="badge-strip" data-track="ai"></div>
-        </div>
-        <div class="card-info-band">
-          <div class="info-col"><span class="info-label">Type of Coding</span><div class="info-pills"><span class="info-pill">AI</span><span class="info-pill">Prompts</span></div></div>
+          <div class="info-col"><span
+class="info-label">
