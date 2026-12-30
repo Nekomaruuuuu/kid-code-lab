@@ -11,163 +11,145 @@ const TRACK_BADGES = {
   ai: ['badges/ai-bear-1.png', 'badges/ai-bear-2.png', 'badges/ai-bear-3.png', 'badges/ai-bear-4.png', 'badges/ai-bear-5.png']
 };
 
-const SYLLABUS_DATA = {
-  web: {
-    badge: 'LIVE NOW • 34 STEPS',
-    title: 'Web Development: HTML5 & CSS3',
-    desc: 'Master pure web building blocks one step at a time:',
-    live: true,
-    units: ['Unit 1 (1★): HTML5 Page Skeleton & Navigation Bar', 'Unit 2 (2★): Hero Layout & Floating Keychain Cards', 'Unit 3 (3★): Custom Fonts (@font-face) & Pastel Styling', 'Unit 4 (4★–5★): Keyframe Motion & .ZIP Export']
+const STAGES_AND_TRACKS = [
+  {
+    stageTitle: 'Stage 1: Explore — Web, Portfolio & JavaScript',
+    stageIcon: 'logo/web-bunny-logo.png',
+    tracks: [
+      { key: 'web', num: 1, steps: 34, cat: 'web', live: true, title: 'Web Development', logo: 'logo/web-bunny-logo.png', fallback: 'logo/web-bunny-logo.png', desc: 'Build the animated <strong>Pocket Click Store</strong> website from scratch using pure HTML5 and CSS3.', pills: ['HTML5', 'CSS3'], badgeLabel: '5 Bunny', time: '3 Hrs' },
+      { key: 'portfolio', num: 2, steps: 18, cat: 'web', live: false, title: 'My Portfolio & GitHub', logo: 'logo/portfolio-bunny-logo.png', fallback: 'logo/web-bunny-logo.png', desc: 'Build your personal creator website and deploy it live online using <strong>GitHub Pages</strong>.', pills: ['Git', 'Pages'], badgeLabel: '5 Star', time: '2 Hrs' },
+      { key: 'js', num: 3, steps: 24, cat: 'web', live: false, title: 'JavaScript Programming', logo: 'logo/java-cat-logo.png', fallback: 'logo/java-cat-logo.png', desc: 'Program click counters, sound effects, scoreboards, and interactive mini-games in pure <strong>JS</strong>.', pills: ['JS ES6', 'APIs'], badgeLabel: '5 Cat', time: '4 Hrs' }
+    ]
   },
-  portfolio: {
-    badge: 'COMING SOON • 18 STEPS',
-    title: 'My Developer Portfolio & GitHub',
-    desc: 'Build and host your personal website on GitHub Pages:',
-    live: false,
-    units: ['Unit 1 (1★–2★): Creator Bio Card & Custom Theme', 'Unit 2 (3★–4★): Interactive Project Showcase Grid', 'Unit 3 (5★): Publishing Live with Git & GitHub Pages']
+  {
+    stageTitle: 'Stage 2: Design — Python, SQL, Roblox & Cybersecurity',
+    stageIcon: 'logo/python-forg-logo.png',
+    tracks: [
+      { key: 'roblox', num: 4, steps: 22, cat: 'games', live: false, title: 'Roblox Studio (Luau)', logo: 'logo/roblox-fox-logo.png', fallback: 'logo/java-cat-logo.png', desc: 'Code 3D obby worlds in <strong>Roblox Studio</strong> with lava blocks, speed pads, and coin leaderboards.', pills: ['Luau', '3D'], badgeLabel: '5 Fox', time: '5 Hrs' },
+      { key: 'python', num: 5, steps: 25, cat: 'data', live: false, title: 'Python Programming', logo: 'logo/python-forg-logo.png', fallback: 'logo/python-forg-logo.png', desc: 'Master clean <strong>Python 3</strong> variables, loops, functions, and build a virtual bunny pet simulator.', pills: ['Python 3', 'Logic'], badgeLabel: '5 Frog', time: '4 Hrs' },
+      { key: 'sql', num: 6, steps: 20, cat: 'data', live: false, title: 'SQL Databases', logo: 'logo/sql-bear-logo.png', fallback: 'logo/sql-bear-logo.png', desc: 'Create tables, insert player scores, filter with <code>SELECT</code>, and build real game leaderboards.', pills: ['SQL', 'SQLite'], badgeLabel: '5 Bear', time: '3 Hrs' },
+      { key: 'cyber', num: 7, steps: 20, cat: 'data', live: false, title: 'Cybersecurity Lab', logo: 'logo/cyber-owl-logo.png', fallback: 'logo/sql-bear-logo.png', desc: 'Crack secret ciphers, check password strength, and patch vulnerable web forms against hackers.', pills: ['Ciphers', 'Safety'], badgeLabel: '5 Owl', time: '3 Hrs' }
+    ]
   },
-  js: {
-    badge: 'COMING SOON • 24 STEPS',
-    title: 'JavaScript: Interactive Web & Games',
-    desc: 'Learn pure JavaScript programming logic and events:',
-    live: false,
-    units: ['Unit 1 (1★): Variables, Buttons & Click Counters', 'Unit 2 (2★–3★): Web Audio Sound FX & Scoreboards', 'Unit 3 (4★): Fetching Live Data from JSON APIs', 'Unit 4 (5★): Bunny Reaction Mini-Game']
-  },
-  roblox: {
-    badge: 'COMING SOON • 22 STEPS',
-    title: 'Roblox Studio: 3D Worlds (Luau)',
-    desc: 'Write clean Luau scripts for real 3D Roblox games:',
-    live: false,
-    units: ['Unit 1 (1★): Studio Parts, Properties & First Script', 'Unit 2 (2★–3★): Lava Blocks & Speed Boost Pads', 'Unit 3 (4★): Checkpoints & Coin Leaderstats', 'Unit 4 (5★): Publishing Your Obby']
-  },
-  python: {
-    badge: 'COMING SOON • 25 STEPS',
-    title: 'Python Programming: Logic & Pet Lab',
-    desc: 'Focus 100% on clean Python 3 syntax and problem solving:',
-    live: false,
-    units: ['Unit 1 (1★): Print, Variables & User Input', 'Unit 2 (2★–3★): If/Else Decisions & While Loops', 'Unit 3 (4★): Lists, Dictionaries & Functions', 'Unit 4 (5★): Virtual Bunny Pet Simulator']
-  },
-  sql: {
-    badge: 'COMING SOON • 20 STEPS',
-    title: 'SQL Databases: Data & Leaderboards',
-    desc: 'Learn how real apps store, filter, and sort data:',
-    live: false,
-    units: ['Unit 1 (1★–2★): CREATE TABLE & INSERT Player Rows', 'Unit 2 (3★): SELECT, WHERE & ORDER BY Queries', 'Unit 3 (4★): UPDATE Scores & Safe DELETE Rules', 'Unit 4 (5★): JOIN Tables for a Game Leaderboard']
-  },
-  cyber: {
-    badge: 'COMING SOON • 20 STEPS',
-    title: 'Cybersecurity: Ciphers & Bug Defense',
-    desc: 'Think like a digital defender and patch real bugs:',
-    live: false,
-    units: ['Unit 1 (1★–2★): Caesar Ciphers & Secret Keys', 'Unit 2 (3★–4★): Password Strength & Hashing', 'Unit 3 (5★): Patching XSS & SQL Injection Flaws']
-  },
-  arduino: {
-    badge: 'COMING SOON • 22 STEPS',
-    title: 'Arduino & Robotics (C++ Hardware)',
-    desc: 'Wire sensors, LEDs, and motors with Arduino C++:',
-    live: false,
-    units: ['Unit 1 (1★): setup() & loop() + Blinking LEDs', 'Unit 2 (2★–3★): Buzzer Melodies & Push Buttons', 'Unit 3 (4★): Ultrasonic Distance Radar Alarm', 'Unit 4 (5★): Servo Motor Smart Gate']
-  },
-  unity: {
-    badge: 'COMING SOON • 26 STEPS',
-    title: 'Unity 3D Game Studio (C# Pro)',
-    desc: 'Build a complete 3D platformer game in C#:',
-    live: false,
-    units: ['Unit 1 (1★): 3D Scene & C# Player Movement', 'Unit 2 (2★–3★): Jumping, Coins & Score UI', 'Unit 3 (4★): Enemy AI Patrols & Health Bar', 'Unit 4 (5★): Win Screen & Game Export']
-  },
-  ai: {
-    badge: 'COMING SOON • 20 STEPS',
-    title: 'AI Builder Lab: Smart Study Helper',
-    desc: 'Train pattern classifiers and build safe AI tools:',
-    live: false,
-    units: ['Unit 1 (1★–2★): Training Data & Pattern Recognition', 'Unit 2 (3★–4★): Building a Study Helper Classifier', 'Unit 3 (5★): Prompt Rules & Fact-Check Guardrails']
+  {
+    stageTitle: 'Stage 3: Invent — Arduino Robotics, Unity (C#) & AI',
+    stageIcon: 'logo/arduino-dog-logo.png',
+    tracks: [
+      { key: 'arduino', num: 8, steps: 22, cat: 'hardware', live: false, title: 'Arduino & Robotics', logo: 'logo/arduino-dog-logo.png', fallback: 'logo/arduino-dog-logo.png', desc: 'Program real LEDs, buzzers, ultrasonic sensors, and servo motors using <strong>Arduino C++</strong> sketches.', pills: ['C++', 'Uno'], badgeLabel: '5 Dog', time: '4 Hrs' },
+      { key: 'unity', num: 9, steps: 26, cat: 'games', live: false, title: 'Unity 3D Game Studio', logo: 'logo/unity-dragon-logo.png', fallback: 'logo/arduino-dog-logo.png', desc: 'Build 3D platformers in <strong>Unity</strong> using <strong>C#</strong>—program player physics, enemy AI, and win screens.', pills: ['C#', 'Unity'], badgeLabel: '5 Dragon', time: '8 Hrs' },
+      { key: 'ai', num: 10, steps: 20, cat: 'hardware', live: false, title: 'AI Builder Lab', logo: 'logo/ai-bear-logo.png', fallback: 'logo/ai-bear-logo.png', desc: 'Train pattern classifiers, design safe prompt rules, and build a smart study helper with <strong>AI</strong>.', pills: ['AI', 'Prompts'], badgeLabel: '5 AI Bear', time: '4 Hrs' }
+    ]
   }
+];
+
+const SYLLABUS_DATA = {
+  web: { badge: 'LIVE NOW • 34 STEPS', title: 'Web Development: HTML5 & CSS3', desc: 'Master pure web building blocks one step at a time:', live: true, units: ['Unit 1 (1★): HTML5 Page Skeleton & Navigation Bar', 'Unit 2 (2★): Hero Layout & Floating Keychain Cards', 'Unit 3 (3★): Custom Fonts (@font-face) & Pastel Styling', 'Unit 4 (4★–5★): Keyframe Motion & .ZIP Export'] },
+  portfolio: { badge: 'LOCKED • 18 STEPS', title: 'My Developer Portfolio & GitHub', desc: 'Build and host your personal website on GitHub Pages:', live: false, units: ['Unit 1 (1★–2★): Creator Bio Card & Custom Theme', 'Unit 2 (3★–4★): Interactive Project Showcase Grid', 'Unit 3 (5★): Publishing Live with Git & GitHub Pages'] },
+  js: { badge: 'LOCKED • 24 STEPS', title: 'JavaScript: Interactive Web & Games', desc: 'Learn pure JavaScript programming logic and events:', live: false, units: ['Unit 1 (1★): Variables, Buttons & Click Counters', 'Unit 2 (2★–3★): Web Audio Sound FX & Scoreboards', 'Unit 3 (4★): Fetching Live Data from JSON APIs', 'Unit 4 (5★): Bunny Reaction Mini-Game'] },
+  roblox: { badge: 'LOCKED • 22 STEPS', title: 'Roblox Studio: 3D Worlds (Luau)', desc: 'Write clean Luau scripts for real 3D Roblox games:', live: false, units: ['Unit 1 (1★): Studio Parts, Properties & First Script', 'Unit 2 (2★–3★): Lava Blocks & Speed Boost Pads', 'Unit 3 (4★): Checkpoints & Coin Leaderstats', 'Unit 4 (5★): Publishing Your Obby'] },
+  python: { badge: 'LOCKED • 25 STEPS', title: 'Python Programming: Logic & Pet Lab', desc: 'Focus 100% on clean Python 3 syntax and problem solving:', live: false, units: ['Unit 1 (1★): Print, Variables & User Input', 'Unit 2 (2★–3★): If/Else Decisions & While Loops', 'Unit 3 (4★): Lists, Dictionaries & Functions', 'Unit 4 (5★): Virtual Bunny Pet Simulator'] },
+  sql: { badge: 'LOCKED • 20 STEPS', title: 'SQL Databases: Data & Leaderboards', desc: 'Learn how real apps store, filter, and sort data:', live: false, units: ['Unit 1 (1★–2★): CREATE TABLE & INSERT Player Rows', 'Unit 2 (3★): SELECT, WHERE & ORDER BY Queries', 'Unit 3 (4★): UPDATE Scores & Safe DELETE Rules', 'Unit 4 (5★): JOIN Tables for a Game Leaderboard'] },
+  cyber: { badge: 'LOCKED • 20 STEPS', title: 'Cybersecurity: Ciphers & Bug Defense', desc: 'Think like a digital defender and patch real bugs:', live: false, units: ['Unit 1 (1★–2★): Caesar Ciphers & Secret Keys', 'Unit 2 (3★–4★): Password Strength & Hashing', 'Unit 3 (5★): Patching XSS & SQL Injection Flaws'] },
+  arduino: { badge: 'LOCKED • 22 STEPS', title: 'Arduino & Robotics (C++ Hardware)', desc: 'Wire sensors, LEDs, and motors with Arduino C++:', live: false, units: ['Unit 1 (1★): setup() & loop() + Blinking LEDs', 'Unit 2 (2★–3★): Buzzer Melodies & Push Buttons', 'Unit 3 (4★): Ultrasonic Distance Radar Alarm', 'Unit 4 (5★): Servo Motor Smart Gate'] },
+  unity: { badge: 'LOCKED • 26 STEPS', title: 'Unity 3D Game Studio (C# Pro)', desc: 'Build a complete 3D platformer game in C#:', live: false, units: ['Unit 1 (1★): 3D Scene & C# Player Movement', 'Unit 2 (2★–3★): Jumping, Coins & Score UI', 'Unit 3 (4★): Enemy AI Patrols & Health Bar', 'Unit 4 (5★): Win Screen & Game Export'] },
+  ai: { badge: 'LOCKED • 20 STEPS', title: 'AI Builder Lab: Smart Study Helper', desc: 'Train pattern classifiers and build safe AI tools:', live: false, units: ['Unit 1 (1★–2★): Training Data & Pattern Recognition', 'Unit 2 (3★–4★): Building a Study Helper Classifier', 'Unit 3 (5★): Prompt Rules & Fact-Check Guardrails'] }
 };
 
-function syncProgressAndMap() {
+function buildCatalog() {
+  const container = document.getElementById('catalogContainer');
+  if (!container) return;
   let savedProgress = {};
   try { savedProgress = JSON.parse(localStorage.getItem('techbunny_badges') || '{}'); } catch (e) {}
 
-  // Sync 5-star badge strips on cards
-  document.querySelectorAll('.badge-strip[data-track]').forEach(strip => {
-    const trackKey = strip.dataset.track;
-    const imgs = TRACK_BADGES[trackKey] || [];
-    const earnedCount = savedProgress[trackKey] || 0;
-    strip.innerHTML = '';
+  container.innerHTML = STAGES_AND_TRACKS.map(stage => `
+    <div class="stage-divider"><span class="stage-pill"><img src="${stage.stageIcon}" alt="" class="stage-icon"> ${stage.stageTitle}</span></div>
+    <div class="tracks-grid">
+      ${stage.tracks.map(t => {
+        const unlocked = t.live || (savedProgress[t.key] || 0) > 0;
+        const pillsHtml = t.pills.map(p => `<span class="info-pill">${p}</span>`).join('');
+        const startBtn = unlocked
+          ? `<a href="editor.html" class="card-btn primary">Start &#9654;</a>`
+: <button type="button" class="card-btn primary" data-syllabus="${t.key}">Locked</button>;
+return `
 
-    imgs.forEach((src, idx) => {
-      const slot = document.createElement('div');
-      slot.className = 'badge-slot' + (idx < earnedCount ? ' unlocked' : '');
-      const img = document.createElement('img');
-      img.src = src;
-      img.alt = trackKey + ' star ' + (idx + 1);
-      img.onerror = () => {
-        slot.classList.add('placeholder');
-        slot.textContent = (idx + 1) + '★';
-      };
-      slot.appendChild(img);
-      strip.appendChild(slot);
-    });
-  });
 
-  // Sync Quest Map nodes (Web is always unlocked; others unlock when earnedCount > 0)
-  document.querySelectorAll('.map-node[data-map-track]').forEach(node => {
-    const trackKey = node.dataset.mapTrack;
-    const pillBtn = node.querySelector('.node-pill-btn');
-    const isUnlocked = trackKey === 'web' || (savedProgress[trackKey] || 0) > 0;
 
-    if (isUnlocked) {
-      node.classList.remove('is-locked');
-      if (pillBtn) pillBtn.textContent = 'View Lesson';
-    } else {
-      node.classList.add('is-locked');
-      if (pillBtn) pillBtn.textContent = 'Locked';
-    }
-  });
-}
-syncProgressAndMap();
 
-const filterBtns = document.querySelectorAll('.filter-btn');
-const trackCards = document.querySelectorAll('.track-card');
-const stageDividers = document.querySelectorAll('.stage-divider');
+${unlocked ? 'LIVE' : 'LOCKED'}
+Track ${t.num} • ${t.steps} Steps
 
-filterBtns.forEach(btn => {
-  btn.addEventListener('click', () => {
-    filterBtns.forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const filter = btn.dataset.filter;
-    trackCards.forEach(card => {
-      card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'flex' : 'none';
-    });
-    stageDividers.forEach(div => {
-      div.style.display = filter === 'all' ? 'flex' : 'none';
-    });
-  });
+${t.title}
+${t.desc}
+Type of Coding${pillsHtml}
+Badge${t.badgeLabel}
+Time${t.time}
+
+
+${startBtn}
+View Lesson
+
+
+; }).join('')} </div> ).join('');
+document.querySelectorAll('.badge-strip[data-track]').forEach(strip => {
+const trackKey = strip.dataset.track;
+const imgs = TRACK_BADGES[trackKey] || [];
+const earnedCount = savedProgress[trackKey] || 0;
+strip.innerHTML = '';
+imgs.forEach((src, idx) => {
+const slot = document.createElement('div');
+slot.className = 'badge-slot' + (idx < earnedCount ? ' unlocked' : '');
+const img = document.createElement('img');
+img.src = src;
+img.alt = 'Star ' + (idx + 1);
+img.onerror = () => { slot.classList.add('placeholder'); slot.textContent = (idx + 1) + '★'; };
+slot.appendChild(img);
+strip.appendChild(slot);
 });
-
+});
+document.querySelectorAll('.map-node[data-map-track]').forEach(node => {
+const trackKey = node.dataset.mapTrack;
+const pillBtn = node.querySelector('.node-pill-btn');
+const isUnlocked = trackKey === 'web' || (savedProgress[trackKey] || 0) > 0;
+node.classList.toggle('is-locked', !isUnlocked);
+if (pillBtn) pillBtn.textContent = isUnlocked ? 'View Lesson' : 'Locked';
+});
+}
+buildCatalog();
+const filterBtns = document.querySelectorAll('.filter-btn');
+filterBtns.forEach(btn => {
+btn.addEventListener('click', () => {
+filterBtns.forEach(b => b.classList.remove('active'));
+btn.classList.add('active');
+const filter = btn.dataset.filter;
+document.querySelectorAll('.track-card').forEach(card => {
+card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'flex' : 'none';
+});
+document.querySelectorAll('.stage-divider').forEach(div => {
+div.style.display = filter === 'all' ? 'flex' : 'none';
+});
+});
+});
 const interestPills = document.querySelectorAll('.interest-pill');
 const finderResult = document.getElementById('finderResult');
 const finderResultTitle = document.getElementById('finderResultTitle');
 const finderResultText = document.getElementById('finderResultText');
-
 interestPills.forEach(pill => {
-  pill.addEventListener('click', () => {
-    interestPills.forEach(p => p.classList.remove('active'));
-    pill.classList.add('active');
-    const allBtn = document.querySelector('.filter-btn[data-filter="all"]');
-    if (allBtn) allBtn.click();
-    trackCards.forEach(c => c.classList.remove('recommended-glow'));
-    const targetCard = document.getElementById(pill.dataset.recommend);
-    if (targetCard) {
-      targetCard.classList.add('recommended-glow');
-      finderResultTitle.textContent = 'Best Match: ' + targetCard.querySelector('h3').textContent;
-      finderResultText.textContent = 'We highlighted your matched single-topic track below!';
-      finderResult.classList.add('show');
-      targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-  });
+pill.addEventListener('click', () => {
+interestPills.forEach(p => p.classList.remove('active'));
+pill.classList.add('active');
+const allBtn = document.querySelector('.filter-btn[data-filter="all"]');
+if (allBtn) allBtn.click();
+document.querySelectorAll('.track-card').forEach(c => c.classList.remove('recommended-glow'));
+const targetCard = document.getElementById(pill.dataset.recommend);
+if (targetCard) {
+targetCard.classList.add('recommended-glow');
+finderResultTitle.textContent = 'Best Match: ' + targetCard.querySelector('h3').textContent;
+finderResultText.textContent = 'We highlighted your matched single-topic track below!';
+finderResult.classList.add('show');
+targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
 });
-
+});
 const syllabusModal = document.getElementById('syllabusModal');
 const modalBadge = document.getElementById('modalBadge');
 const modalTitle = document.getElementById('modalTitle');
@@ -175,40 +157,34 @@ const modalDesc = document.getElementById('modalDesc');
 const modalUnits = document.getElementById('modalUnits');
 const modalBadgeRow = document.getElementById('modalBadgeRow');
 const modalActionBtn = document.getElementById('modalActionBtn');
-
-document.querySelectorAll('[data-syllabus]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const key = btn.dataset.syllabus;
-    const data = SYLLABUS_DATA[key];
-    if (!data) return;
-    modalBadge.textContent = data.badge;
-    modalTitle.textContent = data.title;
-    modalDesc.textContent = data.desc;
-
-    modalBadgeRow.innerHTML = '';
-    (TRACK_BADGES[key] || []).forEach((src, idx) => {
-      const slot = document.createElement('div');
-      slot.className = 'badge-slot unlocked';
-      const img = document.createElement('img');
-      img.src = src;
-      img.alt = 'Star ' + (idx + 1);
-      img.onerror = () => {
-        slot.classList.add('placeholder');
-        slot.textContent = (idx + 1) + '★';
-      };
-      slot.appendChild(img);
-      modalBadgeRow.appendChild(slot);
-    });
-
-    modalUnits.innerHTML = '';
-    data.units.forEach(u => {
+document.addEventListener('click', e => {
+const btn = e.target.closest('[data-syllabus]');
+if (!btn) return;
+const key = btn.dataset.syllabus;
+const data = SYLLABUS_DATA[key];
+if (!data) return;
+modalBadge.textContent = data.badge;
+modalTitle.textContent = data.title;
+modalDesc.textContent = data.desc;
+modalBadgeRow.innerHTML = '';
+(TRACK_BADGES[key] || []).forEach((src, idx) => {
+const slot = document.createElement('div');
+slot.className = 'badge-slot unlocked';
+const img = document.createElement('img');
+img.src = src;
+img.alt = 'Star ' + (idx + 1);
+img.onerror = () => { slot.classList.add('placeholder'); slot.textContent = (idx + 1) + '★'; };
+slot.appendChild(img);
+modalBadgeRow.appendChild(slot);
+});
+modalUnits.innerHTML = '';
+data.units.forEach(u => {
 const li = document.createElement('li');
 li.textContent = u;
 modalUnits.appendChild(li);
 });
 modalActionBtn.textContent = data.live ? 'Start Quest Now ▶' : 'Start Track 1: Web Dev First ▶';
 syllabusModal.classList.add('show');
-});
 });
 ['closeModalBtn', 'closeModalBtn2'].forEach(id => {
 const el = document.getElementById(id);
