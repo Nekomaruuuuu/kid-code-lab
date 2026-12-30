@@ -84,10 +84,11 @@ const SYLLABUS_DATA = {
   }
 };
 
-function renderCardBadges() {
+function syncProgressAndMap() {
   let savedProgress = {};
   try { savedProgress = JSON.parse(localStorage.getItem('techbunny_badges') || '{}'); } catch (e) {}
 
+  // Sync 5-star badge strips on cards
   document.querySelectorAll('.badge-strip[data-track]').forEach(strip => {
     const trackKey = strip.dataset.track;
     const imgs = TRACK_BADGES[trackKey] || [];
@@ -108,8 +109,23 @@ function renderCardBadges() {
       strip.appendChild(slot);
     });
   });
+
+  // Sync Quest Map nodes (Web is always unlocked; others unlock when earnedCount > 0)
+  document.querySelectorAll('.map-node[data-map-track]').forEach(node => {
+    const trackKey = node.dataset.mapTrack;
+    const pillBtn = node.querySelector('.node-pill-btn');
+    const isUnlocked = trackKey === 'web' || (savedProgress[trackKey] || 0) > 0;
+
+    if (isUnlocked) {
+      node.classList.remove('is-locked');
+      if (pillBtn) pillBtn.textContent = 'View Lesson';
+    } else {
+      node.classList.add('is-locked');
+      if (pillBtn) pillBtn.textContent = 'Locked';
+    }
+  });
 }
-renderCardBadges();
+syncProgressAndMap();
 
 const filterBtns = document.querySelectorAll('.filter-btn');
 const trackCards = document.querySelectorAll('.track-card');
@@ -186,19 +202,18 @@ document.querySelectorAll('[data-syllabus]').forEach(btn => {
 
     modalUnits.innerHTML = '';
     data.units.forEach(u => {
-      const li = document.createElement('li');
-      li.textContent = u;
-      modalUnits.appendChild(li);
-    });
-    modalActionBtn.textContent = data.live ? 'Start Quest Now ▶' : 'Start Track 1: Web Dev First ▶';
-    syllabusModal.classList.add('show');
-  });
+const li = document.createElement('li');
+li.textContent = u;
+modalUnits.appendChild(li);
 });
-
+modalActionBtn.textContent = data.live ? 'Start Quest Now ▶' : 'Start Track 1: Web Dev First ▶';
+syllabusModal.classList.add('show');
+});
+});
 ['closeModalBtn', 'closeModalBtn2'].forEach(id => {
-  const el = document.getElementById(id);
-  if (el) el.addEventListener('click', () => syllabusModal.classList.remove('show'));
+const el = document.getElementById(id);
+if (el) el.addEventListener('click', () => syllabusModal.classList.remove('show'));
 });
 syllabusModal.addEventListener('click', e => {
-  if (e.target === syllabusModal) syllabusModal.classList.remove('show');
+if (e.target === syllabusModal) syllabusModal.classList.remove('show');
 });
