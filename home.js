@@ -125,6 +125,43 @@ function buildCatalog() {
     if (btn) btn.textContent = ok ? 'View Lesson' : 'Locked';
   });
 }
+const BUNNY_FOOTSTEPS = [
+  { x: 9.5,  y: 44, rot: 145, track: 'web',       step: 1, label: 'HTML Skeleton' },
+  { x: 12.5, y: 60, rot: 135, track: 'web',       step: 2, label: 'Keychain Cards' },
+  { x: 21.5, y: 61, rot: 45,  track: 'web',       step: 3, label: 'Fonts & Motion' },
+  { x: 24.5, y: 48, rot: 35,  track: 'web',       step: 4, label: '.ZIP Export' },
+  { x: 32.5, y: 54, rot: 135, track: 'portfolio', step: 1, label: 'Creator Bio' },
+  { x: 35.5, y: 68, rot: 145, track: 'portfolio', step: 2, label: 'GitHub Live' },
+  { x: 43,   y: 58, rot: 25,  track: 'js',        step: 1, label: 'Click Counter' },
+  { x: 46,   y: 38, rot: 20,  track: 'js',        step: 2, label: 'Mini-Game' },
+  { x: 53.5, y: 40, rot: 140, track: 'roblox',    step: 1, label: 'Obby World' },
+  { x: 56.5, y: 58, rot: 145, track: 'python',    step: 1, label: 'Bunny Pet' },
+  { x: 64.5, y: 54, rot: 30,  track: 'sql',       step: 1, label: 'Leaderboard' },
+  { x: 67.5, y: 38, rot: 25,  track: 'cyber',     step: 1, label: 'Cipher Key' },
+  { x: 74.5, y: 44, rot: 140, track: 'arduino',   step: 1, label: 'LED Radar' },
+  { x: 77.5, y: 62, rot: 145, track: 'arduino',   step: 2, label: 'Smart Gate' },
+  { x: 85,   y: 56, rot: 25,  track: 'unity',     step: 1, label: '3D Hero' },
+  { x: 88,   y: 38, rot: 20,  track: 'unity',     step: 2, label: 'Enemy AI' },
+  { x: 91.5, y: 48, rot: 180, track: 'ai',        step: 1, label: 'AI Helper' }
+];
+
+function renderBunnyFootsteps() {
+  const layer = document.getElementById('footstepsLayer');
+  if (!layer) return;
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem('techbunny_badges') || '{}'); } catch (e) {}
+
+  const pawSvg = '<svg class="paw-icon" viewBox="0 0 32 32" fill="currentColor"><ellipse cx="16" cy="21" rx="6.5" ry="5.5"/><ellipse cx="11.5" cy="10" rx="2.6" ry="4.5" transform="rotate(-12 11.5 10)"/><ellipse cx="20.5" cy="10" rx="2.6" ry="4.5" transform="rotate(12 20.5 10)"/></svg>';
+
+  layer.innerHTML = BUNNY_FOOTSTEPS.map(f => {
+    const lit = (saved[f.track] || 0) >= f.step;
+    return '<div class="paw-step' + (lit ? ' is-lit' : '') + '" style="left:' + f.x + '%; top:' + f.y + '%;">' +
+      '<div style="transform:rotate(' + f.rot + 'deg)">' + pawSvg + '</div>' +
+      '<span class="paw-pill">' + f.label + '</span>' +
+    '</div>';
+  }).join('');
+}
+renderBunnyFootsteps();
 
 buildCatalog();
 
