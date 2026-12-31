@@ -106,3 +106,141 @@ html += '' +
 layer.innerHTML = html;
 }
 renderBunnyFootsteps();
+function buildCatalog() {
+  const container = document.getElementById('catalogContainer');
+  if (!container) return;
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem('techbunny_badges') || '{}'); } catch (e) {}
+
+  container.innerHTML = '';
+  STAGES_AND_TRACKS.forEach(stage => {
+    const div = document.createElement('div');
+    div.className = 'stage-divider';
+    div.innerHTML = '<span class="stage-pill"><img src="' + stage.stageIcon + '" alt="" class="stage-icon"> ' + stage.stageTitle + '</span>';
+    container.appendChild(div);
+
+    const grid = document.createElement('div');
+    grid.className = 'tracks-grid';
+
+    stage.tracks.forEach(t => {
+      const unlocked = t.live || (saved[t.key] || 0) > 0;
+      const card = document.createElement('article');
+      card.className = 'track-card' + (unlocked ? ' is-live' : '');
+      card.id = 'track-' + t.key;
+      card.dataset.category = t.cat;
+
+      const pills = t.pills.map(p => '<span class="info-pill">' + p + '</span>').join('');
+      const actionBtn = unlocked
+        ? '<a href="editor.html" class="card-btn primary">Start &#9654;</a>'
+        : '<button type="button" class="card-btn primary" data-syllabus="' + t.key + '">Locked</button>';
+
+      card.innerHTML =
+        '<div class="card-top-crest"><img src="' + t.logo + '" onerror="this.src=\'' + t.fallback + '\'" alt="' + t.title + '"></div>' +
+        '<div class="card-body">' +
+          '<div class="card-status-row"><span class="track-badge ' + (unlocked ? 'live' : 'soon') + '">' + (unlocked ? 'LIVE' : 'LOCKED') + '</span><span class="level-tag">Track ' + t.num + ' &bull; ' + t.steps + ' Steps</span></div>' +
+          '<h3>' + t.title + '</h3>' +
+          '<p>' + t.desc + '</p>' +
+          '<div class="badge-strip" data-track="' + t.key + '"></div>' +
+        '</div>' +
+        '<div class="card-info-band">' +
+          '<div class="info-col"><span class="info-label">Type of Coding</span><div class="info-pills">' + pills + '</div></div>' +
+          '<div class="info-col"><span class="info-label">Badge</span><div class="info-pills"><span class="info-pill">' + t.badgeLabel + '</span></div></div>' +
+          '<div class="info-col"><span class="info-label">Time</span><div class="info-pills"><span class="info-pill">' + t.time + '</span></div></div>' +
+        '</div>' +
+        '<div class="card-bottom-actions">' + actionBtn + '<button type="button" class="card-btn secondary" data-syllabus="' + t.key + '">View Lesson</button></div>';
+
+      grid.appendChild(card);
+    });
+    container.appendChild(grid);
+  });
+
+  document.querySelectorAll('.badge-strip[data-track]').forEach(strip => {
+    const k = strip.dataset.track;
+    const earned = saved[k] || 0;
+    (TRACK_BADGES[k] || []).forEach((src, i) => {
+      const slot = document.createElement('div');
+      slot.className = 'badge-slot' + (i < earned ? ' unlocked' : '');
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = 'Star ' + (i + 1);
+      img.onerror = () => { slot.classList.add('placeholder'); slot.textContent = (i + 1) + '★'; };
+      slot.appendChild(img);
+      strip.appendChild(slot);
+    });
+  });
+
+  document.querySelectorAll('.map-node[data-map-track]').forEach(node => {
+    const k = node.dataset.mapTrack;
+    const btn = node.querySelector('.node-pill-btn');
+    const ok = k === 'web' || (saved[k] || 0) > 0;
+    node.classList.toggle('is-locked', !ok);
+    if (btn) btn.textContent = ok ? 'View Lesson' : 'Locked';
+  });
+}
+
+buildCatalog();
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    document.querySelectorAll('.track-card').forEach(c => { c.style.display = (f === 'all' || c.dataset.category === f) ? 'flex' : 'none'; });
+    document.querySelectorAll('.stage-divider').forEach(d => { d.style.display = f === 'all' ? 'flex' : 'none'; });
+  });
+});
+
+document.querySelectorAll('.interest-pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    document.querySelectorAll('.interest-pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    const allBtn = document.querySelector('.filter-btn[data-filter="all"]');
+    if (allBtn) allBtn.click();
+    document.querySelectorAll('.track-card').forEach(c => c.classList.remove('recommended-glow'));
+    const target = document.getElementById(pill.dataset.recommend);
+    if (target) {
+      target.classList.add('recommended-glow');
+      document.getElementById('finderResultTitle').textContent = 'Best Match: ' + target.querySelector('h3').textContent;
+      document.getElementById('finderResultText').textContent = 'We highlighted your matched single-topic track below!';
+      document.getElementById('finderResult').classList.add('show');
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+});
+
+const modal = document.getElementById('syllabusModal');
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-syllabus]');
+  if (!btn) return;
+  const k = btn.dataset.syllabus;
+  const d = SYLLABUS_DATA[k];
+  if (!d) return;
+  document.getElementById('modalBadge').textContent = d.badge;
+  document.getElementById('modalTitle').textContent = d.title;
+  document.getElementById('modalDesc').textContent = d.desc;
+  const row = document.getElementById('modalBadgeRow');
+  row.innerHTML = '';
+  (TRACK_BADGES[k] || []).forEach((src, i) => {
+    const slot = document.createElement('div');
+    slot.className = 'badge-slot unlocked';
+    const img = document.createElement('img');
+    img.src = src;
+    img.onerror = () => { slot.classList.add('placeholder'); slot.textContent = (i + 1) + '★'; };
+    slot.appendChild(img);
+    row.appendChild(slot);
+  });
+  const list = document.getElementById('modalUnits');
+  list.innerHTML = '';
+  d.units.forEach(u => { const li = document.createElement('li'); li.textContent = u; list.appendChild(li); });
+  document.getElementById('modalActionBtn').textContent = d.live ? 'Start Quest Now ▶' : 'Start Track 1: Web Dev First ▶';
+  modal.classList.add('show');
+});
+
+['closeModalBtn', 'closeModalBtn2'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('click', () => modal.classList.remove('show'));
+});
+
+modal.addEventListener('click', e => {
+  if (e.target === modal) modal.classList.remove('show');
+});
