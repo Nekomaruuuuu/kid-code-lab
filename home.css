@@ -61,8 +61,8 @@ body { font-family: 'Segoe UI', system-ui, sans-serif; background-color: var(--b
   pointer-events: none;
 }
 .paw-icon {
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   color: #8F7A72;
   transition: color 0.3s ease, transform 0.3s ease;
 }
