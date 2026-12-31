@@ -36,6 +36,7 @@ body { font-family: 'Segoe UI', system-ui, sans-serif; background-color: var(--b
 .badge-resume-pill { text-decoration: none; background: var(--accent-pillows); color: #FFF; font-weight: 700; font-size: 0.76rem; padding: 0.25rem 0.75rem; border-radius: 999px; transition: background 0.2s ease; }
 .badge-resume-pill:hover { background: var(--accent-pink-dark); }
 
+/* ORGANIC 10-NODE QUEST MAP WITH GLOWING BUNNY FOOTSTEPS */
 .quest-map-section { max-width: 1440px; width: 92%; margin: 2rem auto 2.25rem; padding: 0; }
 .quest-map-card { background: var(--bg-card); border: 2px dashed var(--accent-pillows); border-radius: 28px; padding: 2rem 1.5rem 1.75rem; box-shadow: 0 16px 36px rgba(43, 24, 16, 0.08); text-align: center; }
 .map-header-bar { margin-bottom: 0.75rem; }
@@ -43,23 +44,69 @@ body { font-family: 'Segoe UI', system-ui, sans-serif; background-color: var(--b
 .map-header-bar h1 { font-size: clamp(1.55rem, 3vw, 2.25rem); line-height: 1.2; color: var(--text-headings); margin-bottom: 0.3rem; }
 .map-header-bar p { font-size: 0.94rem; color: #7D5E55; }
 
-.quest-map-board { position: relative; width: 100%; max-width: 1280px; height: 500px; margin: 0.5rem auto 0; }
-.map-paths-desktop { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.quest-map-board { position: relative; width: 100%; max-width: 1280px; height: 540px; margin: 0.5rem auto 0; }
 .map-paths-mobile { display: none; }
+
+/* BUNNY FOOTSTEP PAWPRINT + PILL LABEL */
+.paw-step {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  z-index: 2;
+  opacity: 0.38;
+  transition: opacity 0.3s ease, transform 0.3s ease, filter 0.3s ease;
+  pointer-events: none;
+}
+.paw-icon {
+  width: 24px;
+  height: 24px;
+  color: #8F7A72;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+.paw-pill {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px dashed #CBB7B0;
+  color: #7D665E;
+  font-size: 0.63rem;
+  font-weight: 800;
+  padding: 0.1rem 0.48rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* LIT / GLOWING STATE WHEN PROJECT STEP IS COMPLETED */
+.paw-step.is-lit {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.08);
+  filter: drop-shadow(0 0 8px rgba(255, 130, 200, 0.85));
+}
+.paw-step.is-lit .paw-icon {
+  color: var(--text-headings);
+}
+.paw-step.is-lit .paw-pill {
+  background: var(--text-headings);
+  border: 1px solid var(--accent-pink-glow);
+  color: #FFF;
+  box-shadow: 0 2px 10px rgba(255, 130, 200, 0.55);
+}
 
 .map-node { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; z-index: 3; transition: transform 0.25s ease; }
 .map-node:hover { transform: translate(-50%, -54%) scale(1.06); z-index: 6; }
 
-.node-web       { left: 8%;  top: 24%; }
-.node-portfolio { left: 17%; top: 76%; }
-.node-js        { left: 28%; top: 24%; }
-.node-roblox    { left: 38%; top: 76%; }
-.node-python    { left: 49%; top: 24%; }
-.node-sql       { left: 59%; top: 76%; }
+/* Original Organic Winding Coordinates (10 Tracks) */
+.node-web       { left: 7%;  top: 24%; }
+.node-portfolio { left: 17%; top: 77%; }
+.node-js        { left: 28%; top: 38%; }
+.node-roblox    { left: 39%; top: 80%; }
+.node-python    { left: 49%; top: 20%; }
+.node-sql       { left: 60%; top: 73%; }
 .node-cyber     { left: 70%; top: 24%; }
-.node-arduino   { left: 80%; top: 76%; }
-.node-unity     { left: 91%; top: 24%; }
-.node-ai        { left: 91%; top: 76%; }
+.node-arduino   { left: 80%; top: 78%; }
+.node-unity     { left: 91%; top: 22%; }
+.node-ai        { left: 92%; top: 74%; }
 
 .node-emblem-wrap { position: relative; width: 112px; height: 112px; border-radius: 50%; background: var(--bg-card); display: flex; align-items: center; justify-content: center; z-index: 2; }
 .node-emblem { width: 104px; height: 104px; object-fit: contain; filter: drop-shadow(0 6px 12px rgba(43, 24, 16, 0.16)); transition: opacity 0.25s ease, filter 0.25s ease; }
@@ -98,12 +145,10 @@ body { font-family: 'Segoe UI', system-ui, sans-serif; background-color: var(--b
 .sub-tag { display: inline-block; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; color: var(--text-subtitles); margin-bottom: 0.35rem; }
 .section-head h2 { font-size: clamp(1.65rem, 3vw, 2.25rem); color: var(--text-headings); margin-bottom: 0.45rem; }
 .section-head p { max-width: 640px; margin: 0 auto; opacity: 0.85; }
-
 .filter-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.65rem; margin-bottom: 2.25rem; }
 .filter-btn { background: var(--bg-card); border: 1.5px solid var(--border-dashed); color: var(--text-headings); padding: 0.5rem 1.15rem; border-radius: 999px; font-weight: 700; font-size: 0.86rem; cursor: pointer; transition: all 0.2s ease; }
 .filter-btn:hover { border-color: var(--accent-pillows); }
 .filter-btn.active { background: var(--accent-pillows); border-color: var(--accent-pillows); color: #FFF; }
-
 .stage-divider { display: flex; align-items: center; justify-content: center; margin: 3rem 0 2rem; position: relative; }
 .stage-divider::before { content: ''; position: absolute; left: 0; right: 0; height: 1px; border-top: 2px dashed var(--border-dashed); z-index: 0; }
 .stage-pill { position: relative; z-index: 1; background: var(--bg-main); border: 1.5px solid var(--accent-pillows); color: var(--text-headings); font-weight: 800; font-size: 0.88rem; padding: 0.4rem 1.2rem; border-radius: 999px; display: inline-flex; align-items: center; gap: 0.5rem; }
@@ -191,7 +236,7 @@ body { font-family: 'Segoe UI', system-ui, sans-serif; background-color: var(--b
   .badge-status-text { font-size: 0.78rem; }
   .quest-map-card { padding: 1.5rem 0.65rem; border-radius: 22px; }
   .quest-map-board { height: 1180px; max-width: 360px; margin: 0.75rem auto 0; }
-  .map-paths-desktop { display: none; }
+  .paw-step { display: none; }
   .map-paths-mobile { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
   .node-web       { left: 25%; top: 6%; }
   .node-portfolio { left: 75%; top: 15.5%; }
