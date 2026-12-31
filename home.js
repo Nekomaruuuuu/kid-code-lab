@@ -54,178 +54,55 @@ const SYLLABUS_DATA = {
   unity: { badge: 'LOCKED • 26 STEPS', title: 'Unity 3D Game Studio (C# Pro)', desc: 'Build a complete 3D platformer game in C#:', live: false, units: ['Unit 1 (1★): 3D Scene & C# Player Movement', 'Unit 2 (2★–3★): Jumping, Coins & Score UI', 'Unit 3 (4★): Enemy AI Patrols & Health Bar', 'Unit 4 (5★): Win Screen & Game Export'] },
   ai: { badge: 'LOCKED • 20 STEPS', title: 'AI Builder Lab: Smart Study Helper', desc: 'Train pattern classifiers and build safe AI tools:', live: false, units: ['Unit 1 (1★–2★): Training Data & Pattern Recognition', 'Unit 2 (3★–4★): Building a Study Helper Classifier', 'Unit 3 (5★): Prompt Rules & Fact-Check Guardrails'] }
 };
-function buildCatalog() {
-  const container = document.getElementById('catalogContainer');
-  if (!container) return;
-  let saved = {};
-  try { saved = JSON.parse(localStorage.getItem('techbunny_badges') || '{}'); } catch (e) {}
 
-  container.innerHTML = '';
-  STAGES_AND_TRACKS.forEach(stage => {
-    const div = document.createElement('div');
-    div.className = 'stage-divider';
-    div.innerHTML = '<span class="stage-pill"><img src="' + stage.stageIcon + '" alt="" class="stage-icon"> ' + stage.stageTitle + '</span>';
-    container.appendChild(div);
-
-    const grid = document.createElement('div');
-    grid.className = 'tracks-grid';
-
-    stage.tracks.forEach(t => {
-      const unlocked = t.live || (saved[t.key] || 0) > 0;
-      const card = document.createElement('article');
-      card.className = 'track-card' + (unlocked ? ' is-live' : '');
-      card.id = 'track-' + t.key;
-      card.dataset.category = t.cat;
-
-      const pills = t.pills.map(p => '<span class="info-pill">' + p + '</span>').join('');
-      const actionBtn = unlocked
-        ? '<a href="editor.html" class="card-btn primary">Start &#9654;</a>'
-        : '<button type="button" class="card-btn primary" data-syllabus="' + t.key + '">Locked</button>';
-
-      card.innerHTML =
-        '<div class="card-top-crest"><img src="' + t.logo + '" onerror="this.src=\'' + t.fallback + '\'" alt="' + t.title + '"></div>' +
-        '<div class="card-body">' +
-          '<div class="card-status-row"><span class="track-badge ' + (unlocked ? 'live' : 'soon') + '">' + (unlocked ? 'LIVE' : 'LOCKED') + '</span><span class="level-tag">Track ' + t.num + ' &bull; ' + t.steps + ' Steps</span></div>' +
-          '<h3>' + t.title + '</h3>' +
-          '<p>' + t.desc + '</p>' +
-          '<div class="badge-strip" data-track="' + t.key + '"></div>' +
-        '</div>' +
-        '<div class="card-info-band">' +
-          '<div class="info-col"><span class="info-label">Type of Coding</span><div class="info-pills">' + pills + '</div></div>' +
-          '<div class="info-col"><span class="info-label">Badge</span><div class="info-pills"><span class="info-pill">' + t.badgeLabel + '</span></div></div>' +
-          '<div class="info-col"><span class="info-label">Time</span><div class="info-pills"><span class="info-pill">' + t.time + '</span></div></div>' +
-        '</div>' +
-        '<div class="card-bottom-actions">' + actionBtn + '<button type="button" class="card-btn secondary" data-syllabus="' + t.key + '">View Lesson</button></div>';
-
-      grid.appendChild(card);
-    });
-    container.appendChild(grid);
-  });
-
-  document.querySelectorAll('.badge-strip[data-track]').forEach(strip => {
-    const k = strip.dataset.track;
-    const earned = saved[k] || 0;
-    (TRACK_BADGES[k] || []).forEach((src, i) => {
-      const slot = document.createElement('div');
-      slot.className = 'badge-slot' + (i < earned ? ' unlocked' : '');
-      const img = document.createElement('img');
-      img.src = src;
-      img.alt = 'Star ' + (i + 1);
-      img.onerror = () => { slot.classList.add('placeholder'); slot.textContent = (i + 1) + '★'; };
-      slot.appendChild(img);
-      strip.appendChild(slot);
-    });
-  });
-
-  document.querySelectorAll('.map-node[data-map-track]').forEach(node => {
-    const k = node.dataset.mapTrack;
-    const btn = node.querySelector('.node-pill-btn');
-    const ok = k === 'web' || (saved[k] || 0) > 0;
-    node.classList.toggle('is-locked', !ok);
-    if (btn) btn.textContent = ok ? 'View Lesson' : 'Locked';
-  });
-}
-const BUNNY_FOOTSTEPS = [
-  { x: 9.5,  y: 44, rot: 145, track: 'web',       step: 1, label: 'HTML Skeleton' },
-  { x: 12.5, y: 60, rot: 135, track: 'web',       step: 2, label: 'Keychain Cards' },
-  { x: 21.5, y: 61, rot: 45,  track: 'web',       step: 3, label: 'Fonts & Motion' },
-  { x: 24.5, y: 48, rot: 35,  track: 'web',       step: 4, label: '.ZIP Export' },
-  { x: 32.5, y: 54, rot: 135, track: 'portfolio', step: 1, label: 'Creator Bio' },
-  { x: 35.5, y: 68, rot: 145, track: 'portfolio', step: 2, label: 'GitHub Live' },
-  { x: 43,   y: 58, rot: 25,  track: 'js',        step: 1, label: 'Click Counter' },
-  { x: 46,   y: 38, rot: 20,  track: 'js',        step: 2, label: 'Mini-Game' },
-  { x: 53.5, y: 40, rot: 140, track: 'roblox',    step: 1, label: 'Obby World' },
-  { x: 56.5, y: 58, rot: 145, track: 'python',    step: 1, label: 'Bunny Pet' },
-  { x: 64.5, y: 54, rot: 30,  track: 'sql',       step: 1, label: 'Leaderboard' },
-  { x: 67.5, y: 38, rot: 25,  track: 'cyber',     step: 1, label: 'Cipher Key' },
-  { x: 74.5, y: 44, rot: 140, track: 'arduino',   step: 1, label: 'LED Radar' },
-  { x: 77.5, y: 62, rot: 145, track: 'arduino',   step: 2, label: 'Smart Gate' },
-  { x: 85,   y: 56, rot: 25,  track: 'unity',     step: 1, label: '3D Hero' },
-  { x: 88,   y: 38, rot: 20,  track: 'unity',     step: 2, label: 'Enemy AI' },
-  { x: 91.5, y: 48, rot: 180, track: 'ai',        step: 1, label: 'AI Helper' }
+/* DENSE ALTERNATING LEFT-RIGHT PAWPRINT WALKING PATHS */
+const PAW_SEGMENTS = [
+  { x1: 7.5, y1: 39, x2: 16, y2: 64, track: 'web', count: 5, labels: { 1: 'HTML Skeleton', 4: 'Keychain Cards' } },
+  { x1: 19, y1: 66, x2: 27, y2: 50, track: 'web', count: 4, labels: { 1: 'Fonts & Motion', 3: '.ZIP Export' } },
+  { x1: 30, y1: 49, x2: 38, y2: 67, track: 'portfolio', count: 4, labels: { 1: 'Creator Bio', 3: 'GitHub Live' } },
+  { x1: 40.5, y1: 66, x2: 48, y2: 33, track: 'js', count: 5, labels: { 1: 'Click Counter', 4: 'Mini-Game' } },
+  { x1: 50.5, y1: 33, x2: 59, y2: 60, track: 'roblox', count: 5, labels: { 2: 'Obby World' } },
+  { x1: 61.5, y1: 60, x2: 69, y2: 37, track: 'python', count: 4, labels: { 2: 'Bunny Pet' } },
+  { x1: 71.5, y1: 37, x2: 79, y2: 65, track: 'sql', count: 5, labels: { 2: 'Leaderboard' } },
+  { x1: 81.5, y1: 65, x2: 90, y2: 35, track: 'arduino', count: 5, labels: { 1: 'LED Radar', 4: 'Smart Gate' } },
+  { x1: 91.2, y1: 36, x2: 91.8, y2: 60, track: 'unity', count: 4, labels: { 1: '3D Hero', 3: 'AI Helper' } }
 ];
-
 function renderBunnyFootsteps() {
-  const layer = document.getElementById('footstepsLayer');
-  if (!layer) return;
-  let saved = {};
-  try { saved = JSON.parse(localStorage.getItem('techbunny_badges') || '{}'); } catch (e) {}
-
-  const pawSvg = '<svg class="paw-icon" viewBox="0 0 32 32" fill="currentColor"><ellipse cx="16" cy="21" rx="6.5" ry="5.5"/><ellipse cx="11.5" cy="10" rx="2.6" ry="4.5" transform="rotate(-12 11.5 10)"/><ellipse cx="20.5" cy="10" rx="2.6" ry="4.5" transform="rotate(12 20.5 10)"/></svg>';
-
-  layer.innerHTML = BUNNY_FOOTSTEPS.map(f => {
-    const lit = (saved[f.track] || 0) >= f.step;
-    return '<div class="paw-step' + (lit ? ' is-lit' : '') + '" style="left:' + f.x + '%; top:' + f.y + '%;">' +
-      '<div style="transform:rotate(' + f.rot + 'deg)">' + pawSvg + '</div>' +
-      '<span class="paw-pill">' + f.label + '</span>' +
-    '</div>';
-  }).join('');
+const layer = document.getElementById('footstepsLayer');
+if (!layer) return;
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem('techbunny_badges') || '{}'); } catch (e) {}
+/* 4-Toe + Pad Pawprint SVG matching image_JRizg8.png */
+const pawSvg = '' +
+'' +
+'' +
+'' +
+'' +
+'' +
+'';
+let html = '';
+PAW_SEGMENTS.forEach(seg => {
+const dx = seg.x2 - seg.x1;
+const dy = seg.y2 - seg.y1;
+const len = Math.hypot(dx, dy) || 1;
+const nx = -dy / len;
+const ny = dx / len;
+const angle = Math.atan2(dy, dx) * (180 / Math.PI) + 90;
+const earned = saved[seg.track] || 0;
+for (let i = 0; i < seg.count; i++) {
+const t = seg.count === 1 ? 0.5 : i / (seg.count - 1);
+const side = (i % 2 === 0 ? 1 : -1) * 1.15;
+const px = (seg.x1 + dx * t + nx * side).toFixed(2);
+const py = (seg.y1 + dy * t + ny * side * 1.7).toFixed(2);
+const rot = (angle + (i % 2 === 0 ? 8 : -8)).toFixed(0);
+const reqStars = Math.ceil(((i + 1) / seg.count) * 4);
+const lit = earned >= reqStars;
+const lbl = seg.labels && seg.labels[i] ? '' + seg.labels[i] + '' : '';
+html += '' +
+'' + pawSvg + '' + lbl +
+'';
+}
+});
+layer.innerHTML = html;
 }
 renderBunnyFootsteps();
-
-buildCatalog();
-
-document.querySelectorAll('.filter-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const f = btn.dataset.filter;
-    document.querySelectorAll('.track-card').forEach(c => { c.style.display = (f === 'all' || c.dataset.category === f) ? 'flex' : 'none'; });
-    document.querySelectorAll('.stage-divider').forEach(d => { d.style.display = f === 'all' ? 'flex' : 'none'; });
-  });
-});
-
-document.querySelectorAll('.interest-pill').forEach(pill => {
-  pill.addEventListener('click', () => {
-    document.querySelectorAll('.interest-pill').forEach(p => p.classList.remove('active'));
-    pill.classList.add('active');
-    const allBtn = document.querySelector('.filter-btn[data-filter="all"]');
-    if (allBtn) allBtn.click();
-    document.querySelectorAll('.track-card').forEach(c => c.classList.remove('recommended-glow'));
-    const target = document.getElementById(pill.dataset.recommend);
-    if (target) {
-      target.classList.add('recommended-glow');
-      document.getElementById('finderResultTitle').textContent = 'Best Match: ' + target.querySelector('h3').textContent;
-      document.getElementById('finderResultText').textContent = 'We highlighted your matched single-topic track below!';
-      document.getElementById('finderResult').classList.add('show');
-      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-  });
-});
-
-const modal = document.getElementById('syllabusModal');
-document.addEventListener('click', e => {
-  const btn = e.target.closest('[data-syllabus]');
-  if (!btn) return;
-  const k = btn.dataset.syllabus;
-  const d = SYLLABUS_DATA[k];
-  if (!d) return;
-  document.getElementById('modalBadge').textContent = d.badge;
-  document.getElementById('modalTitle').textContent = d.title;
-  document.getElementById('modalDesc').textContent = d.desc;
-  const row = document.getElementById('modalBadgeRow');
-  row.innerHTML = '';
-  (TRACK_BADGES[k] || []).forEach((src, i) => {
-    const slot = document.createElement('div');
-    slot.className = 'badge-slot unlocked';
-    const img = document.createElement('img');
-    img.src = src;
-    img.onerror = () => { slot.classList.add('placeholder'); slot.textContent = (i + 1) + '★'; };
-    slot.appendChild(img);
-    row.appendChild(slot);
-  });
-  const list = document.getElementById('modalUnits');
-  list.innerHTML = '';
-  d.units.forEach(u => { const li = document.createElement('li'); li.textContent = u; list.appendChild(li); });
-  document.getElementById('modalActionBtn').textContent = d.live ? 'Start Quest Now ▶' : 'Start Track 1: Web Dev First ▶';
-  modal.classList.add('show');
-});
-
-['closeModalBtn', 'closeModalBtn2'].forEach(id => {
-  const el = document.getElementById(id);
-  if (el) el.addEventListener('click', () => modal.classList.remove('show'));
-});
-
-modal.addEventListener('click', e => {
-  if (e.target === modal) modal.classList.remove('show');
-});
