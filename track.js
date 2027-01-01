@@ -58,22 +58,6 @@ function getCompletedProjects() {
   try { return JSON.parse(localStorage.getItem('techbunny_projects') || '{}'); } catch (e) { return {}; }
 }
 
-function toggleProjectDone(projId) {
-  const done = getCompletedProjects();
-  done[projId] = !done[projId];
-  localStorage.setItem('techbunny_projects', JSON.stringify(done));
-
-  const totalDone = Object.keys(done).filter(k => k.startsWith('w') && done[k]).length;
-  const stars = Math.min(5, Math.ceil(totalDone / 3));
-  let badges = {};
-  try { badges = JSON.parse(localStorage.getItem('techbunny_badges') || '{}'); } catch (e) {}
-  badges[trackKey] = stars;
-  localStorage.setItem('techbunny_badges', JSON.stringify(badges));
-
-  renderHeroBadges();
-  renderLevel(currentLevel);
-}
-
 function renderHeroBadges() {
   const row = document.getElementById('heroBadgesRow');
   let badges = {};
@@ -109,22 +93,61 @@ function renderLevel(lvl) {
 
     const card = document.createElement('article');
     card.className = 'project-card' + (isDone ? ' is-done' : '');
-    card.innerHTML =
-      '<div class="step-dot">' + (isDone ? '✓' : (idx + 1)) + '</div>' +
-      '<div>' +
-        '<div class="proj-meta-row">' +
-          '<span class="phase-badge ' + phaseClass + '">' + p.phase + '</span>' +
-          '<span class="star-reward-pill">' + p.star + ' Reward</span>' +
-        '</div>' +
-        '<h3>' + p.title + '</h3>' +
-        '<p>' + p.desc + '</p>' +
-        '<div class="proj-actions">' +
-          '<a href="editor.html?track=' + trackKey + '&level=' + lvl + '&project=' + (idx + 1) + '" class="btn-start-proj">Start Project &#9654;</a>' +
-          '<button type="button" class="btn-check-done" data-toggle="' + p.id + '">' + (isDone ? 'Completed ✓' : 'Mark Complete') + '</button>' +
-        '</div>' +
-      '</div>' +
-      '<img src="' + p.art + '" alt="" class="proj-art">';
 
+    const dot = document.createElement('div');
+    dot.className = 'step-dot';
+    dot.textContent = isDone ? '✓' : String(idx + 1);
+
+    const content = document.createElement('div');
+
+    const metaRow = document.createElement('div');
+    metaRow.className = 'proj-meta-row';
+
+    const phaseBadge = document.createElement('span');
+    phaseBadge.className = 'phase-badge ' + phaseClass;
+    phaseBadge.textContent = p.phase;
+
+    const starPill = document.createElement('span');
+    starPill.className = 'star-reward-pill';
+    starPill.textContent = p.star + ' Reward';
+
+    metaRow.appendChild(phaseBadge);
+    metaRow.appendChild(starPill);
+
+    const titleEl = document.createElement('h3');
+    titleEl.textContent = p.title;
+
+    const descEl = document.createElement('p');
+    descEl.innerHTML = p.desc;
+
+    const actions = document.createElement('div');
+    actions.className = 'proj-actions';
+
+    const startLink = document.createElement('a');
+    startLink.href = 'editor.html?track=' + trackKey + '&level=' + lvl + '&project=' + (idx + 1);
+    startLink.className = 'btn-start-proj';
+    startLink.innerHTML = isDone ? 'Review Code &#9654;' : 'Start Project &#9654;';
+
+    const statusPill = document.createElement('span');
+    statusPill.className = 'star-reward-pill';
+    statusPill.textContent = isDone ? 'Verified in Code Lab ✓' : 'Complete in Code Lab to Unlock';
+
+    actions.appendChild(startLink);
+    actions.appendChild(statusPill);
+
+    content.appendChild(metaRow);
+    content.appendChild(titleEl);
+    content.appendChild(descEl);
+    content.appendChild(actions);
+
+    const artImg = document.createElement('img');
+    artImg.src = p.art;
+    artImg.alt = '';
+    artImg.className = 'proj-art';
+
+    card.appendChild(dot);
+    card.appendChild(content);
+    card.appendChild(artImg);
     trail.appendChild(card);
   });
 
@@ -137,11 +160,6 @@ document.querySelectorAll('.level-tab').forEach(tab => {
     tab.classList.add('active');
     renderLevel(Number(tab.dataset.level));
   });
-});
-
-document.addEventListener('click', e => {
-  const btn = e.target.closest('[data-toggle]');
-  if (btn) toggleProjectDone(btn.dataset.toggle);
 });
 
 renderHeroBadges();
