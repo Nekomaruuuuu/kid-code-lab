@@ -11,11 +11,11 @@ const TRACK_CURRICULUM = {
       1: {
         heading: 'Level 1: Seedling Explorer (Basic HTML & CSS)',
         projects: [
-          { id: 'w1-1', phase: 'Explore', star: '1★', title: 'My First Bunny Bio Card', desc: 'Use <h1>, <p>, and <img> tags to introduce your favorite TechBunny Studio mascot.', art: 'logo/web-bunny-logo.png' },
-          { id: 'w1-2', phase: 'Explore', star: '1★', title: 'Boba & Snack Menu List', desc: 'Create bulleted lists (<ul>, <li>) and clickable links (<a>) for a cute café menu.', art: 'images/Tips.png' },
+          { id: 'w1-1', phase: 'Explore', star: '1★', title: 'My First Bunny Bio Card', desc: 'Use &lt;h1&gt;, &lt;p&gt;, and &lt;img&gt; tags to introduce your favorite TechBunny Studio mascot.', art: 'logo/web-bunny-logo.png' },
+          { id: 'w1-2', phase: 'Explore', star: '1★', title: 'Boba & Snack Menu List', desc: 'Create bulleted lists (&lt;ul&gt;, &lt;li&gt;) and clickable links (&lt;a&gt;) for a cute café menu.', art: 'images/Tips.png' },
           { id: 'w1-3', phase: 'Design', star: '1★', title: 'Pastel Sticker Profile Card', desc: 'Style your bio card with soft background colors, dashed borders, and rounded corners.', art: 'logo/web-bunny-logo.png' },
           { id: 'w1-4', phase: 'Design', star: '2★', title: 'Pocket Click Navigation Bar', desc: 'Arrange logo and menu links side-by-side using CSS Flexbox.', art: 'images/newlogo.png' },
-          { id: 'w1-5', phase: 'Invent', star: '2★', title: 'My Digital Bunny Postcard', desc: 'Combine headings, colors, stickers, and links to design your own custom postcard!', art: 'images/Popup%20Hint%20.png' }
+          { id: 'w1-5', phase: 'Invent', star: '2★', title: 'My Digital Bunny Postcard', desc: 'Combine headings, colors, stickers, and links to design your own custom postcard!', art: 'images/Tips.png' }
         ]
       },
       2: {
@@ -25,7 +25,7 @@ const TRACK_CURRICULUM = {
           { id: 'w2-2', phase: 'Explore', star: '3★', title: 'Keychain & Plushie Grid', desc: 'Build a responsive 3-column product showcase using CSS Grid (display: grid).', art: 'images/Tips.png' },
           { id: 'w2-3', phase: 'Design', star: '3★', title: 'Custom Cute Fonts & Tags', desc: 'Load custom @font-face typography and style pastel price tags and star ratings.', art: 'images/newlogo.png' },
           { id: 'w2-4', phase: 'Design', star: '4★', title: 'Hover Sparkles & Lift Motion', desc: 'Add smooth CSS transitions (:hover) so keychain cards float and glow when pointed at.', art: 'logo/web-bunny-logo.png' },
-          { id: 'w2-5', phase: 'Invent', star: '4★', title: 'My Mini Creator Shopfront', desc: 'Design your own themed mini-shopfront with custom colors, cards, and hover effects!', art: 'images/Popup%20Hint%20.png' }
+          { id: 'w2-5', phase: 'Invent', star: '4★', title: 'My Mini Creator Shopfront', desc: 'Design your own themed mini-shopfront with custom colors, cards, and hover effects!', art: 'images/Tips.png' }
         ]
       },
       3: {
@@ -35,7 +35,7 @@ const TRACK_CURRICULUM = {
           { id: 'w3-2', phase: 'Explore', star: '4★', title: 'Promo Ribbons & Badge Shelf', desc: 'Create sticky top announcement ribbons and an interactive 5-star badge showcase.', art: 'images/Tips.png' },
           { id: 'w3-3', phase: 'Design', star: '5★', title: 'Mobile-Friendly Store (@media)', desc: 'Use @media queries so your store adapts cleanly to phones, tablets, and laptops.', art: 'images/newlogo.png' },
           { id: 'w3-4', phase: 'Design', star: '5★', title: 'Multi-Section Store & Footer', desc: 'Connect navigation links smoothly across Hero, Shop Grid, About, and 4-Column Footer.', art: 'logo/web-bunny-logo.png' },
-          { id: 'w3-5', phase: 'Invent', star: '5★', title: 'Full Pocket Click Store + .ZIP', desc: 'Complete your flagship animated Pocket Click Store and export it as a ready-to-share .ZIP!', art: 'images/Popup%20Hint%20.png' }
+          { id: 'w3-5', phase: 'Invent', star: '5★', title: 'Full Pocket Click Store + .ZIP', desc: 'Complete your flagship animated Pocket Click Store and export it as a ready-to-share .ZIP!', art: 'images/Tips.png' }
         ]
       }
     }
@@ -63,7 +63,6 @@ function toggleProjectDone(projId) {
   done[projId] = !done[projId];
   localStorage.setItem('techbunny_projects', JSON.stringify(done));
 
-  // Update 1-5 star badge progress on home page
   const totalDone = Object.keys(done).filter(k => k.startsWith('w') && done[k]).length;
   const stars = Math.min(5, Math.ceil(totalDone / 3));
   let badges = {};
