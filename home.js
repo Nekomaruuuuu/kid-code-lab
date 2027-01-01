@@ -57,16 +57,17 @@ const SYLLABUS_DATA = {
 
 /* DENSE ALTERNATING LEFT-RIGHT PAWPRINT WALKING PATHS */
 const PAW_SEGMENTS = [
-  { x1: 9.5,  y1: 38, x2: 14.5, y2: 60, track: 'web',       count: 4, labels: { 1: 'HTML Skeleton', 3: 'Keychain Cards' } },
-  { x1: 20.5, y1: 66, x2: 25.0, y2: 52, track: 'web',       count: 4, labels: { 1: 'Fonts & Motion', 3: '.ZIP Export' } },
-  { x1: 31.5, y1: 50, x2: 36.0, y2: 66, track: 'portfolio', count: 4, labels: { 1: 'Creator Bio', 3: 'GitHub Live' } },
-  { x1: 42.0, y1: 66, x2: 46.5, y2: 36, track: 'js',        count: 5, labels: { 1: 'Click Counter', 3: 'Mini-Game' } },
+  { x1: 9.0,  y1: 38, x2: 14.5, y2: 60, track: 'web',       count: 4, labels: { 1: 'HTML Skeleton' } },
+  { x1: 21.5, y1: 66, x2: 26.0, y2: 52, track: 'web',       count: 4, labels: { 2: 'Fonts & .ZIP' } },
+  { x1: 31.5, y1: 50, x2: 36.5, y2: 66, track: 'portfolio', count: 4, labels: { 2: 'GitHub Live' } },
+  { x1: 42.0, y1: 66, x2: 46.5, y2: 36, track: 'js',        count: 5, labels: { 2: 'Mini-Game' } },
   { x1: 52.0, y1: 34, x2: 57.0, y2: 58, track: 'roblox',    count: 4, labels: { 2: 'Obby World' } },
   { x1: 63.0, y1: 58, x2: 67.5, y2: 38, track: 'python',    count: 4, labels: { 2: 'Bunny Pet' } },
   { x1: 73.0, y1: 38, x2: 77.5, y2: 62, track: 'sql',       count: 4, labels: { 2: 'Leaderboard' } },
-  { x1: 83.0, y1: 62, x2: 88.0, y2: 38, track: 'arduino',   count: 4, labels: { 1: 'LED Radar', 3: 'Smart Gate' } },
-  { x1: 91.2, y1: 38, x2: 91.8, y2: 57, track: 'unity',     count: 3, labels: { 0: '3D Hero', 2: 'AI Helper' } }
+  { x1: 83.0, y1: 62, x2: 88.0, y2: 38, track: 'arduino',   count: 4, labels: { 2: 'LED Radar' } },
+  { x1: 91.2, y1: 38, x2: 91.8, y2: 57, track: 'unity',     count: 3, labels: { 1: '3D Hero & AI' } }
 ];
+
 
 function renderBunnyFootsteps() {
   const layer = document.getElementById('footstepsLayer');
