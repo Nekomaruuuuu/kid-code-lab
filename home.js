@@ -69,85 +69,75 @@ const SYLLABUS_DATA = {
 };
 
 const PAW_SEGMENTS = [
-  /* TOP ROW: LEFT -> RIGHT */
   { x1: 15.0, y1: 23, x2: 25.0, y2: 23, track: 'web',       count: 4, labels: { 1: 'HTML Skeleton' } },
   { x1: 35.0, y1: 23, x2: 45.0, y2: 23, track: 'portfolio', count: 4, labels: { 1: 'GitHub Live' } },
   { x1: 55.0, y1: 23, x2: 65.0, y2: 23, track: 'js',        count: 4, labels: { 1: 'Click Counter' } },
   { x1: 75.0, y1: 23, x2: 85.0, y2: 23, track: 'roblox',    count: 4, labels: { 1: 'Obby World' } },
-
-  /* RIGHT U-TURN CURVE: PYTHON (TOP RIGHT) -> SQL (BOTTOM RIGHT) */
   { x1: 91.5, y1: 38, x2: 91.5, y2: 60, track: 'python',    count: 4, labels: { 1: 'Bunny Pet' } },
-
-  /* BOTTOM ROW: RIGHT -> LEFT */
   { x1: 85.0, y1: 75, x2: 75.0, y2: 75, track: 'sql',       count: 4, labels: { 1: 'Leaderboard' } },
   { x1: 65.0, y1: 75, x2: 55.0, y2: 75, track: 'cyber',     count: 4, labels: { 1: 'Cipher Key' } },
   { x1: 45.0, y1: 75, x2: 35.0, y2: 75, track: 'arduino',   count: 4, labels: { 1: 'LED Radar' } },
   { x1: 25.0, y1: 75, x2: 15.0, y2: 75, track: 'unity',     count: 4, labels: { 1: '3D Hero & AI' } }
 ];
 
-function renderBunnyFootsteps() {
-  const layer = document.getElementById('footstepsLayer');
-  if (!layer) return;
-  let saved = {};
-  try { saved = JSON.parse(localStorage.getItem('techbunny_badges') || '{}'); } catch (e) {}
-
-  layer.innerHTML = '';
-  const ns = ['http:/', '/www.w3.org/2000/svg'].join('');
-
-  PAW_SEGMENTS.forEach(seg => {
-    const dx = seg.x2 - seg.x1;
-    const dy = seg.y2 - seg.y1;
-    const len = Math.hypot(dx, dy) || 1;
-    const nx = -dy / len;
-    const ny = dx / len;
-    const angle = Math.atan2(dy, dx) * (180 / Math.PI) + 90;
-    const earned = saved[seg.track] || 0;
-
-    for (let i = 0; i < seg.count; i++) {
-      const t = seg.count === 1 ? 0.5 : i / (seg.count - 1);
-      const side = (i % 2 === 0 ? 1 : -1) * 1.1;
-      const px = (seg.x1 + dx * t + nx * side).toFixed(2);
-      const py = (seg.y1 + dy * t + ny * side * 1.6).toFixed(2);
-      const rot = (angle + (i % 2 === 0 ? 8 : -8)).toFixed(0);
-      const reqStars = Math.ceil(((i + 1) / seg.count) * 5);
-      const lit = earned >= reqStars;
-
-      const stepEl = makeEl('div', 'paw-step' + (lit ? ' is-lit' : ''));
-      stepEl.style.left = px + '%';
-      stepEl.style.top = py + '%';
-
-      const rotWrap = document.createElement('div');
-      rotWrap.style.transform = 'rotate(' + rot + 'deg)';
-
-      const svg = document.createElementNS(ns, 'svg');
-      svg.setAttribute('class', 'paw-icon');
-      svg.setAttribute('viewBox', '0 0 32 32');
-      svg.setAttribute('fill', 'currentColor');
-
-      [
-        ['ellipse', { cx: '16', cy: '21', rx: '6.5', ry: '5.5' }],
-        ['circle', { cx: '8.5', cy: '13.5', r: '2.4' }],
-        ['circle', { cx: '13.5', cy: '9.5', r: '2.6' }],
-        ['circle', { cx: '18.5', cy: '9.5', r: '2.6' }],
-        ['circle', { cx: '23.5', cy: '13.5', r: '2.4' }]
-      ].forEach(([tag, attrs]) => {
-        const el = document.createElementNS(ns, tag);
-        Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
-        svg.appendChild(el);
-      });
-
-      rotWrap.appendChild(svg);
-      stepEl.appendChild(rotWrap);
-
-      if (seg.labels && seg.labels[i]) {
-        stepEl.appendChild(makeEl('span', 'paw-pill', seg.labels[i]));
-      }
-
-      layer.appendChild(stepEl);
-    }
-  });
+function makeEl(tag, className, text) {
+const el = document.createElement(tag);
+if (className) el.className = className;
+if (text !== undefined) el.textContent = text;
+return el;
 }
-
+function renderBunnyFootsteps() {
+const layer = document.getElementById('footstepsLayer');
+if (!layer) return;
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem('techbunny_badges') || '{}'); } catch (e) {}
+layer.innerHTML = '';
+const ns = ['http:/', '/www.w3.org/2000/svg'].join('');
+PAW_SEGMENTS.forEach(seg => {
+const dx = seg.x2 - seg.x1;
+const dy = seg.y2 - seg.y1;
+const len = Math.hypot(dx, dy) || 1;
+const nx = -dy / len;
+const ny = dx / len;
+const angle = Math.atan2(dy, dx) * (180 / Math.PI) + 90;
+const earned = saved[seg.track] || 0;
+for (let i = 0; i < seg.count; i++) {
+const t = seg.count === 1 ? 0.5 : i / (seg.count - 1);
+const side = (i % 2 === 0 ? 1 : -1) * 1.1;
+const px = (seg.x1 + dx * t + nx * side).toFixed(2);
+const py = (seg.y1 + dy * t + ny * side * 1.6).toFixed(2);
+const rot = (angle + (i % 2 === 0 ? 8 : -8)).toFixed(0);
+const reqStars = Math.ceil(((i + 1) / seg.count) * 5);
+const lit = earned >= reqStars;
+const stepEl = makeEl('div', 'paw-step' + (lit ? ' is-lit' : ''));
+stepEl.style.left = px + '%';
+stepEl.style.top = py + '%';
+const rotWrap = document.createElement('div');
+rotWrap.style.transform = 'rotate(' + rot + 'deg)';
+const svg = document.createElementNS(ns, 'svg');
+svg.setAttribute('class', 'paw-icon');
+svg.setAttribute('viewBox', '0 0 32 32');
+svg.setAttribute('fill', 'currentColor');
+[
+['ellipse', { cx: '16', cy: '21', rx: '6.5', ry: '5.5' }],
+['circle', { cx: '8.5', cy: '13.5', r: '2.4' }],
+['circle', { cx: '13.5', cy: '9.5', r: '2.6' }],
+['circle', { cx: '18.5', cy: '9.5', r: '2.6' }],
+['circle', { cx: '23.5', cy: '13.5', r: '2.4' }]
+].forEach(([tag, attrs]) => {
+const el = document.createElementNS(ns, tag);
+Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+svg.appendChild(el);
+});
+rotWrap.appendChild(svg);
+stepEl.appendChild(rotWrap);
+if (seg.labels && seg.labels[i]) {
+stepEl.appendChild(makeEl('span', 'paw-pill', seg.labels[i]));
+}
+layer.appendChild(stepEl);
+}
+});
+}
 function buildCatalog() {
 const container = document.getElementById('catalogContainer');
 if (!container) return;
@@ -225,7 +215,8 @@ container.appendChild(grid);
 document.querySelectorAll('.badge-strip[data-track]').forEach(strip => {
 const k = strip.dataset.track;
 const earned = saved[k] || 0;
-(TRACK_BADGES[k] || []).forEach((src, i) => {
+const list = TRACK_BADGES[k] || [];
+list.forEach((src, i) => {
 const slot = makeEl('div', 'badge-slot' + (i < earned ? ' unlocked' : ''));
 const img = makeEl('img');
 img.src = src;
@@ -283,7 +274,8 @@ document.getElementById('modalTitle').textContent = d.title;
 document.getElementById('modalDesc').textContent = d.desc;
 const row = document.getElementById('modalBadgeRow');
 row.innerHTML = '';
-(TRACK_BADGES[k] || []).forEach((src, i) => {
+const listBadges = TRACK_BADGES[k] || [];
+listBadges.forEach((src, i) => {
 const slot = makeEl('div', 'badge-slot unlocked');
 const img = makeEl('img');
 img.src = src;
