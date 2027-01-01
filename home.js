@@ -164,7 +164,7 @@ function buildCatalog() {
 
       const pills = t.pills.map(p => '<span class="info-pill">' + p + '</span>').join('');
       const actionBtn = unlocked
-        ? '<a href="editor.html" class="card-btn primary">Start &#9654;</a>'
+        ? '<a href="track.html?track=' + t.key + '" class="card-btn primary">Start &#9654;</a>'
         : '<button type="button" class="card-btn primary" data-syllabus="' + t.key + '">Locked</button>';
 
       card.innerHTML =
