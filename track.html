@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechBunny Studio — Track Pathway</title>
+  <link rel="icon" type="image/png" href="images/newlogo.png">
+  <link rel="stylesheet" href="track.css?v=1">
+</head>
+<body>
+  <header class="hub-header">
+    <a href="index.html" class="brand-wrap">
+      <img src="images/newlogo.png" alt="TechBunny Logo" class="brand-logo">
+      <span class="brand-name">TECHBUNNY <span>STUDIO</span></span>
+    </a>
+    <nav class="hub-nav">
+      <a href="index.html#quest-map" class="nav-link">&larr; Back to Quest Map</a>
+      <a href="index.html#tracks" class="nav-link">All 10 Tracks</a>
+      <a href="editor.html" class="nav-cta">Open Code Lab &#9654;</a>
+    </nav>
+  </header>
+
+  <main class="pathway-container">
+    <!-- TOP TRACK HERO BANNER -->
+    <section class="track-hero-card" id="trackHero">
+      <div class="hero-left">
+        <span class="track-pill" id="trackStagePill">STAGE 1 &bull; EXPLORE</span>
+        <h1 id="trackTitle">Web Development: HTML5 &amp; CSS3</h1>
+        <p id="trackDesc">Build cute, interactive web pages from your very first HTML tag to an animated Pocket Click Store!</p>
+        <div class="hero-badges-row" id="heroBadgesRow"></div>
+      </div>
+      <div class="hero-right">
+        <img src="logo/web-bunny-logo.png" alt="Track Mascot" class="hero-mascot" id="trackMascot">
+      </div>
+    </section>
+
+    <!-- 3-LEVEL SELECTOR TABS (BASIC -> INTERMEDIATE -> ADVANCED) -->
+    <section class="level-selector-grid" id="levelSelector">
+      <button type="button" class="level-tab active" data-level="1">
+        <span class="lvl-tag">LEVEL 1 &bull; BASIC</span>
+        <h3>Seedling Explorer</h3>
+        <p>5 Starter Projects &bull; 1★–2★ Badges</p>
+      </button>
+      <button type="button" class="level-tab" data-level="2">
+        <span class="lvl-tag">LEVEL 2 &bull; INTERMEDIATE</span>
+        <h3>Pastel Crafter</h3>
+        <p>5 Layout Projects &bull; 3★–4★ Badges</p>
+      </button>
+      <button type="button" class="level-tab" data-level="3">
+        <span class="lvl-tag">LEVEL 3 &bull; ADVANCED</span>
+        <h3>Master Builder</h3>
+        <p>5 Animated Projects &bull; 5★ Master Badge</p>
+      </button>
+    </section>
+
+    <!-- VERTICAL STEP-BY-STEP PROJECT PATHWAY -->
+    <section class="projects-trail-wrap">
+      <div class="level-banner-bar">
+        <h2 id="activeLevelHeading">Level 1: Seedling Explorer (Basic)</h2>
+        <span class="progress-counter" id="levelProgressText">0 / 5 Projects Completed</span>
+      </div>
+      <div class="projects-trail" id="projectsTrail"></div>
+    </section>
+  </main>
+
+  <footer class="hub-footer">
+    <img src="images/newlogo.png" alt="TechBunny Logo" class="footer-logo">
+    <p><strong>TechBunny Studio</strong> &bull; Original Creative Coding Pathways for Kids &amp; Beginners</p>
+  </footer>
+
+  <script src="track.js?v=1"></script>
+</body>
+</html>
