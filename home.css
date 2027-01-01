@@ -65,16 +65,19 @@ body { font-family: 'Segoe UI', system-ui, sans-serif; background-color: var(--b
 .map-node { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; z-index: 3; transition: transform 0.25s ease; }
 .map-node:hover { transform: translate(-50%, -54%) scale(1.06); z-index: 6; }
 
-.node-web       { left: 7%;  top: 24%; }
-.node-portfolio { left: 17%; top: 77%; }
-.node-js        { left: 28%; top: 38%; }
-.node-roblox    { left: 39%; top: 80%; }
-.node-python    { left: 49%; top: 20%; }
-.node-sql       { left: 60%; top: 73%; }
-.node-cyber     { left: 70%; top: 24%; }
-.node-arduino   { left: 80%; top: 78%; }
-.node-unity     { left: 91%; top: 22%; }
-.node-ai        { left: 92%; top: 74%; }
+
+.node-web       { left: 10%; top: 24%; }
+.node-portfolio { left: 30%; top: 24%; }
+.node-js        { left: 50%; top: 24%; }
+.node-roblox    { left: 70%; top: 24%; }
+.node-python    { left: 90%; top: 24%; }
+
+.node-sql       { left: 90%; top: 76%; }
+.node-cyber     { left: 70%; top: 76%; }
+.node-arduino   { left: 50%; top: 76%; }
+.node-unity     { left: 30%; top: 76%; }
+.node-ai        { left: 10%; top: 76%; }
+
 
 .node-emblem-wrap { position: relative; width: 112px; height: 112px; border-radius: 50%; background: var(--bg-card); display: flex; align-items: center; justify-content: center; z-index: 2; }
 .node-emblem { width: 104px; height: 104px; object-fit: contain; filter: drop-shadow(0 6px 12px rgba(43, 24, 16, 0.16)); transition: opacity 0.25s ease, filter 0.25s ease; }
