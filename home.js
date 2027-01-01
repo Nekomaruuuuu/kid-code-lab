@@ -29,18 +29,18 @@ const STAGES_AND_TRACKS = [
     stageTitle: 'Stage 1: Explore — Web, Portfolio & JavaScript',
     stageIcon: 'logo/web-bunny-logo.png',
     tracks: [
-      { key: 'web', num: 1, steps: 15, cat: 'web', live: true, title: 'Web Development', logo: 'logo/web-bunny-logo.png', fallback: 'logo/web-bunny-logo.png', desc: 'Build the animated <strong>Pocket Click Store</strong> website from scratch using pure HTML5 and CSS3.', pills: ['HTML5', 'CSS3'], badgeLabel: '5 Bunny', time: '3 Hrs' },
-      { key: 'portfolio', num: 2, steps: 15, cat: 'web', live: false, title: 'My Portfolio & GitHub', logo: 'logo/portfolio-bunny-logo.png', fallback: 'logo/web-bunny-logo.png', desc: 'Build your personal creator website and deploy it live online using <strong>GitHub Pages</strong>.', pills: ['Git', 'Pages'], badgeLabel: '5 Star', time: '2 Hrs' },
-      { key: 'js', num: 3, steps: 15, cat: 'web', live: false, title: 'JavaScript Programming', logo: 'logo/java-cat-logo.png', fallback: 'logo/java-cat-logo.png', desc: 'Program click counters, sound effects, scoreboards, and interactive mini-games in pure <strong>JS</strong>.', pills: ['JS ES6', 'APIs'], badgeLabel: '5 Cat', time: '4 Hrs' }
+      { key: 'web', num: 1, steps: 15, cat: 'web', live: true, title: 'Web Development', logo: 'logo/web-bunny-logo.png', fallback: 'logo/web-bunny-logo.png', desc: 'Build the animated Pocket Click Store website from scratch using pure HTML5 and CSS3.', pills: ['HTML5', 'CSS3'], badgeLabel: '5 Bunny', time: '3 Hrs' },
+      { key: 'portfolio', num: 2, steps: 15, cat: 'web', live: false, title: 'My Portfolio & GitHub', logo: 'logo/portfolio-bunny-logo.png', fallback: 'logo/web-bunny-logo.png', desc: 'Build your personal creator website and deploy it live online using GitHub Pages.', pills: ['Git', 'Pages'], badgeLabel: '5 Star', time: '2 Hrs' },
+      { key: 'js', num: 3, steps: 15, cat: 'web', live: false, title: 'JavaScript Programming', logo: 'logo/java-cat-logo.png', fallback: 'logo/java-cat-logo.png', desc: 'Program click counters, sound effects, scoreboards, and interactive mini-games in pure JS.', pills: ['JS ES6', 'APIs'], badgeLabel: '5 Cat', time: '4 Hrs' }
     ]
   },
   {
     stageTitle: 'Stage 2: Design — Python, SQL, Roblox & Cybersecurity',
     stageIcon: 'logo/python-forg-logo.png',
     tracks: [
-      { key: 'roblox', num: 4, steps: 15, cat: 'games', live: false, title: 'Roblox Studio (Luau)', logo: 'logo/roblox-fox-logo.png', fallback: 'logo/java-cat-logo.png', desc: 'Code 3D obby worlds in <strong>Roblox Studio</strong> with lava blocks, speed pads, and coin leaderboards.', pills: ['Luau', '3D'], badgeLabel: '5 Fox', time: '5 Hrs' },
-      { key: 'python', num: 5, steps: 15, cat: 'data', live: false, title: 'Python Programming', logo: 'logo/python-forg-logo.png', fallback: 'logo/python-forg-logo.png', desc: 'Master clean <strong>Python 3</strong> variables, loops, functions, and build a virtual bunny pet simulator.', pills: ['Python 3', 'Logic'], badgeLabel: '5 Frog', time: '4 Hrs' },
-      { key: 'sql', num: 6, steps: 15, cat: 'data', live: false, title: 'SQL Databases', logo: 'logo/sql-bear-logo.png', fallback: 'logo/sql-bear-logo.png', desc: 'Create tables, insert player scores, filter with <code>SELECT</code>, and build real game leaderboards.', pills: ['SQL', 'SQLite'], badgeLabel: '5 Bear', time: '3 Hrs' },
+      { key: 'roblox', num: 4, steps: 15, cat: 'games', live: false, title: 'Roblox Studio (Luau)', logo: 'logo/roblox-fox-logo.png', fallback: 'logo/java-cat-logo.png', desc: 'Code 3D obby worlds in Roblox Studio with lava blocks, speed pads, and coin leaderboards.', pills: ['Luau', '3D'], badgeLabel: '5 Fox', time: '5 Hrs' },
+      { key: 'python', num: 5, steps: 15, cat: 'data', live: false, title: 'Python Programming', logo: 'logo/python-forg-logo.png', fallback: 'logo/python-forg-logo.png', desc: 'Master clean Python 3 variables, loops, functions, and build a virtual bunny pet simulator.', pills: ['Python 3', 'Logic'], badgeLabel: '5 Frog', time: '4 Hrs' },
+      { key: 'sql', num: 6, steps: 15, cat: 'data', live: false, title: 'SQL Databases', logo: 'logo/sql-bear-logo.png', fallback: 'logo/sql-bear-logo.png', desc: 'Create tables, insert player scores, filter with SELECT, and build real game leaderboards.', pills: ['SQL', 'SQLite'], badgeLabel: '5 Bear', time: '3 Hrs' },
       { key: 'cyber', num: 7, steps: 15, cat: 'data', live: false, title: 'Cybersecurity Lab', logo: 'logo/cyber-owl-logo.png', fallback: 'logo/sql-bear-logo.png', desc: 'Crack secret ciphers, check password strength, and patch vulnerable web forms against hackers.', pills: ['Ciphers', 'Safety'], badgeLabel: '5 Owl', time: '3 Hrs' }
     ]
   },
@@ -48,9 +48,9 @@ const STAGES_AND_TRACKS = [
     stageTitle: 'Stage 3: Invent — Arduino Robotics, Unity (C#) & AI',
     stageIcon: 'logo/arduino-dog-logo.png',
     tracks: [
-      { key: 'arduino', num: 8, steps: 15, cat: 'hardware', live: false, title: 'Arduino & Robotics', logo: 'logo/arduino-dog-logo.png', fallback: 'logo/arduino-dog-logo.png', desc: 'Program real LEDs, buzzers, ultrasonic sensors, and servo motors using <strong>Arduino C++</strong> sketches.', pills: ['C++', 'Uno'], badgeLabel: '5 Dog', time: '4 Hrs' },
-      { key: 'unity', num: 9, steps: 15, cat: 'games', live: false, title: 'Unity 3D Game Studio', logo: 'logo/unity-dragon-logo.png', fallback: 'logo/arduino-dog-logo.png', desc: 'Build 3D platformers in <strong>Unity</strong> using <strong>C#</strong>—program player physics, enemy AI, and win screens.', pills: ['C#', 'Unity'], badgeLabel: '5 Dragon', time: '8 Hrs' },
-      { key: 'ai', num: 10, steps: 15, cat: 'hardware', live: false, title: 'AI Builder Lab', logo: 'logo/ai-bear-logo.png', fallback: 'logo/ai-bear-logo.png', desc: 'Train pattern classifiers, design safe prompt rules, and build a smart study helper with <strong>AI</strong>.', pills: ['AI', 'Prompts'], badgeLabel: '5 AI Bear', time: '4 Hrs' }
+      { key: 'arduino', num: 8, steps: 15, cat: 'hardware', live: false, title: 'Arduino & Robotics', logo: 'logo/arduino-dog-logo.png', fallback: 'logo/arduino-dog-logo.png', desc: 'Program real LEDs, buzzers, ultrasonic sensors, and servo motors using Arduino C++ sketches.', pills: ['C++', 'Uno'], badgeLabel: '5 Dog', time: '4 Hrs' },
+      { key: 'unity', num: 9, steps: 15, cat: 'games', live: false, title: 'Unity 3D Game Studio', logo: 'logo/unity-dragon-logo.png', fallback: 'logo/arduino-dog-logo.png', desc: 'Build 3D platformers in Unity using C#—program player physics, enemy AI, and win screens.', pills: ['C#', 'Unity'], badgeLabel: '5 Dragon', time: '8 Hrs' },
+      { key: 'ai', num: 10, steps: 15, cat: 'hardware', live: false, title: 'AI Builder Lab', logo: 'logo/ai-bear-logo.png', fallback: 'logo/ai-bear-logo.png', desc: 'Train pattern classifiers, design safe prompt rules, and build a smart study helper with AI.', pills: ['AI', 'Prompts'], badgeLabel: '5 AI Bear', time: '4 Hrs' }
     ]
   }
 ];
@@ -77,8 +77,15 @@ const PAW_SEGMENTS = [
   { x1: 63.0, y1: 58, x2: 67.5, y2: 38, track: 'sql',       count: 4, labels: { 2: 'Leaderboard' } },
   { x1: 73.0, y1: 38, x2: 77.5, y2: 62, track: 'cyber',     count: 4, labels: { 2: 'Cipher Key' } },
   { x1: 83.0, y1: 62, x2: 88.0, y2: 38, track: 'arduino',   count: 4, labels: { 2: 'LED Radar' } },
-{ x1: 91.2, y1: 38, x2: 91.8, y2: 57, track: 'unity',     count: 3, labels: { 1: '3D Hero & AI' } }
+  { x1: 91.2, y1: 38, x2: 91.8, y2: 57, track: 'unity',     count: 3, labels: { 1: '3D Hero & AI' } }
 ];
+
+function makeEl(tag, className, text) {
+const el = document.createElement(tag);
+if (className) el.className = className;
+if (text !== undefined) el.textContent = text;
+return el;
+}
 function renderBunnyFootsteps() {
 const layer = document.getElementById('footstepsLayer');
 if (!layer) return;
@@ -102,8 +109,7 @@ const py = (seg.y1 + dy * t + ny * side * 1.7).toFixed(2);
 const rot = (angle + (i % 2 === 0 ? 8 : -8)).toFixed(0);
 const reqStars = Math.ceil(((i + 1) / seg.count) * 5);
 const lit = earned >= reqStars;
-const stepEl = document.createElement('div');
-stepEl.className = 'paw-step' + (lit ? ' is-lit' : '');
+const stepEl = makeEl('div', 'paw-step' + (lit ? ' is-lit' : ''));
 stepEl.style.left = px + '%';
 stepEl.style.top = py + '%';
 const rotWrap = document.createElement('div');
@@ -126,10 +132,7 @@ svg.appendChild(el);
 rotWrap.appendChild(svg);
 stepEl.appendChild(rotWrap);
 if (seg.labels && seg.labels[i]) {
-const pill = document.createElement('span');
-pill.className = 'paw-pill';
-pill.textContent = seg.labels[i];
-stepEl.appendChild(pill);
+stepEl.appendChild(makeEl('span', 'paw-pill', seg.labels[i]));
 }
 layer.appendChild(stepEl);
 }
@@ -142,36 +145,69 @@ let saved = {};
 try { saved = JSON.parse(localStorage.getItem('techbunny_badges') || '{}'); } catch (e) {}
 container.innerHTML = '';
 STAGES_AND_TRACKS.forEach(stage => {
-const div = document.createElement('div');
-div.className = 'stage-divider';
-div.innerHTML = ' ' + stage.stageTitle + '';
+const div = makeEl('div', 'stage-divider');
+const pill = makeEl('span', 'stage-pill');
+const sIcon = makeEl('img', 'stage-icon');
+sIcon.src = stage.stageIcon;
+sIcon.alt = '';
+pill.appendChild(sIcon);
+pill.appendChild(document.createTextNode(' ' + stage.stageTitle));
+div.appendChild(pill);
 container.appendChild(div);
-const grid = document.createElement('div');
-grid.className = 'tracks-grid';
+const grid = makeEl('div', 'tracks-grid');
 stage.tracks.forEach(t => {
 const unlocked = isTrackUnlocked(t.key, saved);
-const card = document.createElement('article');
-card.className = 'track-card' + (unlocked ? ' is-live' : '');
+const card = makeEl('article', 'track-card' + (unlocked ? ' is-live' : ''));
 card.id = 'track-' + t.key;
 card.dataset.category = t.cat;
-const pills = t.pills.map(p => '' + p + '').join('');
-const actionBtn = unlocked
-? 'Start ▶'
-: 'Locked';
-card.innerHTML =
-'' +
-'' +
-'' + (unlocked ? 'LIVE' : 'LOCKED') + 'Track ' + t.num + ' • ' + t.steps + ' Projects' +
-'' + t.title + '' +
-'' + t.desc + '' +
-'' +
-'' +
-'' +
-'Type of Coding' + pills + '' +
-'Badge' + t.badgeLabel + '' +
-'Time' + t.time + '' +
-'' +
-'' + actionBtn + 'View Lesson';
+const crest = makeEl('div', 'card-top-crest');
+const crestImg = makeEl('img');
+crestImg.src = t.logo;
+crestImg.alt = t.title;
+crestImg.onerror = () => { crestImg.src = t.fallback; };
+crest.appendChild(crestImg);
+const body = makeEl('div', 'card-body');
+const statusRow = makeEl('div', 'card-status-row');
+statusRow.appendChild(makeEl('span', 'track-badge ' + (unlocked ? 'live' : 'soon'), unlocked ? 'LIVE' : 'LOCKED'));
+statusRow.appendChild(makeEl('span', 'level-tag', 'Track ' + t.num + ' • ' + t.steps + ' Projects'));
+const title = makeEl('h3', '', t.title);
+const desc = makeEl('p', '', t.desc);
+const strip = makeEl('div', 'badge-strip');
+strip.dataset.track = t.key;
+body.append(statusRow, title, desc, strip);
+const infoBand = makeEl('div', 'card-info-band');
+const col1 = makeEl('div', 'info-col');
+col1.appendChild(makeEl('span', 'info-label', 'Type of Coding'));
+const pillsWrap = makeEl('div', 'info-pills');
+t.pills.forEach(p => pillsWrap.appendChild(makeEl('span', 'info-pill', p)));
+col1.appendChild(pillsWrap);
+const col2 = makeEl('div', 'info-col');
+col2.appendChild(makeEl('span', 'info-label', 'Badge'));
+const bWrap = makeEl('div', 'info-pills');
+bWrap.appendChild(makeEl('span', 'info-pill', t.badgeLabel));
+col2.appendChild(bWrap);
+const col3 = makeEl('div', 'info-col');
+col3.appendChild(makeEl('span', 'info-label', 'Time'));
+const tWrap = makeEl('div', 'info-pills');
+tWrap.appendChild(makeEl('span', 'info-pill', t.time));
+col3.appendChild(tWrap);
+infoBand.append(col1, col2, col3);
+const actions = makeEl('div', 'card-bottom-actions');
+if (unlocked) {
+const startLink = makeEl('a', 'card-btn primary', 'Start ▶');
+startLink.href = 'track.html?track=' + t.key;
+actions.appendChild(startLink);
+} else {
+const lockBtn = makeEl('button', 'card-btn primary', 'Locked');
+lockBtn.type = 'button';
+lockBtn.dataset.syllabus = t.key;
+actions.appendChild(lockBtn);
+}
+const viewBtn = makeEl('button', 'card-btn secondary', 'View Lesson');
+viewBtn.type = 'button';
+viewBtn.dataset.syllabus = t.key;
+actions.appendChild(viewBtn);
+card.append(crest, body, infoBand, actions);
 grid.appendChild(card);
 });
 container.appendChild(grid);
@@ -180,9 +216,8 @@ document.querySelectorAll('.badge-strip[data-track]').forEach(strip => {
 const k = strip.dataset.track;
 const earned = saved[k] || 0;
 (TRACK_BADGES[k] || []).forEach((src, i) => {
-const slot = document.createElement('div');
-slot.className = 'badge-slot' + (i < earned ? ' unlocked' : '');
-const img = document.createElement('img');
+const slot = makeEl('div', 'badge-slot' + (i < earned ? ' unlocked' : ''));
+const img = makeEl('img');
 img.src = src;
 img.alt = 'Star ' + (i + 1);
 img.onerror = () => { slot.classList.add('placeholder'); slot.textContent = (i + 1) + '★'; };
@@ -239,9 +274,8 @@ document.getElementById('modalDesc').textContent = d.desc;
 const row = document.getElementById('modalBadgeRow');
 row.innerHTML = '';
 (TRACK_BADGES[k] || []).forEach((src, i) => {
-const slot = document.createElement('div');
-slot.className = 'badge-slot unlocked';
-const img = document.createElement('img');
+const slot = makeEl('div', 'badge-slot unlocked');
+const img = makeEl('img');
 img.src = src;
 img.onerror = () => { slot.classList.add('placeholder'); slot.textContent = (i + 1) + '★'; };
 slot.appendChild(img);
@@ -249,7 +283,7 @@ row.appendChild(slot);
 });
 const list = document.getElementById('modalUnits');
 list.innerHTML = '';
-d.units.forEach(u => { const li = document.createElement('li'); li.textContent = u; list.appendChild(li); });
+d.units.forEach(u => list.appendChild(makeEl('li', '', u)));
 const actionLink = document.getElementById('modalActionBtn');
 actionLink.href = d.live ? 'track.html?track=' + k : 'track.html?track=web';
 actionLink.textContent = d.live ? 'Open 3-Level Pathway ▶' : 'Start Track 1: Web Dev First ▶';
