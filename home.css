@@ -228,3 +228,25 @@ body { font-family: 'Segoe UI', system-ui, sans-serif; background-color: var(--b
   .map-paths-mobile { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
   .node-web       { left: 25%; top: 6%; }
   .node-portfolio { left: 75%; top: 15.5%; }
+.node-js        { left: 25%; top: 25%; }
+.node-roblox    { left: 75%; top: 34.5%; }
+.node-python    { left: 25%; top: 44%; }
+.node-sql       { left: 75%; top: 53.5%; }
+.node-cyber     { left: 25%; top: 63%; }
+.node-arduino   { left: 75%; top: 72.5%; }
+.node-unity     { left: 25%; top: 82%; }
+.node-ai        { left: 75%; top: 91.5%; }
+.node-emblem-wrap { width: 92px; height: 92px; }
+.node-emblem { width: 86px; height: 86px; }
+.node-lock-img { width: 36px; height: 36px; }
+.node-pill-btn { font-size: 0.72rem; padding: 0.22rem 0.75rem; }
+.finder-card { padding: 1.4rem 1rem; }
+.interest-grid { flex-direction: column; }
+.interest-pill { width: 100%; justify-content: center; }
+.tracks-grid { grid-template-columns: 1fr; gap: 4rem 1rem; }
+.footer-grid { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.soon-card { padding: 1.6rem 1.25rem; text-align: center; }
+.soon-bunny { position: static; width: 140px; height: 140px; margin: 0 auto 0.5rem; }
+.modal-badge-row { justify-content: center; }
+.soon-actions { justify-content: center; }
+}
