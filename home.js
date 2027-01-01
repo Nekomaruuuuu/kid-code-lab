@@ -137,6 +137,7 @@ function renderBunnyFootsteps() {
 renderBunnyFootsteps();
 
 
+
 function buildCatalog() {
   const container = document.getElementById('catalogContainer');
   if (!container) return;
