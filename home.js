@@ -68,44 +68,74 @@ const PAW_SEGMENTS = [
   { x1: 91.2, y1: 36, x2: 91.8, y2: 60, track: 'unity', count: 4, labels: { 1: '3D Hero', 3: 'AI Helper' } }
 ];
 function renderBunnyFootsteps() {
-const layer = document.getElementById('footstepsLayer');
-if (!layer) return;
-let saved = {};
-try { saved = JSON.parse(localStorage.getItem('techbunny_badges') || '{}'); } catch (e) {}
-/* 4-Toe + Pad Pawprint SVG matching image_JRizg8.png */
-const pawSvg = '' +
-'' +
-'' +
-'' +
-'' +
-'' +
-'';
-let html = '';
-PAW_SEGMENTS.forEach(seg => {
-const dx = seg.x2 - seg.x1;
-const dy = seg.y2 - seg.y1;
-const len = Math.hypot(dx, dy) || 1;
-const nx = -dy / len;
-const ny = dx / len;
-const angle = Math.atan2(dy, dx) * (180 / Math.PI) + 90;
-const earned = saved[seg.track] || 0;
-for (let i = 0; i < seg.count; i++) {
-const t = seg.count === 1 ? 0.5 : i / (seg.count - 1);
-const side = (i % 2 === 0 ? 1 : -1) * 1.15;
-const px = (seg.x1 + dx * t + nx * side).toFixed(2);
-const py = (seg.y1 + dy * t + ny * side * 1.7).toFixed(2);
-const rot = (angle + (i % 2 === 0 ? 8 : -8)).toFixed(0);
-const reqStars = Math.ceil(((i + 1) / seg.count) * 4);
-const lit = earned >= reqStars;
-const lbl = seg.labels && seg.labels[i] ? '' + seg.labels[i] + '' : '';
-html += '' +
-'' + pawSvg + '' + lbl +
-'';
-}
-});
-layer.innerHTML = html;
+  const layer = document.getElementById('footstepsLayer');
+  if (!layer) return;
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem('techbunny_badges') || '{}'); } catch (e) {}
+
+  layer.innerHTML = '';
+  const svgNS = 'http://w3.org';
+
+  PAW_SEGMENTS.forEach(seg => {
+    const dx = seg.x2 - seg.x1;
+    const dy = seg.y2 - seg.y1;
+    const len = Math.hypot(dx, dy) || 1;
+    const nx = -dy / len;
+    const ny = dx / len;
+    const angle = Math.atan2(dy, dx) * (180 / Math.PI) + 90;
+    const earned = saved[seg.track] || 0;
+
+    for (let i = 0; i < seg.count; i++) {
+      const t = seg.count === 1 ? 0.5 : i / (seg.count - 1);
+      const side = (i % 2 === 0 ? 1 : -1) * 1.15;
+      const px = (seg.x1 + dx * t + nx * side).toFixed(2);
+      const py = (seg.y1 + dy * t + ny * side * 1.7).toFixed(2);
+      const rot = (angle + (i % 2 === 0 ? 8 : -8)).toFixed(0);
+      const reqStars = Math.ceil(((i + 1) / seg.count) * 4);
+      const lit = earned >= reqStars;
+
+      const stepEl = document.createElement('div');
+      stepEl.className = 'paw-step' + (lit ? ' is-lit' : '');
+      stepEl.style.left = px + '%';
+      stepEl.style.top = py + '%';
+
+      const rotWrap = document.createElement('div');
+      rotWrap.style.transform = 'rotate(' + rot + 'deg)';
+
+      const svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('class', 'paw-icon');
+      svg.setAttribute('viewBox', '0 0 32 32');
+      svg.setAttribute('fill', 'currentColor');
+
+      const shapes = [
+        ['ellipse', { cx: '16', cy: '21', rx: '6.5', ry: '5.5' }],
+        ['circle', { cx: '8.5', cy: '13.5', r: '2.4' }],
+        ['circle', { cx: '13.5', cy: '9.5', r: '2.6' }],
+        ['circle', { cx: '18.5', cy: '9.5', r: '2.6' }],
+        ['circle', { cx: '23.5', cy: '13.5', r: '2.4' }]
+      ];
+      shapes.forEach(([tag, attrs]) => {
+        const el = document.createElementNS(svgNS, tag);
+        Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+        svg.appendChild(el);
+      });
+
+      rotWrap.appendChild(svg);
+      stepEl.appendChild(rotWrap);
+
+      if (seg.labels && seg.labels[i]) {
+        const pill = document.createElement('span');
+        pill.className = 'paw-pill';
+        pill.textContent = seg.labels[i];
+        stepEl.appendChild(pill);
+      }
+
+      layer.appendChild(stepEl);
+    }
+  });
 }
 renderBunnyFootsteps();
+
 function buildCatalog() {
   const container = document.getElementById('catalogContainer');
   if (!container) return;
