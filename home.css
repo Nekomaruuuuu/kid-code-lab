@@ -2,7 +2,7 @@
   --bg-main: #FFFBF0;
   --bg-card: #FAF4E5;
   --border-dashed: #FADADD;
-  --text-headings: #2B1810;
+  --text-headings: #5A3A35;
   --text-subtitles: #8B0000;
   --accent-pillows: #E8A0A7;
   --accent-pink-dark: #C24D78;
@@ -52,8 +52,15 @@ body { font-family: 'Segoe UI', system-ui, sans-serif; background-color: var(--b
 .paw-pill { background: #FFF; border: 1px solid #D8C4BC; color: #5C463E; font-size: 0.65rem; font-weight: 800; padding: 0.12rem 0.55rem; border-radius: 999px; white-space: nowrap; box-shadow: 0 2px 5px rgba(43, 24, 16, 0.06); }
 
 .paw-step.is-lit { opacity: 1; transform: translate(-50%, -50%) scale(1.08); filter: drop-shadow(0 0 8px rgba(255, 130, 200, 0.85)); }
-.paw-step.is-lit .paw-icon { color: var(--text-headings); }
-.paw-step.is-lit .paw-pill { background: var(--text-headings); border: 1px solid var(--accent-pink-glow); color: #FFF; box-shadow: 0 2px 10px rgba(255, 130, 200, 0.55); }
+.paw-step.is-lit .paw-icon {
+  color: var(--accent-pink-dark);
+}
+.paw-step.is-lit .paw-pill {
+  background: var(--accent-pink-dark);
+  border: 1.5px solid #FF9ECB;
+  color: #FFF;
+  box-shadow: 0 3px 12px rgba(194, 77, 120, 0.45);
+}
 
 .map-node { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; z-index: 3; transition: transform 0.25s ease; }
 .map-node:hover { transform: translate(-50%, -54%) scale(1.06); z-index: 6; }
