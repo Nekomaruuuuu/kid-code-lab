@@ -84,7 +84,7 @@ body { font-family: 'Segoe UI', system-ui, sans-serif; background-color: var(--b
 .map-node:not(.is-locked) .node-lock-img { display: none; }
 
 .node-pill-btn { margin-top: -10px; background: #FFF; border: 2px solid var(--text-headings); color: var(--text-headings); font-weight: 800; font-size: 0.76rem; padding: 0.24rem 0.85rem; border-radius: 999px; cursor: pointer; box-shadow: 0 4px 10px rgba(43, 24, 16, 0.12); white-space: nowrap; transition: all 0.2s ease; z-index: 5; }
-.map-node:not(.is-locked) .node-pill-btn { background: var(--text-headings); color: #FFF; }
+.map-node:not(.is-locked) .node-pill-btn { background: var(--accent-pink-dark); color: #FFF; }
 .map-node:not(.is-locked) .node-pill-btn:hover { background: var(--accent-pink-dark); border-color: var(--accent-pink-dark); }
 .map-node.is-locked .node-pill-btn { background: rgba(255, 255, 255, 0.95); border-color: #B8A59E; color: #6E5850; }
 .node-sub-label { font-size: 0.72rem; font-weight: 800; color: #7D5E55; margin-top: 0.2rem; background: var(--bg-card); padding: 0 0.35rem; border-radius: 6px; z-index: 4; }
