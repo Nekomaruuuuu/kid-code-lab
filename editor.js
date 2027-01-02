@@ -13,6 +13,7 @@ let activeFile = 'html';
 let stepIndex = 0;
 
 const codeEditor = document.getElementById('codeEditor');
+const highlightLayer = document.getElementById('highlightLayer');
 const lineNumbers = document.getElementById('lineNumbers');
 const livePreview = document.getElementById('livePreview');
 const editorTabs = document.getElementById('editorTabs');
@@ -27,12 +28,29 @@ const showWhereBtn = document.getElementById('showWhereBtn');
 document.getElementById('missionHeader').textContent = projectConfig.title;
 document.getElementById('backToTrackBtn').href = 'track.html?track=' + currentTrack;
 
+function escapeHtml(str) {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function renderHighlight() {
+  const raw = codeEditor.value;
+  const escaped = escapeHtml(raw);
+  if (highlightLayer) {
+    highlightLayer.innerHTML = escaped + '\n';
+  }
+  const count = raw.split('\n').length;
+  lineNumbers.innerHTML = Array.from({ length: count }, (_, i) => i + 1).join('<br>');
+}
+
 function renderTabs() {
   const names = { html: 'index.html', css: 'style.css', js: 'script.js' };
   editorTabs.innerHTML = '';
   Object.keys(names).forEach(key => {
     const tab = document.createElement('button');
-    tab.className = 'editor-tab' + (activeFile === key ? ' active' : '');
+    tab.className = 'tab-btn' + (activeFile === key ? ' active' : '');
     tab.textContent = names[key];
     tab.onclick = () => switchFile(key);
     editorTabs.appendChild(tab);
@@ -42,17 +60,12 @@ function renderTabs() {
   });
 }
 
-function updateLineNumbers() {
-  const count = codeEditor.value.split('\n').length;
-  lineNumbers.innerHTML = Array.from({ length: count }, (_, i) => i + 1).join('<br>');
-}
-
 function switchFile(key) {
   files[activeFile] = codeEditor.value;
   activeFile = key;
   codeEditor.value = files[key];
   renderTabs();
-  updateLineNumbers();
+  renderHighlight();
 }
 
 function runPreview() {
@@ -64,12 +77,26 @@ function runPreview() {
 function renderStep() {
   const step = projectConfig.steps[stepIndex];
   stepCounter.textContent = (stepIndex + 1) + ' of ' + projectConfig.steps.length;
-  instructionBody.innerHTML =
-    '<div class="step-card">' +
-      '<h3>' + step.title + '</h3>' +
-      '<p>' + step.goal + '</p>' +
-      '<div class="tip-box"><strong>Tip:</strong> ' + step.hint + '</div>' +
-    '</div>';
+  instructionBody.innerHTML = '';
+
+  const card = document.createElement('div');
+  card.className = 'step-card';
+
+  const h3 = document.createElement('h3');
+  h3.textContent = step.title;
+
+  const p = document.createElement('p');
+  p.textContent = step.goal;
+
+  const tip = document.createElement('div');
+  tip.className = 'tip-box';
+  const strong = document.createElement('strong');
+  strong.textContent = 'Tip: ';
+  tip.appendChild(strong);
+  tip.appendChild(document.createTextNode(step.hint));
+
+  card.append(h3, p, tip);
+  instructionBody.appendChild(card);
 }
 
 function showPopup(isSuccess, title, msg, showNextProj) {
@@ -136,13 +163,21 @@ document.getElementById('runBtn').addEventListener('click', runPreview);
 document.getElementById('resetBtn').addEventListener('click', () => {
   files = { html: projectConfig.starter.html, css: projectConfig.starter.css, js: projectConfig.starter.js };
   codeEditor.value = files[activeFile];
-  updateLineNumbers();
+  renderHighlight();
   runPreview();
 });
 
 codeEditor.addEventListener('input', () => {
-  updateLineNumbers();
+  renderHighlight();
   runPreview();
+});
+
+codeEditor.addEventListener('scroll', () => {
+  if (highlightLayer) {
+    highlightLayer.scrollTop = codeEditor.scrollTop;
+    highlightLayer.scrollLeft = codeEditor.scrollLeft;
+  }
+  lineNumbers.scrollTop = codeEditor.scrollTop;
 });
 
 document.querySelectorAll('.file-item').forEach(li => {
@@ -166,7 +201,19 @@ function populateGallery() {
   const assets = ['logo/web-bunny-logo.png', 'images/newlogo.png', 'images/Tips.png', 'logo/java-cat-logo.png', 'logo/python-forg-logo.png', 'logo/sql-bear-logo.png'];
   const grid = document.getElementById('galleryGrid');
   if (!grid) return;
-  grid.innerHTML = assets.map(src => '<div class="gallery-item" title="' + src + '"><img src="' + src + '" alt=""><span>' + src + '</span></div>').join('');
+  grid.innerHTML = '';
+  assets.forEach(src => {
+    const item = document.createElement('div');
+    item.className = 'gallery-item';
+    item.title = src;
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = '';
+    const span = document.createElement('span');
+    span.textContent = src;
+    item.append(img, span);
+    grid.appendChild(item);
+  });
 }
 
 async function exportZip() {
@@ -188,7 +235,7 @@ document.getElementById('drawerDownloadBtn').addEventListener('click', exportZip
 
 codeEditor.value = files.html;
 renderTabs();
-updateLineNumbers();
+renderHighlight();
 renderStep();
 populateGallery();
 runPreview();
